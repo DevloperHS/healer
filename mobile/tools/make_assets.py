@@ -2,7 +2,7 @@
 import math, os
 from PIL import Image, ImageDraw, ImageFilter
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "Assets", "Images")
+OUT = os.path.join(os.path.dirname(__file__), "..", "HealerMobile", "Assets", "Images")
 os.makedirs(OUT, exist_ok=True)
 S = 512
 

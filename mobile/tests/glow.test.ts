@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { GLOW, DEFAULT_GLOW } from "../Assets/Scripts/logic/HealerGlow.ts";
+import { GLOW, DEFAULT_GLOW } from "../HealerMobile/Assets/Scripts/logic/HealerGlow.ts";
 
 test("default is med", () => {
   assert.equal(DEFAULT_GLOW, "med");

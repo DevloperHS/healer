@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CHAKRAS } from "../Assets/Scripts/logic/HealerChakras.ts";
+import { CHAKRAS } from "../HealerMobile/Assets/Scripts/logic/HealerChakras.ts";
 
 test("there are seven chakras, Root to Crown", () => {
   assert.equal(CHAKRAS.length, 7);

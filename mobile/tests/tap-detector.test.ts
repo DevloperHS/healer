@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { HealerTapDetector } from "../Assets/Scripts/logic/HealerTapDetector.ts";
+import { HealerTapDetector } from "../HealerMobile/Assets/Scripts/logic/HealerTapDetector.ts";
 
 test("immediate single tap returns single and arms a double", () => {
   const d = new HealerTapDetector(0.5);

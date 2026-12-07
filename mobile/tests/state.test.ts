@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { HealerState } from "../Assets/Scripts/logic/HealerState.ts";
+import { HealerState } from "../HealerMobile/Assets/Scripts/logic/HealerState.ts";
 
 function toTimerSet(s: HealerState, minutes = 5) {
   s.begin(); s.pick(); s.openTimerPanel(); s.selectMinutes(minutes); s.confirm();
