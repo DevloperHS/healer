@@ -136,4 +136,6 @@ stroke_icon("gear.png", gear)
 bar = Image.new("RGBA", (S, 32), (255, 255, 255, 0))
 ImageDraw.Draw(bar).rounded_rectangle([0, 0, S - 1, 31], radius=16, fill=(255, 255, 255, 255))
 save(bar, "bar.png")
+
+save(Image.new("RGBA", (8, 8), (255, 255, 255, 255)), "white.png")   # plain solid white for the room dim overlay (tinted by script)
 print("images written to", os.path.abspath(OUT))

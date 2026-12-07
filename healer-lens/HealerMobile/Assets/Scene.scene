@@ -3220,7 +3220,7 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Materials:
-    - !<reference> 9ed98ed5-db0a-483b-9da3-0217b6fd6ebd
+    - !<reference> 8bc3c23f-4401-4075-9742-9e75b622b296
   FlipX: false
   FlipY: false
   RotationAngle: 0

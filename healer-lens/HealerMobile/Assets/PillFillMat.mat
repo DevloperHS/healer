@@ -91,11 +91,11 @@
       value: 0
     baseColor:
       typeIdx: 5
-      value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      value: {x: 0.600000, y: 0.600000, z: 0.640000, w: 0.850000}
     baseTex:
       typeIdx: 9
       value:
-        id: 31d65977-2ea2-4815-a771-f505a330ae7c
+        id: 81dd598a-eb13-418e-9723-eb77dc3a35e6
         sampler:
           filteringMode: Trilinear
           wrapModeU: Repeat
