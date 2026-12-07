@@ -1,0 +1,65 @@
+- !<AssetImportMetadata/d5af1c5f-2833-4bd3-8266-aebea54a1658>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> bab7bb3d-85a3-481d-8987-1fb227308ef0
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> bab7bb3d-85a3-481d-8987-1fb227308ef0
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 1ae3491e-655a-4c75-887a-6b542a9b2b1b
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/1ae3491e-655a-4c75-887a-6b542a9b2b1b>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 558ec46d-5cee-4f79-8cde-0f61618bb5b1
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    breathSeconds: false
+    glowImage: false
+    haloImage: false
+    orbImage: false
+    orbRadiusNorm: false
+    orbRoot: false
+    roomImage: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - orbRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      orbImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      haloImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      glowImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      roomImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      breathSeconds: !<float> 7.000000
+      orbRadiusNorm: 0.200000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject orbRoot
+    - // @input Component.Image orbImage
+    - // @input Component.Image haloImage
+    - // @input Component.Image glowImage
+    - // @input Component.Image roomImage
+    - // @input float breathSeconds = 7
+    - // @input float orbRadiusNorm = 0.2

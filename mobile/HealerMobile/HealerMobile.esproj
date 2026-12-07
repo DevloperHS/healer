@@ -13,9 +13,9 @@ metaInfo:
     []
   tags:
     []
-  lensName: healer
+  lensName: HEALER
   lensDescriptors:
-    []
+    - AI_MUTATED
   lensApplicableContext:
     - live_camera
     - reply_camera
