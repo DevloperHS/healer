@@ -225,9 +225,9 @@
     top: 0.000000
   Offset:
     left: -4.920000
-    bottom: -0.620000
+    bottom: -0.500000
     right: -2.870000
-    top: 0.620000
+    top: 0.500000
 - !<SceneObject/0242106b-f5c9-4aaf-80af-70ee72b1cdec>
   PrefabRemaps:
     []
@@ -636,9 +636,9 @@
     top: 0.000000
   Offset:
     left: 3.680000
-    bottom: -0.620000
+    bottom: -0.500000
     right: 4.920000
-    top: 0.620000
+    top: 0.500000
 - !<SceneObject/0fb67c9d-bc78-4697-9f1a-6afe8e4da16f>
   PrefabRemaps:
     []
@@ -970,9 +970,9 @@
   EnableDebugRender: false
   Anchor:
     left: 0.000000
-    bottom: 0.580000
+    bottom: 0.625000
     right: 0.000000
-    top: 0.580000
+    top: 0.625000
   Offset:
     left: -3.900000
     bottom: -0.650000
@@ -1201,9 +1201,9 @@
     top: 0.000000
   Offset:
     left: -2.770000
-    bottom: -0.620000
+    bottom: -0.500000
     right: -0.720000
-    top: 0.620000
+    top: 0.500000
 - !<ScreenTransform/2a321c84-215f-4ee4-95a8-15e64a0da98f>
   PrefabRemaps:
     []
@@ -2289,9 +2289,9 @@
   EnableDebugRender: false
   Anchor:
     left: -0.820000
-    bottom: -0.100000
+    bottom: 0.206000
     right: -0.820000
-    top: -0.100000
+    top: 0.206000
   Offset:
     left: -0.825000
     bottom: -0.825000
@@ -2807,7 +2807,7 @@
       roomImage: !<reference.Image> 0bcb9f9b-d499-4d16-b58f-b35456e818b2
       breathSeconds: !<float> 7.000000
       uiCamera: !<reference.Camera> cdc5c25b-1bd2-41e2-a038-80756ce15139
-      orbRadiusNorm: 0.180000
+      orbRadiusNorm: 0.153000
   ScriptTypes:
     "":
       {}
@@ -3444,9 +3444,9 @@
     top: 0.000000
   Offset:
     left: -0.620000
-    bottom: -0.620000
+    bottom: -0.500000
     right: 1.430000
-    top: 0.620000
+    top: 0.500000
 - !<ScreenTransform/9b83938d-2226-43ad-aea6-a06aa50068a4>
   PrefabRemaps:
     []
@@ -4023,7 +4023,7 @@
     top: -1.000000
   Offset:
     left: -0.050000
-    bottom: -2.300000
+    bottom: -0.400000
     right: 0.050000
     top: 0.000000
 - !<InteractionComponent/ac8601a8-71f6-4ef7-ae4f-d0f7f242452d>
@@ -4157,9 +4157,9 @@
   EnableDebugRender: false
   Anchor:
     left: 0.820000
-    bottom: -0.100000
+    bottom: 0.206000
     right: 0.820000
-    top: -0.100000
+    top: 0.206000
   Offset:
     left: -0.825000
     bottom: -0.825000
@@ -4821,9 +4821,9 @@
   EnableDebugRender: false
   Anchor:
     left: 0.000000
-    bottom: -0.720000
+    bottom: -0.300000
     right: 0.000000
-    top: -0.720000
+    top: -0.300000
   Offset:
     left: -5.000000
     bottom: -0.400000
@@ -4907,9 +4907,9 @@
     top: 0.000000
   Offset:
     left: 1.530000
-    bottom: -0.620000
+    bottom: -0.500000
     right: 3.580000
-    top: 0.620000
+    top: 0.500000
 - !<SceneObject/d3ea1bdb-7d22-418b-99d7-d49fa2549bd6>
   PrefabRemaps:
     []
@@ -5285,7 +5285,7 @@
     top: -1.000000
   Offset:
     left: -0.050000
-    bottom: -2.600000
+    bottom: -0.400000
     right: 0.050000
     top: 0.000000
 - !<ScreenTransform/db66120f-5000-4818-91ea-6b566b396e7a>
@@ -5314,9 +5314,9 @@
   EnableDebugRender: false
   Anchor:
     left: 0.000000
-    bottom: -0.650000
+    bottom: -0.230000
     right: 0.000000
-    top: -0.650000
+    top: -0.230000
   Offset:
     left: -4.900000
     bottom: -0.550000
@@ -5593,14 +5593,14 @@
   EnableDebugRender: false
   Anchor:
     left: 0.000000
-    bottom: 0.580000
+    bottom: 0.625000
     right: 0.000000
-    top: 0.580000
+    top: 0.625000
   Offset:
     left: -5.200000
-    bottom: -0.950000
+    bottom: -0.650000
     right: 5.200000
-    top: 0.950000
+    top: 0.650000
 - !<Text/ef5b960d-f182-4b7f-8da8-d9fb40ca811c>
   PrefabRemaps:
     []

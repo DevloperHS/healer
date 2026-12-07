@@ -10,10 +10,14 @@ export class HealerOrbController extends BaseScriptComponent {
   @input roomImage: Image;
   @input breathSeconds: number = 7;
   @input uiCamera: Camera;
-  /** Hit radius as a fraction of screen HEIGHT. The orb image is 4.0 units wide each side (of a 20 unit tall screen); its visible edge sits at about 0.89 of that, so the drawn orb at full scale is about 0.18 of the height (36 percent diameter). */
-  @input orbRadiusNorm: number = 0.18;
+  /** Hit radius as a fraction of screen HEIGHT. The orb image is 4.0 units wide each side (of a 20 unit tall screen); its visible edge sits at about 0.89 of that, so the drawn orb at AWAKE_SCALE is about 0.15 of the height (30 percent diameter). */
+  @input orbRadiusNorm: number = 0.153;
 
   private static readonly INTRO_END = 1.75; // start-up fade-in; the orb, rim and glow are done after 1.2 s
+  /** Awake orb size (OrbRoot scale; 1.0 would be a 36 percent diameter) and centre height (ScreenTransform anchor y, 0.206 = 0.397 of the height from the top). They put the bottom edge of the largest drawn orb (breath 3 percent, tap pulse 4 percent) about 1 percent of the height above the coffee table's top edge. */
+  private static readonly AWAKE_SCALE = 0.85;
+  private static readonly AWAKE_Y = 0.206;
+  private startY = -0.1;
   private t = 0;
   private introT = 0;
   private introA = 0; // 0 at Lens start, smooth to 1
@@ -26,6 +30,9 @@ export class HealerOrbController extends BaseScriptComponent {
   private color = new vec4(0.96, 0.42, 0.42, 1);
 
   onAwake() {
+    // The start orb stays where the scene authors it (above the table, small); waking lifts it to AWAKE_Y while it grows.
+    const st = this.orbRoot.getComponent("Component.ScreenTransform");
+    if (st) this.startY = st.anchors.getCenter().y;
     this.orbRoot.getTransform().setLocalScale(new vec3(this.baseScale, this.baseScale, 1));
     this.paint();
     this.createEvent("UpdateEvent").bind(() => this.update(getDeltaTime()));
@@ -56,7 +63,7 @@ export class HealerOrbController extends BaseScriptComponent {
 
   hitTest(nx: number, ny: number): boolean {
     // Touch coords: normalised, origin top-left, y down. The orb is drawn at OrbRoot's ScreenTransform centre
-    // (anchor y -0.1, i.e. 0.55 from the top), so read the centre from the scene instead of hard-coding it.
+    // (it moves from the start height to AWAKE_Y while waking), so read the centre from the scene instead of hard-coding it.
     // Scale dx by aspect (width/height) so both axes are in screen-height units: a true circle.
     const aspect = this.uiCamera && this.uiCamera.aspect > 0 ? this.uiCamera.aspect : 0.5;
     const st = this.orbRoot.getComponent("Component.ScreenTransform");
@@ -87,10 +94,16 @@ export class HealerOrbController extends BaseScriptComponent {
       this.introA = x * x * (3 - 2 * x);
       this.paint();
     }
+    const st2 = this.waking ? this.orbRoot.getComponent("Component.ScreenTransform") : null;
     if (this.waking) {
       this.wakeT = Math.min(1, this.wakeT + step / 1.6);
       const e = this.wakeT * this.wakeT * (3 - 2 * this.wakeT);
-      this.baseScale = 0.45 + 0.55 * e;
+      this.baseScale = 0.45 + (HealerOrbController.AWAKE_SCALE - 0.45) * e;
+      if (st2) {
+        const a = st2.anchors;
+        a.setCenter(new vec2(0, this.startY + (HealerOrbController.AWAKE_Y - this.startY) * e));
+        st2.anchors = a;
+      }
       this.haloFade = 1 - e; // the halo ring belongs to the start screen
       this.paint();
       if (this.wakeT >= 1) {

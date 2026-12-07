@@ -195,3 +195,4 @@ Decided 2026-12-07.
 - The picture is a full-screen `RoomBg` image (own material, Fill stretch so it covers the screen without distortion) behind the dim overlay and the UI.
 - The dim overlay still follows the Glow level, with new values for the already dim picture: Low 0.65, Med 0.45, High 0.25 (was 0.775, 0.625, 0.475). Logic is unchanged.
 - Open question: the right to ship the room picture inside a published Lens comes from Snap's Lens Studio environment and is not confirmed.
+- The awake orb sits just above the coffee table and never covers it, including while pulsing (centre 0.397 of the screen height from the top, diameter 0.30; the small start orb keeps its place and wake lifts it).

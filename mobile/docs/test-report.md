@@ -123,3 +123,13 @@ Side-by-side image: `mobile/docs/v1.3-side-by-side.png` (top row: the viewer fra
 - Dim overlay (`Room`, black): alpha = clamp(1.02 - 0.67 x sceneBrightness, 0.1, 0.8), which gives Low 0.65, Med 0.45, High 0.25 (Low darkest, High lightest). The old values for the live camera (0.775, 0.625, 0.475) were too dark for the already dim picture. `HealerGlow` was not changed.
 - Readability: the label, arrows, gear, timer pills, Glow bar and progress bar are readable at Low, Med and High. The picture is a bit lighter than the video's room at Med; the white posters behind the timer panel and the progress bar are the brightest area.
 - The phone-checks list above is unchanged and still unticked (the phone test was skipped by the owner). The right to ship the room picture inside a published Lens is not confirmed (see section 16 of the design).
+
+## Orb placement (version 1.4)
+
+Side-by-side image: `mobile/docs/v1.4-orb-on-table.png` (visible Preview 1, 720 x 1280: start, awake at rest, awake at the tap-pulse peak, timer panel open, running with the bar, Glow bar open with the timer panel; dashed line = table top).
+
+- Table top: the top edge of the round coffee table's upper surface is at row 733 of 1280, i.e. 0.573 of the screen height from the top (measured on room.jpg and on a Preview 1 capture; RoomBg Fill maps the picture 1:1 at 9:16).
+- Awake orb: centre 0.397 of the height from the top (OrbRoot anchor y 0.206), drawn diameter 0.30 of the height (OrbRoot scale 0.85 instead of 1.0, hit radius 0.153). It was centred at 0.55 with a 0.36 diameter and covered the table.
+- Safety margin: at the largest size (breath 3 percent plus tap pulse 4 percent, rim included) the measured bottom edge is at 0.559 (rows 714 to 716 of 1280), so 0.014 of the height (about 18 px) above the table top. The start orb is unchanged (centre 0.55, small, as the owner likes it) and wake lifts it to the awake centre while it grows; its bottom edge rises at every frame, never lower than at the start.
+- Moved with the orb: arrows (y 0.206), label (lines at 0.615 and 0.65 from the top, over the table surface), timer panel and progress bar (centre 0.1875 from the top, panel and pills shortened to fit between the gear/Glow row and the orb), connectors shortened. Timer panel top is 0.155 and the Glow bar bottom is 0.147: nothing overlaps, also with both open.
+- Hit test: touches at the orb centre row 0.397: just inside the top (0.254) and bottom (0.54) edges are taps; just outside above (0.222) and below (0.572) are not.
