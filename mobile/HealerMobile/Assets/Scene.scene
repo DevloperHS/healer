@@ -5,6 +5,8 @@
     - !<own> 0005641c-028d-459a-0000-000000014b4d
     - !<own> 75aac5bb-8360-43d9-abe7-28e0becfe22e
     - !<own> 114d5842-d857-45b7-a530-6d6591dd84db
+    - !<own> df908aa1-1229-4bd7-8753-1bd684268960
+    - !<own> 4af1a719-ed6d-447e-b36a-9964f36641dd
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       []
@@ -1281,6 +1283,38 @@
   RotationAngle: 0
   Pivot: {x: 0.000000, y: 0.000000}
   ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+- !<AudioComponent/478afd13-595c-4351-a223-51cef5e48591>
+  PrefabRemaps:
+    []
+  Name: Audio
+  Enabled: true
+  AudioTrack: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableAutoplayLoop: false
+  Volume: 1.000000
+  EnableMixToSnap: false
+  RecordVolume: 1.000000
+  EnableSpatialAudio: false
+  EnableDistanceEffect: false
+  CurveType: Logarithm
+  MinDistance: 0.000000
+  MaxDistance: 100.000000
+  EnableDirectivityEffect: false
+  EnablePositionEffect: false
+- !<SceneObject/4af1a719-ed6d-447e-b36a-9964f36641dd>
+  PrefabRemaps:
+    []
+  Name: AiPreviewAgent Handler
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 4e7827a4-5fc5-43df-a7ca-aa9d163b1e4e
 - !<SceneObject/4cc6fe56-19dd-44f5-9651-fbf31501d7d2>
   PrefabRemaps:
     []
@@ -1317,6 +1351,22 @@
   RotationAngle: 0
   Pivot: {x: 0.000000, y: 0.000000}
   ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+- !<ScriptComponent/4e7827a4-5fc5-43df-a7ca-aa9d163b1e4e>
+  PrefabRemaps:
+    []
+  Name: AgentInspectScript
+  Enabled: true
+  ScriptAsset: !<reference> 0b25079c-f5bf-4c6d-96c4-f43b89dfa213
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/4e97ce3e-e59b-40fa-83c4-babdb075ff07>
   PrefabRemaps:
     []
@@ -1980,6 +2030,23 @@
   Components:
     - !<own> db66120f-5000-4818-91ea-6b566b396e7a
     - !<own> 166f0258-acfa-44a3-afbd-66d7d7f96f19
+- !<AudioComponent/7fc71997-b7ee-481a-8754-ecc0c32f4f00>
+  PrefabRemaps:
+    []
+  Name: Audio
+  Enabled: true
+  AudioTrack: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableAutoplayLoop: false
+  Volume: 1.000000
+  EnableMixToSnap: false
+  RecordVolume: 1.000000
+  EnableSpatialAudio: false
+  EnableDistanceEffect: false
+  CurveType: Logarithm
+  MinDistance: 0.000000
+  MaxDistance: 100.000000
+  EnableDirectivityEffect: false
+  EnablePositionEffect: false
 - !<SceneObject/86640d93-023b-4991-9e8b-441c121e3dc6>
   PrefabRemaps:
     []
@@ -3075,6 +3142,23 @@
     bottom: -1.000000
     right: 4.500000
     top: 1.000000
+- !<AudioComponent/c30a1f91-eb62-4bd3-a183-544e142843e3>
+  PrefabRemaps:
+    []
+  Name: Audio
+  Enabled: true
+  AudioTrack: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableAutoplayLoop: false
+  Volume: 1.000000
+  EnableMixToSnap: false
+  RecordVolume: 1.000000
+  EnableSpatialAudio: false
+  EnableDistanceEffect: false
+  CurveType: Logarithm
+  MinDistance: 0.000000
+  MaxDistance: 100.000000
+  EnableDirectivityEffect: false
+  EnablePositionEffect: false
 - !<Image/c39c4765-1379-421a-b498-13f786a052a3>
   PrefabRemaps:
     []
@@ -3612,6 +3696,43 @@
     bottom: -0.500000
     right: 1.100000
     top: 0.500000
+- !<ScriptComponent/daccd770-9728-46f5-b47e-dcffe79bc911>
+  PrefabRemaps:
+    []
+  Name: HealerAudioController
+  Enabled: true
+  ScriptAsset: !<reference> 0200f877-06c0-40b2-bbf4-6eaf115354eb
+  ScriptInputsDefault:
+    previewSeconds: true
+    musicVolume: true
+    applauseFadeStart: true
+    applauseFadeSeconds: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      chantTracks: !<reference.AudioTrackAsset[]>
+        - !<reference> 5a78c419-3225-421a-b8a0-959fcf34f50f
+        - !<reference> 6859da61-83e3-4668-ac4c-ea446723c26b
+        - !<reference> 443af1d5-d079-44cf-b1eb-f491e44fa1e0
+        - !<reference> aac8c1dd-1327-4394-a943-874c8d4f0deb
+        - !<reference> a67c14b4-eaf8-441b-a45d-55cc8d0bddb0
+        - !<reference> 4211bfe5-396c-4bc0-a7cb-80af1b0780de
+        - !<reference> 70caf0f8-d770-4d20-a7a0-924c8a72b6eb
+      musicTrack: !<reference.AudioTrackAsset> 79b7b920-3dea-4e57-941e-3f412a06a9a3
+      applauseTrack: !<reference.AudioTrackAsset> b961b308-2397-4841-8874-9ee0f38849ff
+      popTrack: !<reference.AudioTrackAsset> dd7c45b2-1cc9-4430-af34-5065d71fb8eb
+      chantPlayer: !<reference.AudioComponent> 478afd13-595c-4351-a223-51cef5e48591
+      musicPlayer: !<reference.AudioComponent> 7fc71997-b7ee-481a-8754-ecc0c32f4f00
+      applausePlayer: !<reference.AudioComponent> f48c0c3b-31de-445a-ad32-4c62b57ef456
+      popPlayer: !<reference.AudioComponent> c30a1f91-eb62-4bd3-a183-544e142843e3
+      previewSeconds: !<float> 4.000000
+      musicVolume: 0.350000
+      applauseFadeStart: !<float> 5.000000
+      applauseFadeSeconds: 1.500000
+  ScriptTypes:
+    "":
+      {}
 - !<ScreenTransform/db66120f-5000-4818-91ea-6b566b396e7a>
   PrefabRemaps:
     []
@@ -3697,6 +3818,25 @@
     - !<own> 88766a61-00cf-4055-bd17-930a29911f7a
     - !<own> 001d77d5-ea5c-4f33-b8a9-a5df54601cb2
     - !<own> a5c3d9f9-291b-4655-b537-4e2c185e301c
+- !<SceneObject/df908aa1-1229-4bd7-8753-1bd684268960>
+  PrefabRemaps:
+    []
+  Name: Audio
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 478afd13-595c-4351-a223-51cef5e48591
+    - !<own> 7fc71997-b7ee-481a-8754-ecc0c32f4f00
+    - !<own> f48c0c3b-31de-445a-ad32-4c62b57ef456
+    - !<own> c30a1f91-eb62-4bd3-a183-544e142843e3
+    - !<own> daccd770-9728-46f5-b47e-dcffe79bc911
 - !<Image/e0665504-d556-434c-bc51-e37e4eb3a44e>
   PrefabRemaps:
     []
@@ -3867,6 +4007,23 @@
     CapitalizationOverride: None
   DepthTest: false
   TwoSided: false
+- !<AudioComponent/f48c0c3b-31de-445a-ad32-4c62b57ef456>
+  PrefabRemaps:
+    []
+  Name: Audio
+  Enabled: true
+  AudioTrack: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableAutoplayLoop: false
+  Volume: 1.000000
+  EnableMixToSnap: false
+  RecordVolume: 1.000000
+  EnableSpatialAudio: false
+  EnableDistanceEffect: false
+  CurveType: Logarithm
+  MinDistance: 0.000000
+  MaxDistance: 100.000000
+  EnableDirectivityEffect: false
+  EnablePositionEffect: false
 - !<Image/f50d8b5e-f330-4d83-b602-f267db1fa15d>
   PrefabRemaps:
     []

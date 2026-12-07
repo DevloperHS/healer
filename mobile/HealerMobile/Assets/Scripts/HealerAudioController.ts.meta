@@ -1,0 +1,81 @@
+- !<AssetImportMetadata/7ba25fad-2460-4e32-8665-38044396a8de>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 0200f877-06c0-40b2-bbf4-6eaf115354eb
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 0200f877-06c0-40b2-bbf4-6eaf115354eb
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 84f2fe77-86d8-43b9-8ea1-d6a99f237aae
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/84f2fe77-86d8-43b9-8ea1-d6a99f237aae>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: c5cbe774-0b6c-4c34-9cef-9201f9ce80b1
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    applauseFadeSeconds: false
+    applauseFadeStart: false
+    applausePlayer: false
+    applauseTrack: false
+    chantPlayer: false
+    chantTracks: false
+    musicPlayer: false
+    musicTrack: false
+    musicVolume: false
+    popPlayer: false
+    popTrack: false
+    previewSeconds: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - chantTracks: !<reference.AudioTrackAsset[]>
+        []
+      musicTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      applauseTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      popTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      chantPlayer: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      musicPlayer: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      applausePlayer: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      popPlayer: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      previewSeconds: !<float> 4.000000
+      musicVolume: 0.350000
+      applauseFadeStart: !<float> 5.000000
+      applauseFadeSeconds: 1.500000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - "// @input Asset.AudioTrackAsset[] chantTracks"
+    - // @input Asset.AudioTrackAsset musicTrack
+    - // @input Asset.AudioTrackAsset applauseTrack
+    - // @input Asset.AudioTrackAsset popTrack
+    - // @input Component.AudioComponent chantPlayer
+    - // @input Component.AudioComponent musicPlayer
+    - // @input Component.AudioComponent applausePlayer
+    - // @input Component.AudioComponent popPlayer
+    - // @input float previewSeconds = 4
+    - // @input float musicVolume = 0.35
+    - // @input float applauseFadeStart = 5
+    - // @input float applauseFadeSeconds = 1.5
