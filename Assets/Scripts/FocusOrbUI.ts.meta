@@ -1,0 +1,62 @@
+- !<AssetImportMetadata/c9fd49b1-7a72-4dbc-ba0b-913dd118c9df>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 89cc8547-51d0-4c39-a4ed-dfbea0f97595
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 89cc8547-51d0-4c39-a4ed-dfbea0f97595
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> c0009164-fabe-4d4c-973d-deaacb71bb2f
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/c0009164-fabe-4d4c-973d-deaacb71bb2f>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 59da75a4-f85a-48df-b95a-1999c12c46e3
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    arrowGapCm: false
+    fadeInSec: false
+    instructionText: false
+    outlineWidthCm: false
+    panelOpacity: false
+    textSize: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - fadeInSec: 1.750000
+      panelOpacity: 0.300000
+      outlineWidthCm: 0.400000
+      arrowGapCm: 4.500000
+      instructionText: Tap once to set timer
+      textSize: !<float> 64.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input float fadeInSec = 1.75 {"hint":"Seconds for panels to fade in"}'
+    - '// @input float panelOpacity = 0.3 {"hint":"Frosted fill opacity 0.25-0.35"}'
+    - '// @input float outlineWidthCm = 0.4 {"hint":"Bright outline width in cm"}'
+    - '// @input float arrowGapCm = 4.5 {"hint":"Gap between orb edge and arrow tile edge in cm"}'
+    - '// @input string instructionText = "Tap once to set timer"'
+    - '// @input float textSize = 64 {"hint":"Label / pill text font size"}'

@@ -1,0 +1,75 @@
+- !<AssetImportMetadata/1ae161d6-1cd7-44b5-b1c7-b916c1e2c4c8>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> c568645e-cff9-4528-9e06-56f859f949c8
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> c568645e-cff9-4528-9e06-56f859f949c8
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 609dd104-8efa-4c8e-8009-0eab0198db97
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/609dd104-8efa-4c8e-8009-0eab0198db97>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 4143ad5b-67fb-40a4-9bb1-225ffcde4853
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    backgroundMusic: false
+    chakraToneVolume: false
+    chakraTones: false
+    clap: false
+    musicVolume: false
+    pinchChime: false
+    previewGain: false
+    previewSec: false
+    sfxVolume: false
+    spatialToneObject: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - chakraTones: !<reference.AudioTrackAsset[]>
+        []
+      backgroundMusic: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      clap: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      pinchChime: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      chakraToneVolume: 0.500000
+      musicVolume: 0.200000
+      sfxVolume: 0.600000
+      previewSec: !<float> 8.000000
+      previewGain: 0.700000
+      spatialToneObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.AudioTrackAsset[] chakraTones {"hint":"7 tones, index 0=Root .. 6=Crown"}'
+    - '// @input Asset.AudioTrackAsset backgroundMusic {"hint":"Background music loop (BackgroundMusic_Healing.mp3)"}'
+    - '// @input Asset.AudioTrackAsset clap {"hint":"End-of-session applause (Applause.mp3)"}'
+    - '// @input Asset.AudioTrackAsset pinchChime {"hint":"Click sound (BubblePop.wav)"}'
+    - '// @input float chakraToneVolume = 0.5 {"hint":"Chakra tone volume"}'
+    - '// @input float musicVolume = 0.2 {"hint":"Background music volume"}'
+    - '// @input float sfxVolume = 0.6 {"hint":"SFX volume (clap, click pop)"}'
+    - '// @input float previewSec = 8 {"hint":"Length of the chant preview heard while picking a chakra, before the timer starts (s)"}'
+    - '// @input float previewGain = 0.7 {"hint":"Preview volume as a fraction of the chant volume"}'
+    - '// @input SceneObject spatialToneObject {"hint":"Optional: the Orb. Parent for the positional chakra tone. Defaults to own object"}'

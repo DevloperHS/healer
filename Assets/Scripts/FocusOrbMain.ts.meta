@@ -1,0 +1,89 @@
+- !<AssetImportMetadata/6866d25d-ab76-4f94-986c-87a026a7d87c>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 4ed75744-a6af-4cde-9754-420b1f4dd2f1
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 4ed75744-a6af-4cde-9754-420b1f4dd2f1
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 48fefcb2-c9be-4320-a631-2b3a333e91b4
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/48fefcb2-c9be-4320-a631-2b3a333e91b4>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 5c7913c6-753f-4ad5-a2e4-68c4648a3b23
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audio: false
+    confetti: false
+    demoMode: false
+    demoSecondsPerMinute: false
+    doubleTapWindowSec: false
+    instructionDurationSec: false
+    musicFadeInSec: false
+    orbController: false
+    orbFadeInSec: false
+    progressDimAfterSec: false
+    progressPeekSec: false
+    showStartScreen: false
+    startChakraIndex: false
+    ui: false
+    wakeSec: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - orbController: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      ui: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      audio: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      confetti: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      demoMode: true
+      demoSecondsPerMinute: !<float> 1.000000
+      doubleTapWindowSec: 0.500000
+      instructionDurationSec: !<float> 3.000000
+      showStartScreen: true
+      musicFadeInSec: !<float> 3.000000
+      wakeSec: 1.800000
+      progressDimAfterSec: !<float> 5.000000
+      progressPeekSec: !<float> 4.000000
+      startChakraIndex: !<float> 0.000000
+      orbFadeInSec: !<float> 2.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input AssignableType_1 orbController {"hint":"FocusOrbOrbController on the Orb"}'
+    - '// @input AssignableType_2 ui {"hint":"FocusOrbUI script on FocusOrbUIRoot"}'
+    - '// @input AssignableType_3 audio {"hint":"FocusOrbAudioController"}'
+    - '// @input AssignableType_4 confetti {"hint":"FocusOrbConfetti on the Confetti object"}'
+    - '// @input bool demoMode = true {"hint":"Demo: 1 session minute = demoSecondsPerMinute real seconds"}'
+    - '// @input float demoSecondsPerMinute = 1 {"hint":"Seconds per session minute in demo mode"}'
+    - '// @input float doubleTapWindowSec = 0.5 {"hint":"Double-tap window (s)"}'
+    - '// @input float instructionDurationSec = 3 {"hint":"How long the instruction text stays (s)"}'
+    - '// @input bool showStartScreen = true {"hint":"Show the wordless start screen (orb waits, tap to begin). Off = begin straight away, e.g. for recording"}'
+    - '// @input float musicFadeInSec = 3 {"hint":"Seconds for the music to fade in after Begin"}'
+    - '// @input float wakeSec = 1.8 {"hint":"Seconds for the orb to wake (grow and brighten) after Begin"}'
+    - '// @input float progressDimAfterSec = 5 {"hint":"Seconds into a session before the progress bar dims to a faint line"}'
+    - '// @input float progressPeekSec = 4 {"hint":"Seconds the progress bar stays bright after you tap the orb during a session"}'
+    - '// @input float startChakraIndex {"hint":"Starting chakra 0-6"}'
+    - '// @input float orbFadeInSec = 2 {"hint":"Orb fade-in duration (s) before chakra UI appears"}'

@@ -1,0 +1,80 @@
+- !<AssetImportMetadata/c1df72c8-a36f-43e5-9b5f-c53b409303ef>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 17ea5b00-40d2-4dd5-9f2e-da9d2925c134
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 17ea5b00-40d2-4dd5-9f2e-da9d2925c134
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 8fc7f2e1-bb51-41de-a083-980a6ac1c6c2
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/8fc7f2e1-bb51-41de-a083-980a6ac1c6c2>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 3a5e799b-d610-4d68-a1d3-8df93c8cd64e
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    bodyOpacity: false
+    fadeInSec: false
+    haloSizeCm: false
+    haloStrength: false
+    interactable: false
+    orbMaterial: false
+    pulsePeriodSec: false
+    pulseScaleAmount: false
+    pushBackCm: false
+    pushBackDurationSec: false
+    sleepDim: false
+    sleepScale: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - pulsePeriodSec: !<float> 5.000000
+      pulseScaleAmount: 0.060000
+      pushBackCm: !<float> 3.000000
+      pushBackDurationSec: 0.150000
+      fadeInSec: !<float> 2.000000
+      bodyOpacity: 0.600000
+      haloStrength: !<float> 1.000000
+      haloSizeCm: !<float> 46.000000
+      sleepScale: 0.720000
+      sleepDim: 0.450000
+      orbMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      interactable: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input float pulsePeriodSec = 7 {"hint":"Seconds per breath pulse (slow, eased: about the pace of a calm breath cycle)"}'
+    - '// @input float pulseScaleAmount = 0.06 {"hint":"Peak extra scale fraction during pulse"}'
+    - '// @input float pushBackCm = 3 {"hint":"Push-back distance in cm (local -z)"}'
+    - '// @input float pushBackDurationSec = 0.15 {"hint":"Push-back out-and-back duration in seconds"}'
+    - '// @input float fadeInSec = 2 {"hint":"Default fade-in duration in seconds"}'
+    - '// @input float bodyOpacity = 0.6 {"hint":"Orb body opacity 0-1 (below 1 so the orb is a soft, see-through glow, not a solid block)"}'
+    - '// @input float haloStrength = 1 {"hint":"Glow halo strength 0-1 (rim and outer glow around the orb; 0 turns it off)"}'
+    - '// @input float haloSizeCm = 46 {"hint":"Halo diameter in cm (orb is 25 cm across)"}'
+    - '// @input float sleepScale = 0.72 {"hint":"Start screen: orb size while it waits, as a fraction of full size"}'
+    - '// @input float sleepDim = 0.6 {"hint":"Start screen: orb opacity while it waits, as a fraction of full opacity"}'
+    - '// @input Asset.Material orbMaterial {"hint":"Orb material (optional; falls back to the RenderMeshVisual mainMaterial)"}'
+    - '// @input AssignableType_1 interactable {"hint":"SIK Interactable (optional; falls back to getComponent on this object)"}'

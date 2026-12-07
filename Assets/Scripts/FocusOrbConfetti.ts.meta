@@ -1,0 +1,62 @@
+- !<AssetImportMetadata/783a23df-a0e6-4adc-925a-bd9655ac1119>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 9f42a309-225e-4f50-8305-acc6a9a5caad
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 9f42a309-225e-4f50-8305-acc6a9a5caad
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 66d59a30-1a0f-48e3-9aec-8f34aed57ca1
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/66d59a30-1a0f-48e3-9aec-8f34aed57ca1>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: b776ce09-2c18-40a4-acde-2582858f72cb
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    burstDurationSec: false
+    burstRadiusCm: false
+    colorA: false
+    colorB: false
+    particleCount: false
+    particleMaterial: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - particleMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      particleCount: !<float> 40.000000
+      burstDurationSec: !<float> 2.000000
+      burstRadiusCm: !<float> 20.000000
+      colorA: !<Vec4> {x: 1.000000, y: 0.800000, z: 0.900000, w: 1.000000}
+      colorB: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Material particleMaterial {"hint":"Unlit/transparent material; cloned per particle"}'
+    - '// @input float particleCount = 48 {"hint":"Number of confetti pieces"}'
+    - '// @input float burstDurationSec = 4 {"hint":"Burst lifetime in seconds"}'
+    - '// @input float burstRadiusCm = 14 {"hint":"Outward travel in cm beyond the orb surface (start radius 13)"}'
+    - '// @input vec4 colorA = {1,0.8,0.9,1} {"hint":"Primary confetti tint (soft pink)", "widget":"color"}'
+    - '// @input vec4 colorB = {1,1,1,1} {"hint":"Secondary confetti tint (white-ish)", "widget":"color"}'
