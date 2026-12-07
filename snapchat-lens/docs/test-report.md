@@ -1,7 +1,7 @@
 # HEALER Mobile test report
 
 ## 1. Logic tests
-`cd mobile && npm test`:
+`cd snapchat-lens && npm test`:
 
 ```
 ℹ tests 32
@@ -70,13 +70,13 @@ Skipped by the owner on 2026-12-07; none of these were verified on a device.
 
 ## Version 1.1 look
 
-Side-by-side image: `mobile/docs/v1.1-side-by-side.png` (top row: the viewer frames of devpost/video/healer-demo.mp4 at 16 s, 26 s, 70 s, 84 s and 122 s; bottom row: the phone Preview 1 in the same state: start, picking, timer panel with `5 min` chosen, running about half way, Glow bar open).
+Side-by-side image: `snapchat-lens/docs/v1.1-side-by-side.png` (top row: the viewer frames of devpost/video/healer-demo.mp4 at 16 s, 26 s, 70 s, 84 s and 122 s; bottom row: the phone Preview 1 in the same state: start, picking, timer panel with `5 min` chosen, running about half way, Glow bar open).
 
 Preview size: the visible Preview 1 panel at 9:16 portrait, 720 x 1280 pixels, for every capture (no device simulation, Multimedia input with the sample video as the camera). At this size the awake orb is about 56 percent of the screen width, and the label is the same size in the picking, picked and timer states (text sizes are fixed in the scene; nothing scales per state). The running capture used a temporary clock skew of 150 s on a 5 minute session (removed afterwards).
 
 Polish done in this pass: timer panel pills are larger (about 65 percent of the panel height, was 58) with thicker outlines and `5 min` text size 23; dark translucent fill (black, alpha 0.4) behind the arrow buttons, the gear (now a ringed disc) and the progress track; the Glow bar now has the same dark fill and taller pills; the label is slightly smaller (56 / 33) with a soft dark shadow.
 
-Start-up (image `mobile/docs/v1.2-start-up.png`: phone Preview 1 at 720 x 1280 at 0.3, 0.6, 1.0, 1.5, 2.2 and 4.0 s after Lens start, above the video frames at 8.0, 8.6, 9.2, 10.0, 11.0 and 12.5 s):
+Start-up (image `snapchat-lens/docs/v1.2-start-up.png`: phone Preview 1 at 720 x 1280 at 0.3, 0.6, 1.0, 1.5, 2.2 and 4.0 s after Lens start, above the video frames at 8.0, 8.6, 9.2, 10.0, 11.0 and 12.5 s):
 - The screen starts empty. The orb, rim and glow fade in over 1.2 s, the two pills from 0.4 s, the HEALER wordmark from 0.8 s; all are done at 1.75 s (smoothstep, one clock). Two ripple rings (halo.png, own material each) loop with period 4.6 s, the second half a cycle behind, scale 0.88 to 1.38, opacity a*sin(pi*p)*0.3. The orb breathes 3 percent over 7 s from the start (and through the wake, so no jump). The single dot pulses at 2.0 s of each cycle, the two dots together at 3.4 s.
 - Taps on the orb during the fade-in are ignored (log: `busy=true phase=Start` for a tap sent during the fade-in; a tap after it logs `busy=false` and wakes the orb, label Root Chakra appears). On waking the start screen fades out over 0.6 s. The test hook bypasses the busy guard, so the self-test passes (9 PASSED).
 - The frames were captured by holding the Lens clock at each time (temporary code, removed), so they are exact Lens times. Measured pacing: in Preview 1 the 1.75 s fade-in took about 2.6 to 2.7 s of wall time (about 0.65x real time), so the phone would run it faster than the Preview does.
@@ -95,7 +95,7 @@ Not verified on a device (the phone test was skipped by the owner): how dark the
 
 ## Version 1.2 look
 
-Side-by-side image: `mobile/docs/v1.2-side-by-side.png` (same layout as v1.1: video viewer frames at 16 s, 26 s, 70 s, 84 s and 122 s on top; phone Preview 1 at 720 x 1280 below: start, picking, timer panel with `5 min` chosen, running at the start of a 5 minute session (full bar, no clock skew), Glow bar open). The video frames show other chakra colours than the phone captures; that is only which chakra was on screen.
+Side-by-side image: `snapchat-lens/docs/v1.2-side-by-side.png` (same layout as v1.1: video viewer frames at 16 s, 26 s, 70 s, 84 s and 122 s on top; phone Preview 1 at 720 x 1280 below: start, picking, timer panel with `5 min` chosen, running at the start of a 5 minute session (full bar, no clock skew), Glow bar open). The video frames show other chakra colours than the phone captures; that is only which chakra was on screen.
 
 Changed in this pass:
 - Label: line 1 is size 34 (was 56) and line 2 size 20 (was 33, about 60 percent of line 1), white (line 2 at alpha 0.88), soft shadow kept; the gap under the orb is the same as before.
@@ -117,7 +117,7 @@ Not verified on a device (the phone test was skipped by the owner): the overlay 
 
 ## Version 1.3 background
 
-Side-by-side image: `mobile/docs/v1.3-side-by-side.png` (top row: the viewer frames of devpost/video/healer-demo.mp4 at 16 s, 26 s, 70 s, 84 s and 122 s; middle row: visible Preview 1 at 720 x 1280: start, picking, timer panel with `5 min` chosen, running about half way (temporary clock skew of 150 s, removed), Glow bar open; bottom row: Glow Low, Med and High). The start and picking captures were taken while the fade-in was still finishing (the Preview runs slower than real time), so the wordmark looks faint.
+Side-by-side image: `snapchat-lens/docs/v1.3-side-by-side.png` (top row: the viewer frames of devpost/video/healer-demo.mp4 at 16 s, 26 s, 70 s, 84 s and 122 s; middle row: visible Preview 1 at 720 x 1280: start, picking, timer panel with `5 min` chosen, running about half way (temporary clock skew of 150 s, removed), Glow bar open; bottom row: Glow Low, Med and High). The start and picking captures were taken while the fade-in was still finishing (the Preview runs slower than real time), so the wordmark looks faint.
 
 - The background is now a still picture of the Evening Room (`Assets/Images/room.jpg`, 720 x 1280, 76 KB) on a full-screen `RoomBg` image behind everything, with its own unlit material `RoomBgMat`, stretch mode Fill (fills the screen and keeps the picture's shape, cropping if the screen is wider or taller). The default Camera Object is disabled and `activationCamera` is back to `Front`: the Lens no longer uses the camera, so the camera view mentioned in earlier sections is not part of the Lens any more.
 - Dim overlay (`Room`, black): alpha = clamp(1.02 - 0.67 x sceneBrightness, 0.1, 0.8), which gives Low 0.65, Med 0.45, High 0.25 (Low darkest, High lightest). The old values for the live camera (0.775, 0.625, 0.475) were too dark for the already dim picture. `HealerGlow` was not changed.
@@ -126,7 +126,7 @@ Side-by-side image: `mobile/docs/v1.3-side-by-side.png` (top row: the viewer fra
 
 ## Orb placement (version 1.4)
 
-Side-by-side image: `mobile/docs/v1.4-orb-on-table.png` (visible Preview 1, 720 x 1280: start, awake at rest, awake at the tap-pulse peak, timer panel open, running with the bar, Glow bar open with the timer panel; dashed line = table top).
+Side-by-side image: `snapchat-lens/docs/v1.4-orb-on-table.png` (visible Preview 1, 720 x 1280: start, awake at rest, awake at the tap-pulse peak, timer panel open, running with the bar, Glow bar open with the timer panel; dashed line = table top).
 
 - Table top: the top edge of the round coffee table's upper surface is at row 733 of 1280, i.e. 0.573 of the screen height from the top (measured on room.jpg and on a Preview 1 capture; RoomBg Fill maps the picture 1:1 at 9:16).
 - Awake orb: centre 0.397 of the height from the top (OrbRoot anchor y 0.206), drawn diameter 0.30 of the height (OrbRoot scale 0.85 instead of 1.0, hit radius 0.153). It was centred at 0.55 with a 0.36 diameter and covered the table.

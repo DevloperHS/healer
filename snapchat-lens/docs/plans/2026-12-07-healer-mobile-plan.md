@@ -2,15 +2,15 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build HEALER Mobile, a standalone Snapchat phone Lens that guides a chakra meditation with touch controls, as described in `mobile/docs/2026-12-07-healer-mobile-design.md`.
+**Goal:** Build HEALER Mobile, a standalone Snapchat phone Lens that guides a chakra meditation with touch controls, as described in `snapchat-lens/docs/2026-12-07-healer-mobile-design.md`.
 
-**Architecture:** All decision logic (state machine, chakra table, tap and swipe detection, Glow levels) is pure TypeScript with no Lens Studio APIs, so it is built test-first and run with Node. Thin Lens Studio scripts (touch input, orb, UI, audio, confetti, main) wire that logic to screen-space scene objects. The project lives entirely in `mobile/` and shares nothing with any other project in the repository.
+**Architecture:** All decision logic (state machine, chakra table, tap and swipe detection, Glow levels) is pure TypeScript with no Lens Studio APIs, so it is built test-first and run with Node. Thin Lens Studio scripts (touch input, orb, UI, audio, confetti, main) wire that logic to screen-space scene objects. The project lives entirely in `snapchat-lens/` and shares nothing with any other project in the repository.
 
 **Tech Stack:** Lens Studio 5.25 (phone Lens target), TypeScript, Node 24 built-in test runner (`node --test`), Python with Pillow for generating image assets.
 
 ## Global Constraints
 
-- The project is standalone: nothing under `mobile/` imports from, links to, or reads files outside `mobile/`.
+- The project is standalone: nothing under `snapchat-lens/` imports from, links to, or reads files outside `snapchat-lens/`.
 - Phone Lens target. Spectacles-only packages (Interaction Kit, UI Kit) are not used.
 - Lens name is `HEALER`.
 - Sentence case. The start screen is wordless: only the HEALER wordmark and the one-dot and two-dot symbols.
@@ -28,7 +28,7 @@
 ## File Structure
 
 ```
-mobile/
+snapchat-lens/
 ├── .gitignore
 ├── package.json                      # test runner config only
 ├── README.md                         # how to open, run and test
@@ -67,17 +67,17 @@ Pure-logic files import nothing from each other. Tests import them with the `.ts
 ### Task 1: Project scaffold and test runner
 
 **Files:**
-- Create: `mobile/package.json`
-- Create: `mobile/.gitignore`
-- Create: `mobile/README.md`
-- Create: `mobile/HealerMobile.esproj` (through Lens Studio)
+- Create: `snapchat-lens/package.json`
+- Create: `snapchat-lens/.gitignore`
+- Create: `snapchat-lens/README.md`
+- Create: `snapchat-lens/HealerMobile.esproj` (through Lens Studio)
 
 **Interfaces:**
-- Produces: the command `npm test` (run inside `mobile/`) that executes every `tests/*.test.ts`; an empty phone-target Lens Studio project.
+- Produces: the command `npm test` (run inside `snapchat-lens/`) that executes every `tests/*.test.ts`; an empty phone-target Lens Studio project.
 
 - [ ] **Step 1: Write the test runner config**
 
-`mobile/package.json`:
+`snapchat-lens/package.json`:
 
 ```json
 {
@@ -92,7 +92,7 @@ Pure-logic files import nothing from each other. Tests import them with the `.ts
 
 - [ ] **Step 2: Write `.gitignore`**
 
-`mobile/.gitignore`:
+`snapchat-lens/.gitignore`:
 
 ```
 Cache/
@@ -106,7 +106,7 @@ node_modules/
 
 - [ ] **Step 3: Create the Lens Studio project**
 
-In Lens Studio 5.25: File > New Project > choose the empty Lens template for Snapchat (phone, not Spectacles). Save it as `mobile/HealerMobile.esproj` (so the project files sit directly in `mobile/`). In Project Settings set Lens name to `HEALER`.
+In Lens Studio 5.25: File > New Project > choose the empty Lens template for Snapchat (phone, not Spectacles). Save it as `snapchat-lens/HealerMobile.esproj` (so the project files sit directly in `snapchat-lens/`). In Project Settings set Lens name to `HEALER`.
 
 Run: `ls mobile` from the repository root.
 Expected: `HealerMobile.esproj`, `Assets`, `Packages` or similar Lens Studio folders appear next to `package.json`.
@@ -115,12 +115,12 @@ Expected: `HealerMobile.esproj`, `Assets`, `Packages` or similar Lens Studio fol
 
 Open Project Settings and confirm the Lens target is a phone (Snapchat) target. In the Asset Browser, confirm no Interaction Kit or UI Kit package is installed.
 
-Run: `ls mobile/Packages` (if the folder exists).
+Run: `ls snapchat-lens/Packages` (if the folder exists).
 Expected: no `InteractionKit.lspkg` and no `UIKit.lspkg`.
 
 - [ ] **Step 5: Write the README**
 
-`mobile/README.md`:
+`snapchat-lens/README.md`:
 
 ```markdown
 # HEALER Mobile
@@ -135,13 +135,13 @@ A standalone phone Lens: a calm chakra meditation with touch controls.
 
 - [ ] **Step 6: Verify the runner starts**
 
-Run: `cd mobile && npm test`
+Run: `cd snapchat-lens && npm test`
 Expected: exits with a "no test files" style message and no crash from the runner itself.
 
 - [ ] **Step 7: Commit**
 
 ```bash
-git add mobile/package.json mobile/.gitignore mobile/README.md mobile/HealerMobile.esproj mobile/Assets mobile/Packages
+git add snapchat-lens/package.json snapchat-lens/.gitignore snapchat-lens/README.md snapchat-lens/HealerMobile.esproj snapchat-lens/Assets snapchat-lens/Packages
 git commit -m "Scaffold the HEALER Mobile project and test runner"
 ```
 
@@ -150,15 +150,15 @@ git commit -m "Scaffold the HEALER Mobile project and test runner"
 ### Task 2: Tap detector
 
 **Files:**
-- Create: `mobile/Assets/Scripts/logic/HealerTapDetector.ts`
-- Test: `mobile/tests/tap-detector.test.ts`
+- Create: `snapchat-lens/Assets/Scripts/logic/HealerTapDetector.ts`
+- Test: `snapchat-lens/tests/tap-detector.test.ts`
 
 **Interfaces:**
 - Produces: `export type TapResult = "single" | "double" | "pending"` and `export class HealerTapDetector` with `constructor(windowSec = 0.5)`, `registerTap(nowSec: number, immediateSingle: boolean): TapResult`, `update(nowSec: number): boolean` (true when a deferred single tap should fire), `hasPending(): boolean`, `cancel(): void`.
 
 - [ ] **Step 1: Write the failing tests**
 
-`mobile/tests/tap-detector.test.ts`:
+`snapchat-lens/tests/tap-detector.test.ts`:
 
 ```ts
 import { test } from "node:test";
@@ -205,12 +205,12 @@ test("cancel clears pending and armed taps", () => {
 
 - [ ] **Step 2: Run the tests to verify they fail**
 
-Run: `cd mobile && npm test`
+Run: `cd snapchat-lens && npm test`
 Expected: FAIL, cannot find module `HealerTapDetector.ts`.
 
 - [ ] **Step 3: Write the implementation**
 
-`mobile/Assets/Scripts/logic/HealerTapDetector.ts`:
+`snapchat-lens/Assets/Scripts/logic/HealerTapDetector.ts`:
 
 ```ts
 // HealerTapDetector: pure tap and double-tap timing. No scene access.
@@ -269,13 +269,13 @@ export class HealerTapDetector {
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `cd mobile && npm test`
+Run: `cd snapchat-lens && npm test`
 Expected: 5 tests pass.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add mobile/Assets/Scripts/logic/HealerTapDetector.ts mobile/tests/tap-detector.test.ts
+git add snapchat-lens/Assets/Scripts/logic/HealerTapDetector.ts snapchat-lens/tests/tap-detector.test.ts
 git commit -m "Add tap and double-tap detector with tests"
 ```
 
@@ -284,8 +284,8 @@ git commit -m "Add tap and double-tap detector with tests"
 ### Task 3: Session state machine
 
 **Files:**
-- Create: `mobile/Assets/Scripts/logic/HealerState.ts`
-- Test: `mobile/tests/state.test.ts`
+- Create: `snapchat-lens/Assets/Scripts/logic/HealerState.ts`
+- Test: `snapchat-lens/tests/state.test.ts`
 
 **Interfaces:**
 - Produces: `export type HealerPhase = "Start" | "ChakraPicking" | "Picked" | "TimerPanelOpen" | "TimerSet" | "Running" | "Finished"` and `export class HealerState` with:
@@ -297,7 +297,7 @@ git commit -m "Add tap and double-tap detector with tests"
 
 - [ ] **Step 1: Write the failing tests**
 
-`mobile/tests/state.test.ts`:
+`snapchat-lens/tests/state.test.ts`:
 
 ```ts
 import { test } from "node:test";
@@ -407,12 +407,12 @@ test("finished returns to picked and clears the timer", () => {
 
 - [ ] **Step 2: Run the tests to verify they fail**
 
-Run: `cd mobile && npm test`
+Run: `cd snapchat-lens && npm test`
 Expected: FAIL, cannot find module `HealerState.ts`.
 
 - [ ] **Step 3: Write the implementation**
 
-`mobile/Assets/Scripts/logic/HealerState.ts`:
+`snapchat-lens/Assets/Scripts/logic/HealerState.ts`:
 
 ```ts
 // HealerState: the pure state machine for the HEALER flow. No scene access, no imports.
@@ -543,13 +543,13 @@ export class HealerState {
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `cd mobile && npm test`
+Run: `cd snapchat-lens && npm test`
 Expected: all state and tap tests pass.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add mobile/Assets/Scripts/logic/HealerState.ts mobile/tests/state.test.ts
+git add snapchat-lens/Assets/Scripts/logic/HealerState.ts snapchat-lens/tests/state.test.ts
 git commit -m "Add session state machine with real-clock timing and tests"
 ```
 
@@ -558,15 +558,15 @@ git commit -m "Add session state machine with real-clock timing and tests"
 ### Task 4: Chakra table
 
 **Files:**
-- Create: `mobile/Assets/Scripts/logic/HealerChakras.ts`
-- Test: `mobile/tests/chakras.test.ts`
+- Create: `snapchat-lens/Assets/Scripts/logic/HealerChakras.ts`
+- Test: `snapchat-lens/tests/chakras.test.ts`
 
 **Interfaces:**
 - Produces: `export interface ChakraInfo { english: string; sanskrit: string; label: string; rgb: [number, number, number]; chant: string; audioFile: string }` and `export const CHAKRAS: ChakraInfo[]` (seven entries, Root to Crown). `rgb` values are 0 to 1.
 
 - [ ] **Step 1: Write the failing tests**
 
-`mobile/tests/chakras.test.ts`:
+`snapchat-lens/tests/chakras.test.ts`:
 
 ```ts
 import { test } from "node:test";
@@ -604,12 +604,12 @@ test("every chakra names its own audio file", () => {
 
 - [ ] **Step 2: Run to verify failure**
 
-Run: `cd mobile && npm test`
+Run: `cd snapchat-lens && npm test`
 Expected: FAIL, cannot find module `HealerChakras.ts`.
 
 - [ ] **Step 3: Write the implementation**
 
-`mobile/Assets/Scripts/logic/HealerChakras.ts`:
+`snapchat-lens/Assets/Scripts/logic/HealerChakras.ts`:
 
 ```ts
 // HealerChakras: the chakra content table. No scene access, no state.
@@ -641,13 +641,13 @@ export const CHAKRAS: ChakraInfo[] = [
 
 - [ ] **Step 4: Run to verify pass**
 
-Run: `cd mobile && npm test`
+Run: `cd snapchat-lens && npm test`
 Expected: all tests pass.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add mobile/Assets/Scripts/logic/HealerChakras.ts mobile/tests/chakras.test.ts
+git add snapchat-lens/Assets/Scripts/logic/HealerChakras.ts snapchat-lens/tests/chakras.test.ts
 git commit -m "Add the chakra table with tests"
 ```
 
@@ -656,8 +656,8 @@ git commit -m "Add the chakra table with tests"
 ### Task 5: Touch classifier (tap and swipe)
 
 **Files:**
-- Create: `mobile/Assets/Scripts/logic/HealerTouchClassifier.ts`
-- Test: `mobile/tests/touch-classifier.test.ts`
+- Create: `snapchat-lens/Assets/Scripts/logic/HealerTouchClassifier.ts`
+- Test: `snapchat-lens/tests/touch-classifier.test.ts`
 
 **Interfaces:**
 - Produces: `export type TouchGesture = "tap" | "swipeLeft" | "swipeRight" | "none"` and `export class HealerTouchClassifier` with `constructor(opts?: { tapMaxMove?: number; swipeMinMove?: number; swipeMaxSec?: number; tapMaxSec?: number })`, `start(x: number, y: number, tSec: number): void`, `end(x: number, y: number, tSec: number): TouchGesture`.
@@ -665,7 +665,7 @@ git commit -m "Add the chakra table with tests"
 
 - [ ] **Step 1: Write the failing tests**
 
-`mobile/tests/touch-classifier.test.ts`:
+`snapchat-lens/tests/touch-classifier.test.ts`:
 
 ```ts
 import { test } from "node:test";
@@ -722,12 +722,12 @@ test("end without start is nothing", () => {
 
 - [ ] **Step 2: Run to verify failure**
 
-Run: `cd mobile && npm test`
+Run: `cd snapchat-lens && npm test`
 Expected: FAIL, cannot find module `HealerTouchClassifier.ts`.
 
 - [ ] **Step 3: Write the implementation**
 
-`mobile/Assets/Scripts/logic/HealerTouchClassifier.ts`:
+`snapchat-lens/Assets/Scripts/logic/HealerTouchClassifier.ts`:
 
 ```ts
 // HealerTouchClassifier: turns one touch (start point, end point, times) into a gesture.
@@ -785,13 +785,13 @@ export class HealerTouchClassifier {
 
 - [ ] **Step 4: Run to verify pass**
 
-Run: `cd mobile && npm test`
+Run: `cd snapchat-lens && npm test`
 Expected: all tests pass.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add mobile/Assets/Scripts/logic/HealerTouchClassifier.ts mobile/tests/touch-classifier.test.ts
+git add snapchat-lens/Assets/Scripts/logic/HealerTouchClassifier.ts snapchat-lens/tests/touch-classifier.test.ts
 git commit -m "Add tap and swipe classifier with tests"
 ```
 
@@ -800,15 +800,15 @@ git commit -m "Add tap and swipe classifier with tests"
 ### Task 6: Glow levels
 
 **Files:**
-- Create: `mobile/Assets/Scripts/logic/HealerGlow.ts`
-- Test: `mobile/tests/glow.test.ts`
+- Create: `snapchat-lens/Assets/Scripts/logic/HealerGlow.ts`
+- Test: `snapchat-lens/tests/glow.test.ts`
 
 **Interfaces:**
 - Produces: `export type GlowLevel = "low" | "med" | "high"`, `export interface GlowSettings { sceneBrightness: number; haloScale: number; orbAlpha: number }`, `export const GLOW: Record<GlowLevel, GlowSettings>`, `export const DEFAULT_GLOW: GlowLevel = "med"`.
 
 - [ ] **Step 1: Write the failing tests**
 
-`mobile/tests/glow.test.ts`:
+`snapchat-lens/tests/glow.test.ts`:
 
 ```ts
 import { test } from "node:test";
@@ -838,12 +838,12 @@ test("values stay in a safe range", () => {
 
 - [ ] **Step 2: Run to verify failure**
 
-Run: `cd mobile && npm test`
+Run: `cd snapchat-lens && npm test`
 Expected: FAIL, cannot find module `HealerGlow.ts`.
 
 - [ ] **Step 3: Write the implementation**
 
-`mobile/Assets/Scripts/logic/HealerGlow.ts`:
+`snapchat-lens/Assets/Scripts/logic/HealerGlow.ts`:
 
 ```ts
 // HealerGlow: brightness settings for the three Glow levels. Pure data.
@@ -867,13 +867,13 @@ export const DEFAULT_GLOW: GlowLevel = "med";
 
 - [ ] **Step 4: Run to verify pass**
 
-Run: `cd mobile && npm test`
+Run: `cd snapchat-lens && npm test`
 Expected: all five test files pass.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add mobile/Assets/Scripts/logic/HealerGlow.ts mobile/tests/glow.test.ts
+git add snapchat-lens/Assets/Scripts/logic/HealerGlow.ts snapchat-lens/tests/glow.test.ts
 git commit -m "Add Glow level settings with tests"
 ```
 
@@ -882,19 +882,19 @@ git commit -m "Add Glow level settings with tests"
 ### Task 7: Image and audio assets
 
 **Files:**
-- Create: `mobile/tools/make_assets.py`
-- Create: `mobile/Assets/Images/orb.png`, `halo.png`, `glow.png`, `pill.png`, `dot.png`, `chevron_left.png`, `chevron_right.png`, `tick.png`, `gear.png`, `bar.png`
-- Create: `mobile/Assets/Audio/` with 7 chants, `Music.mp3`, `Applause.mp3`, `Pop.wav`
+- Create: `snapchat-lens/tools/make_assets.py`
+- Create: `snapchat-lens/Assets/Images/orb.png`, `halo.png`, `glow.png`, `pill.png`, `dot.png`, `chevron_left.png`, `chevron_right.png`, `tick.png`, `gear.png`, `bar.png`
+- Create: `snapchat-lens/Assets/Audio/` with 7 chants, `Music.mp3`, `Applause.mp3`, `Pop.wav`
 
 **Interfaces:**
 - Produces: the image file names above (square PNGs with transparency, white artwork unless noted, so Lens Studio tints them with `baseColor`) and the audio file names `Chakra1Root.mp3` ... `Chakra7Crown.mp3`, `Music.mp3`, `Applause.mp3`, `Pop.wav`.
 
 - [ ] **Step 1: Write the asset generator**
 
-`mobile/tools/make_assets.py`:
+`snapchat-lens/tools/make_assets.py`:
 
 ```python
-"""Generates HEALER Mobile's own images. Run from the repository root: python mobile/tools/make_assets.py"""
+"""Generates HEALER Mobile's own images. Run from the repository root: python snapchat-lens/tools/make_assets.py"""
 import math, os
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -957,12 +957,12 @@ print("images written to", os.path.abspath(OUT))
 
 - [ ] **Step 2: Generate the images**
 
-Run: `python mobile/tools/make_assets.py`
-Expected: prints `images written to .../mobile/Assets/Images`, and ten PNG files exist there.
+Run: `python snapchat-lens/tools/make_assets.py`
+Expected: prints `images written to .../snapchat-lens/Assets/Images`, and ten PNG files exist there.
 
 - [ ] **Step 3: Check the images by eye**
 
-Open `mobile/Assets/Images/orb.png`, `halo.png`, `gear.png` and `tick.png`.
+Open `snapchat-lens/Assets/Images/orb.png`, `halo.png`, `gear.png` and `tick.png`.
 Expected: a soft white disc, a thin ring, a gear and a tick, all white on transparent. If any shape looks wrong, adjust the numbers in `make_assets.py` and run it again.
 
 - [ ] **Step 4: Add the audio files**
@@ -970,31 +970,31 @@ Expected: a soft white disc, a thin ring, a gear and a tick, all white on transp
 These are the same recordings used for the Spectacles Lens. This one-time step puts a copy inside this project; after it, nothing refers to the other folder. Run from the repository root:
 
 ```bash
-mkdir -p mobile/Assets/Audio
-cp Assets/GeneratedSFX/ChakraFull1Root.mp3 mobile/Assets/Audio/Chakra1Root.mp3
-cp Assets/GeneratedSFX/ChakraFull2Sacral.mp3 mobile/Assets/Audio/Chakra2Sacral.mp3
-cp Assets/GeneratedSFX/ChakraFull3SolarPlexus.mp3 mobile/Assets/Audio/Chakra3SolarPlexus.mp3
-cp Assets/GeneratedSFX/ChakraFull4Heart.mp3 mobile/Assets/Audio/Chakra4Heart.mp3
-cp Assets/GeneratedSFX/ChakraFull5Throat.mp3 mobile/Assets/Audio/Chakra5Throat.mp3
-cp Assets/GeneratedSFX/ChakraFull6ThirdEye.mp3 mobile/Assets/Audio/Chakra6ThirdEye.mp3
-cp Assets/GeneratedSFX/ChakraFull7Crown.mp3 mobile/Assets/Audio/Chakra7Crown.mp3
-cp Assets/GeneratedSFX/BackgroundMusic_Healing.mp3 mobile/Assets/Audio/Music.mp3
-cp Assets/GeneratedSFX/Applause.mp3 mobile/Assets/Audio/Applause.mp3
-cp Assets/GeneratedSFX/BubblePop.wav mobile/Assets/Audio/Pop.wav
+mkdir -p snapchat-lens/Assets/Audio
+cp Assets/GeneratedSFX/ChakraFull1Root.mp3 snapchat-lens/Assets/Audio/Chakra1Root.mp3
+cp Assets/GeneratedSFX/ChakraFull2Sacral.mp3 snapchat-lens/Assets/Audio/Chakra2Sacral.mp3
+cp Assets/GeneratedSFX/ChakraFull3SolarPlexus.mp3 snapchat-lens/Assets/Audio/Chakra3SolarPlexus.mp3
+cp Assets/GeneratedSFX/ChakraFull4Heart.mp3 snapchat-lens/Assets/Audio/Chakra4Heart.mp3
+cp Assets/GeneratedSFX/ChakraFull5Throat.mp3 snapchat-lens/Assets/Audio/Chakra5Throat.mp3
+cp Assets/GeneratedSFX/ChakraFull6ThirdEye.mp3 snapchat-lens/Assets/Audio/Chakra6ThirdEye.mp3
+cp Assets/GeneratedSFX/ChakraFull7Crown.mp3 snapchat-lens/Assets/Audio/Chakra7Crown.mp3
+cp Assets/GeneratedSFX/BackgroundMusic_Healing.mp3 snapchat-lens/Assets/Audio/Music.mp3
+cp Assets/GeneratedSFX/Applause.mp3 snapchat-lens/Assets/Audio/Applause.mp3
+cp Assets/GeneratedSFX/BubblePop.wav snapchat-lens/Assets/Audio/Pop.wav
 ```
 
-Run: `du -sh mobile/Assets/Audio`
+Run: `du -sh snapchat-lens/Assets/Audio`
 Expected: about 13 MB or less. If the Lens Studio project size warning appears later, re-encode the chants at a lower bitrate with ffmpeg.
 
 - [ ] **Step 5: Verify the chakra table names match the files**
 
-Run: `ls mobile/Assets/Audio`
+Run: `ls snapchat-lens/Assets/Audio`
 Expected: the seven `Chakra*.mp3` names exactly as in `HealerChakras.ts`, plus `Music.mp3`, `Applause.mp3` and `Pop.wav`.
 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add mobile/tools/make_assets.py mobile/Assets/Images mobile/Assets/Audio
+git add snapchat-lens/tools/make_assets.py snapchat-lens/Assets/Images snapchat-lens/Assets/Audio
 git commit -m "Add generated images and this project's audio files"
 ```
 
@@ -1003,8 +1003,8 @@ git commit -m "Add generated images and this project's audio files"
 ### Task 8: Scene, orb and dim room
 
 **Files:**
-- Create: `mobile/Assets/Scripts/HealerOrbController.ts`
-- Modify: `mobile/Assets/Scene.scene` (through Lens Studio or the editor tools)
+- Create: `snapchat-lens/Assets/Scripts/HealerOrbController.ts`
+- Modify: `snapchat-lens/Assets/Scene.scene` (through Lens Studio or the editor tools)
 
 **Interfaces:**
 - Consumes: `CHAKRAS`, `GLOW` and `GlowLevel` from the logic folder.
@@ -1023,11 +1023,11 @@ Scene hierarchy to create, all under one Orthographic Camera with a screen-space
 
 - [ ] **Step 1: Create the scene objects**
 
-In Lens Studio, build the table above. Import the images from `mobile/Assets/Images`. Name every object exactly as shown. Save the project.
+In Lens Studio, build the table above. Import the images from `snapchat-lens/Assets/Images`. Name every object exactly as shown. Save the project.
 
 - [ ] **Step 2: Write the orb controller**
 
-`mobile/Assets/Scripts/HealerOrbController.ts`:
+`snapchat-lens/Assets/Scripts/HealerOrbController.ts`:
 
 ```ts
 import { GLOW, GlowLevel, DEFAULT_GLOW } from "./logic/HealerGlow";
@@ -1132,7 +1132,7 @@ Expected: a dark warm screen with a small soft orb and a thin ring near the cent
 - [ ] **Step 6: Commit**
 
 ```bash
-git add mobile/Assets mobile/HealerMobile.esproj
+git add snapchat-lens/Assets snapchat-lens/HealerMobile.esproj
 git commit -m "Add the dim room scene and orb controller"
 ```
 
@@ -1141,7 +1141,7 @@ git commit -m "Add the dim room scene and orb controller"
 ### Task 9: Touch input
 
 **Files:**
-- Create: `mobile/Assets/Scripts/HealerTouchInput.ts`
+- Create: `snapchat-lens/Assets/Scripts/HealerTouchInput.ts`
 
 **Interfaces:**
 - Consumes: `HealerTouchClassifier`, `HealerTapDetector` (logic folder), and an orb hit-test callback.
@@ -1151,7 +1151,7 @@ Rules from the spec: touches on UI controls are blocked from reaching this scrip
 
 - [ ] **Step 1: Write the script**
 
-`mobile/Assets/Scripts/HealerTouchInput.ts`:
+`snapchat-lens/Assets/Scripts/HealerTouchInput.ts`:
 
 ```ts
 import { HealerTouchClassifier } from "./logic/HealerTouchClassifier";
@@ -1231,7 +1231,7 @@ Expected: the log shows `gesture tap`. Remove the `print` line afterwards.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add mobile/Assets/Scripts/HealerTouchInput.ts mobile/Assets/Scene.scene
+git add snapchat-lens/Assets/Scripts/HealerTouchInput.ts snapchat-lens/Assets/Scene.scene
 git commit -m "Add touch input for taps and swipes"
 ```
 
@@ -1240,8 +1240,8 @@ git commit -m "Add touch input for taps and swipes"
 ### Task 10: Screen UI
 
 **Files:**
-- Create: `mobile/Assets/Scripts/HealerUI.ts`
-- Modify: `mobile/Assets/Scene.scene`
+- Create: `snapchat-lens/Assets/Scripts/HealerUI.ts`
+- Modify: `snapchat-lens/Assets/Scene.scene`
 
 **Interfaces:**
 - Consumes: `GLOW`, `GlowLevel`.
@@ -1270,7 +1270,7 @@ Build the hierarchy above in Lens Studio. Name objects exactly as shown. Use whi
 
 - [ ] **Step 2: Write the UI script**
 
-`mobile/Assets/Scripts/HealerUI.ts`:
+`snapchat-lens/Assets/Scripts/HealerUI.ts`:
 
 ```ts
 import { GlowLevel } from "./logic/HealerGlow";
@@ -1434,7 +1434,7 @@ Expected: the HEALER wordmark above the orb and the one-dot and two-dot symbols 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add mobile/Assets/Scripts/HealerUI.ts mobile/Assets/Scene.scene
+git add snapchat-lens/Assets/Scripts/HealerUI.ts snapchat-lens/Assets/Scene.scene
 git commit -m "Add the screen-space UI"
 ```
 
@@ -1443,8 +1443,8 @@ git commit -m "Add the screen-space UI"
 ### Task 11: Audio controller
 
 **Files:**
-- Create: `mobile/Assets/Scripts/HealerAudioController.ts`
-- Modify: `mobile/Assets/Scene.scene`
+- Create: `snapchat-lens/Assets/Scripts/HealerAudioController.ts`
+- Modify: `snapchat-lens/Assets/Scene.scene`
 
 **Interfaces:**
 - Produces: `class HealerAudioController extends BaseScriptComponent` with `prepare(): void` (loads music early so wake does not stall), `startMusic(): void` (fade in), `previewChant(index: number): void` (short preview), `playChant(index: number): void` (looping full chant), `stopChant(): void`, `pop(): void`, `applause(): void` (plays, then fades out so it ends about 6.5 seconds in), `stopAll(): void`.
@@ -1453,7 +1453,7 @@ Scene: one `Audio` object with six `AudioComponent`s, set up as the `@input` slo
 
 - [ ] **Step 1: Write the script**
 
-`mobile/Assets/Scripts/HealerAudioController.ts`:
+`snapchat-lens/Assets/Scripts/HealerAudioController.ts`:
 
 ```ts
 @component
@@ -1557,7 +1557,7 @@ export class HealerAudioController extends BaseScriptComponent {
 
 - [ ] **Step 2: Add the audio objects and import the files**
 
-In Lens Studio create an `Audio` object with four `AudioComponent`s (chant, music, applause, pop). Import every file from `mobile/Assets/Audio` as an Audio Track asset. Add `HealerAudioController` and fill every input; list the chants in Root to Crown order.
+In Lens Studio create an `Audio` object with four `AudioComponent`s (chant, music, applause, pop). Import every file from `snapchat-lens/Assets/Audio` as an Audio Track asset. Add `HealerAudioController` and fill every input; list the chants in Root to Crown order.
 
 - [ ] **Step 3: Recompile**
 
@@ -1572,7 +1572,7 @@ Expected: no `[HealerAudio] missing audio` lines.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add mobile/Assets/Scripts/HealerAudioController.ts mobile/Assets/Scene.scene
+git add snapchat-lens/Assets/Scripts/HealerAudioController.ts snapchat-lens/Assets/Scene.scene
 git commit -m "Add the audio controller"
 ```
 
@@ -1581,15 +1581,15 @@ git commit -m "Add the audio controller"
 ### Task 12: Confetti
 
 **Files:**
-- Create: `mobile/Assets/Scripts/HealerConfetti.ts`
-- Modify: `mobile/Assets/Scene.scene`
+- Create: `snapchat-lens/Assets/Scripts/HealerConfetti.ts`
+- Modify: `snapchat-lens/Assets/Scene.scene`
 
 **Interfaces:**
 - Produces: `class HealerConfetti extends BaseScriptComponent` with `burst(rgbList: Array<[number, number, number]>): void` (starts a soft fall of about 40 small dots from above the orb) and `isRunning(): boolean`.
 
 - [ ] **Step 1: Write the script**
 
-`mobile/Assets/Scripts/HealerConfetti.ts`:
+`snapchat-lens/Assets/Scripts/HealerConfetti.ts`:
 
 ```ts
 @component
@@ -1677,7 +1677,7 @@ Expected: small dots drifting down, spread across the width. Remove the temporar
 - [ ] **Step 5: Commit**
 
 ```bash
-git add mobile/Assets/Scripts/HealerConfetti.ts mobile/Assets/Scene.scene
+git add snapchat-lens/Assets/Scripts/HealerConfetti.ts snapchat-lens/Assets/Scene.scene
 git commit -m "Add the end-of-session confetti"
 ```
 
@@ -1686,8 +1686,8 @@ git commit -m "Add the end-of-session confetti"
 ### Task 13: Main wiring and the full flow
 
 **Files:**
-- Create: `mobile/Assets/Scripts/HealerMobileMain.ts`
-- Modify: `mobile/Assets/Scene.scene`
+- Create: `snapchat-lens/Assets/Scripts/HealerMobileMain.ts`
+- Modify: `snapchat-lens/Assets/Scene.scene`
 
 **Interfaces:**
 - Consumes: every script above, `HealerState`, `CHAKRAS`.
@@ -1704,7 +1704,7 @@ Flow (from the spec):
 
 - [ ] **Step 1: Write the script**
 
-`mobile/Assets/Scripts/HealerMobileMain.ts`:
+`snapchat-lens/Assets/Scripts/HealerMobileMain.ts`:
 
 ```ts
 import { HealerState } from "./logic/HealerState";
@@ -1916,7 +1916,7 @@ Expected after each step, checked by `CapturePanelScreenshotTool`: wordmark gone
 - [ ] **Step 6: Commit**
 
 ```bash
-git add mobile/Assets/Scripts/HealerMobileMain.ts mobile/Assets/Scene.scene
+git add snapchat-lens/Assets/Scripts/HealerMobileMain.ts snapchat-lens/Assets/Scene.scene
 git commit -m "Wire the full meditation flow"
 ```
 
@@ -1925,8 +1925,8 @@ git commit -m "Wire the full meditation flow"
 ### Task 14: In-preview self-test
 
 **Files:**
-- Create: `mobile/Assets/Scripts/HealerSelfTest.ts`
-- Modify: `mobile/Assets/Scene.scene`
+- Create: `snapchat-lens/Assets/Scripts/HealerSelfTest.ts`
+- Modify: `snapchat-lens/Assets/Scene.scene`
 
 **Interfaces:**
 - Consumes: `global.healerTest` from Task 13.
@@ -1936,7 +1936,7 @@ The Spectacles LEAF framework is not used here, because it is built for the Spec
 
 - [ ] **Step 1: Write the script**
 
-`mobile/Assets/Scripts/HealerSelfTest.ts`:
+`snapchat-lens/Assets/Scripts/HealerSelfTest.ts`:
 
 ```ts
 @component
@@ -1997,7 +1997,7 @@ Expected: nine `[HEALER-TEST] PASSED ...` lines and no `FAILED`.
 Set `autoRun` back to off, save, then:
 
 ```bash
-git add mobile/Assets/Scripts/HealerSelfTest.ts mobile/Assets/Scene.scene
+git add snapchat-lens/Assets/Scripts/HealerSelfTest.ts snapchat-lens/Assets/Scene.scene
 git commit -m "Add an in-preview flow self-test"
 ```
 
@@ -2006,8 +2006,8 @@ git commit -m "Add an in-preview flow self-test"
 ### Task 15: Real-clock check, Glow check, size and icon
 
 **Files:**
-- Modify: `mobile/Assets/Scene.scene`, `mobile/HealerMobile.esproj` (icon and name)
-- Create: `mobile/docs/test-report.md`
+- Modify: `snapchat-lens/Assets/Scene.scene`, `snapchat-lens/HealerMobile.esproj` (icon and name)
+- Create: `snapchat-lens/docs/test-report.md`
 
 **Interfaces:**
 - Consumes: the finished Lens.
@@ -2029,27 +2029,27 @@ Check the Lens size in Lens Studio's Project Settings or the Publish dialog.
 Expected: comfortably under the phone Lens size limit shown there. If it is over, re-encode the chants smaller:
 
 ```bash
-ffmpeg -i mobile/Assets/Audio/Chakra1Root.mp3 -b:a 48k -ac 1 mobile/Assets/Audio/tmp.mp3 && mv mobile/Assets/Audio/tmp.mp3 mobile/Assets/Audio/Chakra1Root.mp3
+ffmpeg -i snapchat-lens/Assets/Audio/Chakra1Root.mp3 -b:a 48k -ac 1 snapchat-lens/Assets/Audio/tmp.mp3 && mv snapchat-lens/Assets/Audio/tmp.mp3 snapchat-lens/Assets/Audio/Chakra1Root.mp3
 ```
 
 Repeat for the other six chants, then re-import them in Lens Studio.
 
 - [ ] **Step 4: Icon**
 
-Set the Lens icon in Project Settings to `devpost/healer-icon.png` copied into `mobile/Assets/Images/healer-icon.png` first:
+Set the Lens icon in Project Settings to `devpost/healer-icon.png` copied into `snapchat-lens/Assets/Images/healer-icon.png` first:
 
 ```bash
-cp devpost/healer-icon.png mobile/Assets/Images/healer-icon.png
+cp devpost/healer-icon.png snapchat-lens/Assets/Images/healer-icon.png
 ```
 
 - [ ] **Step 5: Write the report**
 
-`mobile/docs/test-report.md` with three sections: logic tests (output of `npm test`), preview checks (self-test lines, soak numbers, Glow screenshots noted), and phone checks (filled in during Task 16).
+`snapchat-lens/docs/test-report.md` with three sections: logic tests (output of `npm test`), preview checks (self-test lines, soak numbers, Glow screenshots noted), and phone checks (filled in during Task 16).
 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add mobile/docs/test-report.md mobile/Assets mobile/HealerMobile.esproj
+git add snapchat-lens/docs/test-report.md snapchat-lens/Assets snapchat-lens/HealerMobile.esproj
 git commit -m "Record real-clock, Glow and size checks"
 ```
 
@@ -2058,7 +2058,7 @@ git commit -m "Record real-clock, Glow and size checks"
 ### Task 16: Test on a real phone
 
 **Files:**
-- Modify: `mobile/docs/test-report.md`
+- Modify: `snapchat-lens/docs/test-report.md`
 
 **Interfaces:**
 - Consumes: a phone with Snapchat signed in to the same account as Lens Studio.
@@ -2080,12 +2080,12 @@ Expected: every step works by touch; sound plays; confetti and applause at the e
 
 - [ ] **Step 4: Record the results**
 
-Add the answers to the phone section of `mobile/docs/test-report.md`. If swipe or double-tap timing feels off, change `HealerTouchClassifier` defaults or the `HealerTapDetector` window, add a test for the new value, and repeat.
+Add the answers to the phone section of `snapchat-lens/docs/test-report.md`. If swipe or double-tap timing feels off, change `HealerTouchClassifier` defaults or the `HealerTapDetector` window, add a test for the new value, and repeat.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add mobile/docs/test-report.md mobile/Assets/Scripts/logic mobile/tests
+git add snapchat-lens/docs/test-report.md snapchat-lens/Assets/Scripts/logic snapchat-lens/tests
 git commit -m "Record phone test results and tune touch timing"
 ```
 
@@ -2095,7 +2095,7 @@ git commit -m "Record phone test results and tune touch timing"
 
 | Spec item | Task |
 |---|---|
-| Standalone project in `mobile/`, phone target | 1 |
+| Standalone project in `snapchat-lens/`, phone target | 1 |
 | Start screen, wake, choose, timer, run, finish | 8, 10, 13 |
 | Touch: tap, double tap, swipe | 5, 9, 13 |
 | Seven chakras, label format, chants | 4, 13 |

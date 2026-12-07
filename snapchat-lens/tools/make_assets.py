@@ -1,4 +1,4 @@
-"""Generates HEALER Mobile's own images. Run from the repository root: python mobile/tools/make_assets.py"""
+"""Generates HEALER Mobile's own images. Run from the repository root: python snapchat-lens/tools/make_assets.py"""
 import math, os
 from PIL import Image, ImageDraw, ImageFilter
 
