@@ -13,10 +13,12 @@ export class HealerOrbController extends BaseScriptComponent {
   /** Hit radius as a fraction of screen HEIGHT. The orb image is 4.0 units wide each side (of a 20 unit tall screen); its visible edge sits at about 0.89 of that, so the drawn orb at full scale is about 0.18 of the height (36 percent diameter). */
   @input orbRadiusNorm: number = 0.18;
 
+  private static readonly INTRO_END = 1.75; // start-up fade-in; the orb, rim and glow are done after 1.2 s
   private t = 0;
+  private introT = 0;
+  private introA = 0; // 0 at Lens start, smooth to 1
   private waking = false;
   private wakeT = 0;
-  private wakeDone = false;
   private baseScale = 0.45;
   private pulseT = 1;
   private haloFade = 1;
@@ -40,7 +42,7 @@ export class HealerOrbController extends BaseScriptComponent {
   }
 
   isAnimating(): boolean {
-    return this.waking;
+    return this.waking || this.introT < HealerOrbController.INTRO_END;
   }
 
   applyGlow(level: GlowLevel) {
@@ -66,10 +68,11 @@ export class HealerOrbController extends BaseScriptComponent {
 
   private paint() {
     const c = this.color;
-    this.orbImage.mainPass.baseColor = new vec4(c.r, c.g, c.b, this.glow.orbAlpha);
-    this.rimImage.mainPass.baseColor = new vec4(Math.min(1, c.r + 0.25), Math.min(1, c.g + 0.25), Math.min(1, c.b + 0.25), 0.9);
-    this.glowImage.mainPass.baseColor = new vec4(c.r, c.g, c.b, 0.35 * this.glow.haloScale);
-    this.haloImage.mainPass.baseColor = new vec4(1, 1, 1, 0.35 * this.glow.haloScale * this.haloFade);
+    const a = this.introA;
+    this.orbImage.mainPass.baseColor = new vec4(c.r, c.g, c.b, this.glow.orbAlpha * a);
+    this.rimImage.mainPass.baseColor = new vec4(Math.min(1, c.r + 0.25), Math.min(1, c.g + 0.25), Math.min(1, c.b + 0.25), 0.9 * a);
+    this.glowImage.mainPass.baseColor = new vec4(c.r, c.g, c.b, 0.35 * this.glow.haloScale * a);
+    this.haloImage.mainPass.baseColor = new vec4(1, 1, 1, 0.35 * this.glow.haloScale * this.haloFade * a);
     // Dim overlay over the live camera: darker for Low, lighter for High.
     const overlayAlpha = Math.min(0.85, Math.max(0.4, 1.05 - 0.5 * this.glow.sceneBrightness));
     this.roomImage.mainPass.baseColor = new vec4(0, 0, 0, overlayAlpha);
@@ -78,6 +81,12 @@ export class HealerOrbController extends BaseScriptComponent {
   private update(dt: number) {
     const step = Math.min(dt, 0.05);
     this.t += step;
+    if (this.introT < HealerOrbController.INTRO_END) {
+      this.introT = Math.min(HealerOrbController.INTRO_END, this.introT + step);
+      const x = Math.min(1, this.introT / 1.2);
+      this.introA = x * x * (3 - 2 * x);
+      this.paint();
+    }
     if (this.waking) {
       this.wakeT = Math.min(1, this.wakeT + step / 1.6);
       const e = this.wakeT * this.wakeT * (3 - 2 * this.wakeT);
@@ -86,10 +95,10 @@ export class HealerOrbController extends BaseScriptComponent {
       this.paint();
       if (this.wakeT >= 1) {
         this.waking = false;
-        this.wakeDone = true;
       }
     }
-    const breath = this.wakeDone ? 1 + 0.03 * Math.sin((this.t * 2 * Math.PI) / this.breathSeconds) : 1;
+    // The orb breathes from the start (3 percent), so waking never jumps its scale.
+    const breath = 1 + 0.03 * Math.sin((this.t * 2 * Math.PI) / this.breathSeconds);
     this.pulseT = Math.min(1, this.pulseT + step / 0.3);
     const pulse = 1 + 0.04 * Math.sin(this.pulseT * Math.PI);
     const s = this.baseScale * breath * pulse;

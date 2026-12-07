@@ -76,6 +76,12 @@ Preview size: the visible Preview 1 panel at 9:16 portrait, 720 x 1280 pixels, f
 
 Polish done in this pass: timer panel pills are larger (about 65 percent of the panel height, was 58) with thicker outlines and `5 min` text size 23; dark translucent fill (black, alpha 0.4) behind the arrow buttons, the gear (now a ringed disc) and the progress track; the Glow bar now has the same dark fill and taller pills; the label is slightly smaller (56 / 33) with a soft dark shadow.
 
+Start-up (image `mobile/docs/v1.2-start-up.png`: phone Preview 1 at 720 x 1280 at 0.3, 0.6, 1.0, 1.5, 2.2 and 4.0 s after Lens start, above the video frames at 8.0, 8.6, 9.2, 10.0, 11.0 and 12.5 s):
+- The screen starts empty. The orb, rim and glow fade in over 1.2 s, the two pills from 0.4 s, the HEALER wordmark from 0.8 s; all are done at 1.75 s (smoothstep, one clock). Two ripple rings (halo.png, own material each) loop with period 4.6 s, the second half a cycle behind, scale 0.88 to 1.38, opacity a*sin(pi*p)*0.3. The orb breathes 3 percent over 7 s from the start (and through the wake, so no jump). The single dot pulses at 2.0 s of each cycle, the two dots together at 3.4 s.
+- Taps on the orb during the fade-in are ignored (log: `busy=true phase=Start` for a tap sent during the fade-in; a tap after it logs `busy=false` and wakes the orb, label Root Chakra appears). On waking the start screen fades out over 0.6 s. The test hook bypasses the busy guard, so the self-test passes (9 PASSED).
+- The frames were captured by holding the Lens clock at each time (temporary code, removed), so they are exact Lens times. Measured pacing: in Preview 1 the 1.75 s fade-in took about 2.6 to 2.7 s of wall time (about 0.65x real time), so the phone would run it faster than the Preview does.
+- Arrows: not nudged outward; at 720 px wide the arrow frame's outer edge is only about 12 px from the screen edge, so a 10 px shift would leave them nearly clipped.
+
 Remaining known differences from the video:
 - The gear is top left (the video has it top right); this is intended, to stay clear of Snapchat's own buttons on the right.
 - The arrows stay visible while the Glow bar is open (the video hides them); not changed because it is HealerUI logic.

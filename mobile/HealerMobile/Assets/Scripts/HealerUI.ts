@@ -28,6 +28,13 @@ export class HealerUI extends BaseScriptComponent {
   @input barTransform: ScreenTransform; // the Fill container: its right edge moves left as the session runs
   @input barFillImages: Image[]; // left cap, middle, right cap of the fill (own material each)
   @input barConnectorImage: Image; // the line from the track down to the orb
+  @input ringA: SceneObject; // start-screen ripple rings (children of OrbRoot, own material each)
+  @input ringB: SceneObject;
+  @input oneDot: SceneObject; // start pills
+  @input twoDots: SceneObject;
+  @input dotSingle: SceneObject; // the dot inside the one-dot pill
+  @input dotA: SceneObject; // the two dots inside the two-dot pill
+  @input dotB: SceneObject;
 
   /** Smallest fill width as a fraction of the track's inner width: the fill's height (two end caps) over its full width, 0.9 / 7.4. */
   private static readonly FILL_MIN = 0.9 / 7.4;
@@ -43,6 +50,21 @@ export class HealerUI extends BaseScriptComponent {
   private barVisible = false;
   private barFraction = 1;
   private arrowsWanted = false; // true only in the picking state
+
+  // Start screen animation (one clock: introT). Times in seconds from Lens start.
+  private static readonly INTRO_END = 1.75;
+  private static readonly OUT_SEC = 0.6; // start screen fades out over this long when the orb wakes
+  private static readonly RING_PERIOD = 4.6;
+  private introT = 0;
+  private outT = -1; // -1: not fading out; otherwise seconds since the fade-out began
+  private startActive = true;
+  private pillMats: Pass[] = [];
+  private pillBase: vec4[] = [];
+  private dotMats: Pass[] = [];
+  private dotBase: vec4[] = [];
+  private ringMats: Pass[] = [];
+  private wordText: Text;
+  private wordBase: vec4;
 
   onAwake() {
     // Taps on the controls must not fall through to Snapchat's own touch handling.
@@ -66,18 +88,24 @@ export class HealerUI extends BaseScriptComponent {
     this.glowMedTouch.onTap.add(g("med"));
     this.glowHighTouch.onTap.add(g("high"));
     this.createEvent("UpdateEvent").bind(() => this.update(getDeltaTime()));
+    this.collectStartMaterials();
     this.showStart();
+    this.updateStart(); // first frame: everything invisible
   }
 
   onArrow(cb: (d: -1 | 1) => void) { this.arrowCbs.push(cb); }
   onTimerPick(cb: (m: number) => void) { this.timerCbs.push(cb); }
   onTimerConfirm(cb: () => void) { this.confirmCbs.push(cb); }
   onGlow(cb: (l: GlowLevel) => void) { this.glowCbs.push(cb); }
-  isAnimating(): boolean { return this.fades > 0; }
+  isAnimating(): boolean { return this.fades > 0 || this.introT < HealerUI.INTRO_END || (this.startActive && this.outT >= 0); }
 
   showStart() {
     this.wordmark.enabled = true;
     this.startDots.enabled = true;
+    this.ringA.enabled = true;
+    this.ringB.enabled = true;
+    this.startActive = true;
+    this.outT = -1;
     this.labelObject.enabled = false;
     this.arrowsWanted = false;
     this.glowMenu.enabled = false;
@@ -89,8 +117,8 @@ export class HealerUI extends BaseScriptComponent {
   }
 
   showPicking(label: string) {
-    this.wordmark.enabled = false;
-    this.startDots.enabled = false;
+    // The start screen fades out smoothly (updateStart disables the objects when it is done).
+    if (this.startActive && this.outT < 0) this.outT = 0;
     this.labelObject.enabled = true;
     this.setLabel(label);
     this.arrowsWanted = true;
@@ -178,11 +206,84 @@ export class HealerUI extends BaseScriptComponent {
   }
 
   private update(dt: number) {
+    this.updateStart(Math.min(dt, 0.05));
     if (!this.barVisible) return;
     this.barBright = Math.max(0, this.barBright - dt / 4);
     const alpha = this.barBaseAlpha + (0.95 - this.barBaseAlpha) * this.barBright;
     this.barImage.mainPass.baseColor = new vec4(1, 1, 1, alpha);
     this.barConnectorImage.mainPass.baseColor = new vec4(1, 1, 1, alpha);
     this.barFillImages.forEach(im => (im.mainPass.baseColor = new vec4(0.88, 0.88, 0.9, alpha)));
+  }
+
+  private static ease(x: number): number {
+    const c = Math.min(1, Math.max(0, x));
+    return c * c * (3 - 2 * c);
+  }
+
+  private collectStartMaterials() {
+    const pass = (o: SceneObject) => (o.getComponent("Component.Image") as Image).mainPass;
+    this.pillMats = [pass(this.oneDot), pass(this.twoDots)];
+    this.dotMats = [pass(this.dotSingle)]; // DotA and DotB share the same material
+    this.ringMats = [pass(this.ringA), pass(this.ringB)];
+    this.pillBase = this.pillMats.map(m => m.baseColor);
+    this.dotBase = this.dotMats.map(m => m.baseColor);
+    this.wordText = this.wordmark.getComponent("Component.Text") as Text;
+    this.wordBase = this.wordText.textFill.color;
+  }
+
+  /** Drives the start screen: staggered fade-in, ripple rings, taking-turns dot pulses, fade-out on wake. */
+  private updateStart(dt: number = 0) {
+    if (!this.startActive) return;
+    this.introT += dt;
+    let out = 1;
+    if (this.outT >= 0) {
+      this.outT += dt;
+      out = 1 - HealerUI.ease(this.outT / HealerUI.OUT_SEC);
+    }
+    const t = this.introT;
+    const aOrb = HealerUI.ease(t / 1.2); // rings follow the orb
+    const aPill = HealerUI.ease((t - 0.4) / 1.1) * out;
+    const aWord = HealerUI.ease((t - 0.8) / (HealerUI.INTRO_END - 0.8)) * out;
+
+    this.pillMats.forEach((m, i) => {
+      const b = this.pillBase[i];
+      m.baseColor = new vec4(b.r, b.g, b.b, b.a * aPill);
+    });
+    this.dotMats.forEach((m, i) => {
+      const b = this.dotBase[i];
+      m.baseColor = new vec4(b.r, b.g, b.b, b.a * aPill);
+    });
+    this.wordText.textFill.color = new vec4(this.wordBase.r, this.wordBase.g, this.wordBase.b, this.wordBase.a * aWord);
+
+    // Ripples: period 4.6 s, second ring half a cycle behind; scale 0.88 to 1.38, opacity a * sin(pi p) * 0.3.
+    [this.ringA, this.ringB].forEach((r, i) => {
+      const p = (t / HealerUI.RING_PERIOD + i * 0.5) % 1;
+      const e = 1 - (1 - p) * (1 - p);
+      const sc = 0.88 + 0.5 * e;
+      r.getTransform().setLocalScale(new vec3(sc, sc, 1));
+      this.ringMats[i].baseColor = new vec4(1, 1, 1, aOrb * out * Math.sin(Math.PI * p) * 0.3);
+    });
+
+    // Dots take turns: the single dot first, then the two dots together, once per ring cycle.
+    const c = t % HealerUI.RING_PERIOD;
+    const pulse = (t0: number) => {
+      const u = (c - t0) / 0.5;
+      return u >= 0 && u <= 1 ? Math.sin(Math.PI * u) : 0;
+    };
+    const sSingle = 1 + 0.7 * pulse(2.0);
+    const sPair = 1 + 0.7 * pulse(3.4);
+    this.dotSingle.getTransform().setLocalScale(new vec3(sSingle, sSingle, 1));
+    this.dotA.getTransform().setLocalScale(new vec3(sPair, sPair, 1));
+    this.dotB.getTransform().setLocalScale(new vec3(sPair, sPair, 1));
+
+    if (this.outT >= HealerUI.OUT_SEC) {
+      this.startActive = false;
+      this.outT = -1;
+      this.introT = HealerUI.INTRO_END;
+      this.wordmark.enabled = false;
+      this.startDots.enabled = false;
+      this.ringA.enabled = false;
+      this.ringB.enabled = false;
+    }
   }
 }

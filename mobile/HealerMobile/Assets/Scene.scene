@@ -1116,6 +1116,22 @@
   RotationAngle: 0
   Pivot: {x: 0.000000, y: 0.000000}
   ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+- !<SceneObject/277636cd-64b2-408a-b09a-2b9c32970f41>
+  PrefabRemaps:
+    []
+  Name: RingB
+  Enabled: true
+  Layers: 1048576
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 3f89d7d6-5c61-4d04-b984-f8912d3bc5a7
+    - !<own> ac30c30c-5398-4e90-b5b5-40d1e984ad89
 - !<Image/28104d4a-658e-453e-8433-68b1db2a1c0e>
   PrefabRemaps:
     []
@@ -1750,6 +1766,40 @@
     bottom: -0.500000
     right: 0.900000
     top: 0.500000
+- !<ScreenTransform/3f89d7d6-5c61-4d04-b984-f8912d3bc5a7>
+  PrefabRemaps:
+    []
+  Name: Screen Transform
+  Enabled: true
+  IsAdvanced: false
+  Constraints:
+    pinToLeft: false
+    pinToTop: false
+    pinToRight: false
+    pinToBottom: false
+    fixedWidth: false
+    fixedHeight: false
+    deactivatedFixedSprite: false
+    deactivatedFixedPivot: false
+  Pivot: {x: 0.000000, y: 0.000000}
+  Transform:
+    position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    hasSegmentScaleCompensation: false
+  RawMode: true
+  ForceBasic: true
+  EnableDebugRender: false
+  Anchor:
+    left: 0.000000
+    bottom: 0.000000
+    right: 0.000000
+    top: 0.000000
+  Offset:
+    left: -3.600000
+    bottom: -3.600000
+    right: 3.600000
+    top: 3.600000
 - !<ScreenTransform/403e8320-9901-4198-87ec-33d2390a0375>
   PrefabRemaps:
     []
@@ -1905,6 +1955,25 @@
   MaxDistance: 100.000000
   EnableDirectivityEffect: false
   EnablePositionEffect: false
+- !<Image/4812c1ac-87d3-45a4-a3b1-5998382682e3>
+  PrefabRemaps:
+    []
+  Name: Image
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 12fca03f-2ebc-4235-aca3-1a200ec1a47c
+  FlipX: false
+  FlipY: false
+  RotationAngle: 0
+  Pivot: {x: 0.000000, y: 0.000000}
+  ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
 - !<SceneObject/4b959e1e-0f59-426e-bb79-a3b77991eb60>
   PrefabRemaps:
     []
@@ -2489,6 +2558,40 @@
   RotationAngle: 0
   Pivot: {x: 0.000000, y: 0.000000}
   ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+- !<ScreenTransform/67b2517e-13cf-4803-baff-07dff1493415>
+  PrefabRemaps:
+    []
+  Name: Screen Transform
+  Enabled: true
+  IsAdvanced: false
+  Constraints:
+    pinToLeft: false
+    pinToTop: false
+    pinToRight: false
+    pinToBottom: false
+    fixedWidth: false
+    fixedHeight: false
+    deactivatedFixedSprite: false
+    deactivatedFixedPivot: false
+  Pivot: {x: 0.000000, y: 0.000000}
+  Transform:
+    position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    hasSegmentScaleCompensation: false
+  RawMode: true
+  ForceBasic: true
+  EnableDebugRender: false
+  Anchor:
+    left: 0.000000
+    bottom: 0.000000
+    right: 0.000000
+    top: 0.000000
+  Offset:
+    left: -3.600000
+    bottom: -3.600000
+    right: 3.600000
+    top: 3.600000
 - !<SceneObject/682e95b2-e555-4cdd-abe8-949d2651a385>
   PrefabRemaps:
     []
@@ -2883,6 +2986,22 @@
   RotationAngle: 0
   Pivot: {x: 0.000000, y: 0.000000}
   ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+- !<SceneObject/7dc7f35e-9cbf-458d-81bf-95a96d5e6812>
+  PrefabRemaps:
+    []
+  Name: RingA
+  Enabled: true
+  Layers: 1048576
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 67b2517e-13cf-4803-baff-07dff1493415
+    - !<own> 4812c1ac-87d3-45a4-a3b1-5998382682e3
 - !<SceneObject/7ed989f5-c955-41d1-9a75-bd55ed7ec8ab>
   PrefabRemaps:
     []
@@ -3196,6 +3315,13 @@
         - !<reference> 076474c0-fe3e-4194-bf03-410dfe0d0809
         - !<reference> a43adb55-d3fd-48a9-8020-f61af8df9e17
       barConnectorImage: !<reference.Image> 3abbcac4-8da1-41aa-9a9d-712731ba0964
+      ringA: !<reference.SceneObject> 7dc7f35e-9cbf-458d-81bf-95a96d5e6812
+      ringB: !<reference.SceneObject> 277636cd-64b2-408a-b09a-2b9c32970f41
+      oneDot: !<reference.SceneObject> 8be6726d-10f9-4d50-9295-4a159ac1f223
+      twoDots: !<reference.SceneObject> bd2841bc-af66-4120-bda9-07c4eb430503
+      dotSingle: !<reference.SceneObject> 5c15e9e5-13b4-4dfd-9556-8e2949180acf
+      dotA: !<reference.SceneObject> 35df0d36-721f-4fe3-8897-8191e359654c
+      dotB: !<reference.SceneObject> b8d21f4f-02d1-4de7-8155-21b558a17a5a
   ScriptTypes:
     "":
       {}
@@ -3793,6 +3919,25 @@
   DepthFilter: true
   MeshVisuals:
     - !<reference> fddfb676-bb93-405e-b590-25f46817dc59
+- !<Image/ac30c30c-5398-4e90-b5b5-40d1e984ad89>
+  PrefabRemaps:
+    []
+  Name: Image
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 9b9b1fb0-80e1-4592-a238-79814ccba7da
+  FlipX: false
+  FlipY: false
+  RotationAngle: 0
+  Pivot: {x: 0.000000, y: 0.000000}
+  ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
 - !<ScreenTransform/ac57a0da-a58d-4d47-8047-df728e85f00e>
   PrefabRemaps:
     []
@@ -4710,6 +4855,8 @@
     - !<own> 682e95b2-e555-4cdd-abe8-949d2651a385
     - !<own> d96b4415-1e96-4493-ae17-a1cc79365e96
     - !<own> 97f3b8a7-c9f8-4cfd-9e13-0cc9249ba8dc
+    - !<own> 7dc7f35e-9cbf-458d-81bf-95a96d5e6812
+    - !<own> 277636cd-64b2-408a-b09a-2b9c32970f41
   Components:
     - !<own> 02ace66f-ff34-4afe-bf19-dbdadc139147
 - !<Text/d4096a49-d5e7-494a-a832-58c1b957f976>

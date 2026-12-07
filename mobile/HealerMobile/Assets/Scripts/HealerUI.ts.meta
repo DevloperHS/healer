@@ -38,6 +38,9 @@
     barImage: false
     barObject: false
     barTransform: false
+    dotA: false
+    dotB: false
+    dotSingle: false
     gear: false
     gearTouch: false
     glowFills: false
@@ -48,12 +51,16 @@
     label: false
     label2: false
     labelObject: false
+    oneDot: false
+    ringA: false
+    ringB: false
     startDots: false
     tickTouch: false
     timerFills: false
     timerPanel: false
     timerTexts: false
     timerTouches: false
+    twoDots: false
     wordmark: false
   ScriptTypesHidden:
     {}
@@ -95,6 +102,13 @@
       barFillImages: !<reference.Image[]>
         []
       barConnectorImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      ringA: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      ringB: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      oneDot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      twoDots: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dotSingle: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dotA: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dotB: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
@@ -125,3 +139,10 @@
     - // @input Component.ScreenTransform barTransform
     - "// @input Component.Image[] barFillImages"
     - // @input Component.Image barConnectorImage
+    - // @input SceneObject ringA
+    - // @input SceneObject ringB
+    - // @input SceneObject oneDot
+    - // @input SceneObject twoDots
+    - // @input SceneObject dotSingle
+    - // @input SceneObject dotA
+    - // @input SceneObject dotB
