@@ -76,6 +76,28 @@ pf = Image.new("RGBA", (S * 2, S), (255, 255, 255, 0))
 ImageDraw.Draw(pf).rounded_rectangle([8, 8, S * 2 - 9, S - 9], radius=(S - 16) // 2, fill=(255, 255, 255, 255))
 save(pf.resize((S, S // 2), Image.LANCZOS), "pill_fill.png")   # filled capsule, 2:1 (marks the chosen Glow level)
 
+PW, PH = 1100, 200   # timer panel: about 5.5:1, white outline 12 px, slightly dark translucent fill, fully rounded
+panel = Image.new("RGBA", (PW * 2, PH * 2), (255, 255, 255, 0))
+pd = ImageDraw.Draw(panel)
+pd.rounded_rectangle([12, 12, PW * 2 - 13, PH * 2 - 13], radius=PH - 12, fill=(20, 20, 24, 120))
+pd.rounded_rectangle([12, 12, PW * 2 - 13, PH * 2 - 13], radius=PH - 12, outline=(255, 255, 255, 255), width=24)
+panel = panel.resize((PW, PH), Image.LANCZOS)
+save(panel, "panel.png")
+
+conn = Image.new("RGBA", (6, 120), (255, 255, 255, 255))   # thin vertical connector line from the panel / track down to the orb
+save(conn, "connector.png")
+
+ring = Image.new("RGBA", (S * 2, S * 2), (255, 255, 255, 0))
+ImageDraw.Draw(ring).ellipse([16, 16, S * 2 - 17, S * 2 - 17], outline=(255, 255, 255, 255), width=40)
+save(ring.resize((S, S), Image.LANCZOS), "circle.png")   # outlined circle for the tick button (outline matches the pills)
+
+# Filled half discs: the round ends of the progress fill. The fill is a left cap, a stretched middle and a right cap,
+# so its ends stay round at any length (a single stretched image would squash them).
+for name, box in (("cap_left.png", [0, 0, S * 2 - 1, S * 2 - 1]), ("cap_right.png", [-S, 0, S - 1, S * 2 - 1])):
+    cap = Image.new("RGBA", (S, S * 2), (255, 255, 255, 0))
+    ImageDraw.Draw(cap).ellipse(box, fill=(255, 255, 255, 255))
+    save(cap.resize((S // 2, S), Image.LANCZOS), name)   # 1:2 half disc
+
 dot = Image.new("RGBA", (S, S), (255, 255, 255, 0))
 ImageDraw.Draw(dot).ellipse([96, 96, S - 96, S - 96], fill=(255, 255, 255, 255))
 save(dot.filter(ImageFilter.GaussianBlur(1)), "dot.png")

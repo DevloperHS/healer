@@ -20,11 +20,17 @@ export class HealerUI extends BaseScriptComponent {
   @input glowFills: SceneObject[]; // grey fill behind each Glow pill, order: low, med, high
   @input timerPanel: SceneObject;
   @input timerTouches: InteractionComponent[]; // order: 5, 10, 25, 30
-  @input timerTexts: Text[]; // same order, used to mark the selected option
+  @input timerTexts: Text[]; // same order
+  @input timerFills: SceneObject[]; // grey fill behind each pill, same order; the chosen length's fill is on
   @input tickTouch: InteractionComponent;
   @input barObject: SceneObject;
-  @input barImage: Image;
-  @input barTransform: ScreenTransform;
+  @input barImage: Image; // the outlined track
+  @input barTransform: ScreenTransform; // the Fill container: its right edge moves left as the session runs
+  @input barFillImages: Image[]; // left cap, middle, right cap of the fill (own material each)
+  @input barConnectorImage: Image; // the line from the track down to the orb
+
+  /** Smallest fill width as a fraction of the track's inner width: the fill's height (two end caps) over its full width, 0.9 / 7.4. */
+  private static readonly FILL_MIN = 0.9 / 7.4;
 
   private arrowCbs: Array<(d: -1 | 1) => void> = [];
   private timerCbs: Array<(m: number) => void> = [];
@@ -107,8 +113,7 @@ export class HealerUI extends BaseScriptComponent {
     this.arrowLeft.enabled = false;
     this.arrowRight.enabled = false;
     this.minutes.forEach((m, i) => {
-      const t = this.timerTexts[i];
-      if (t) t.textFill.color = m === selected ? new vec4(1, 0.78, 0.55, 1) : new vec4(1, 1, 1, 0.9);
+      if (this.timerFills[i]) this.timerFills[i].enabled = m === selected;
     });
   }
 
@@ -125,18 +130,20 @@ export class HealerUI extends BaseScriptComponent {
     this.labelObject.enabled = false;
     this.barObject.enabled = true;
     this.barVisible = true;
-    this.barBaseAlpha = 0.2;
+    this.barBaseAlpha = 0.35;
     this.barBright = 0;
     this.setProgress(1);
   }
 
   setProgress(fraction: number) {
     this.barFraction = Math.min(1, Math.max(0, fraction));
+    // The fill is anchored at the track's left end and its right edge drains leftwards (anchors run -1 to 1).
     const a = this.barTransform.anchors;
-    const half = 0.4 * this.barFraction;
-    a.left = -half;
-    a.right = half;
+    a.left = -1;
+    // Never narrower than the two round end caps (a full circle), so the caps never overlap and the ends stay round.
+    a.right = -1 + 2 * Math.max(this.barFraction, HealerUI.FILL_MIN);
     this.barTransform.anchors = a;
+    this.barTransform.getSceneObject().enabled = this.barFraction > 0.01;
   }
 
   peekBar() {
@@ -161,7 +168,9 @@ export class HealerUI extends BaseScriptComponent {
   private update(dt: number) {
     if (!this.barVisible) return;
     this.barBright = Math.max(0, this.barBright - dt / 4);
-    const alpha = this.barBaseAlpha + (0.9 - this.barBaseAlpha) * this.barBright;
+    const alpha = this.barBaseAlpha + (0.95 - this.barBaseAlpha) * this.barBright;
     this.barImage.mainPass.baseColor = new vec4(1, 1, 1, alpha);
+    this.barConnectorImage.mainPass.baseColor = new vec4(1, 1, 1, alpha);
+    this.barFillImages.forEach(im => (im.mainPass.baseColor = new vec4(0.88, 0.88, 0.9, alpha)));
   }
 }

@@ -33,6 +33,8 @@
     arrowLeftTouch: false
     arrowRight: false
     arrowRightTouch: false
+    barConnectorImage: false
+    barFillImages: false
     barImage: false
     barObject: false
     barTransform: false
@@ -48,6 +50,7 @@
     labelObject: false
     startDots: false
     tickTouch: false
+    timerFills: false
     timerPanel: false
     timerTexts: false
     timerTouches: false
@@ -83,10 +86,15 @@
         []
       timerTexts: !<reference.Text[]>
         []
+      timerFills: !<reference.SceneObject[]>
+        []
       tickTouch: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
       barObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       barImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
       barTransform: !<reference.ScreenTransform> 00000000-0000-0000-0000-000000000000
+      barFillImages: !<reference.Image[]>
+        []
+      barConnectorImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
@@ -110,7 +118,10 @@
     - // @input SceneObject timerPanel
     - "// @input Component.InteractionComponent[] timerTouches"
     - "// @input Component.Text[] timerTexts"
+    - "// @input SceneObject[] timerFills"
     - // @input Component.InteractionComponent tickTouch
     - // @input SceneObject barObject
     - // @input Component.Image barImage
     - // @input Component.ScreenTransform barTransform
+    - "// @input Component.Image[] barFillImages"
+    - // @input Component.Image barConnectorImage

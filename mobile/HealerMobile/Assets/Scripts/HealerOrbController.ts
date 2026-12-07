@@ -53,11 +53,14 @@ export class HealerOrbController extends BaseScriptComponent {
   }
 
   hitTest(nx: number, ny: number): boolean {
-    // Touch coords: normalised, origin top-left, y down. Orb centre is 0.45 from the top (screen point y -0.1).
+    // Touch coords: normalised, origin top-left, y down. The orb is drawn at OrbRoot's ScreenTransform centre
+    // (anchor y -0.1, i.e. 0.55 from the top), so read the centre from the scene instead of hard-coding it.
     // Scale dx by aspect (width/height) so both axes are in screen-height units: a true circle.
     const aspect = this.uiCamera && this.uiCamera.aspect > 0 ? this.uiCamera.aspect : 0.5;
-    const dx = (nx - 0.5) * aspect;
-    const dy = ny - 0.45;
+    const st = this.orbRoot.getComponent("Component.ScreenTransform");
+    const c = st ? st.anchors.getCenter() : new vec2(0, -0.1);
+    const dx = (nx - (c.x + 1) / 2) * aspect;
+    const dy = ny - (1 - c.y) / 2;
     return Math.sqrt(dx * dx + dy * dy) <= this.orbRadiusNorm;
   }
 
