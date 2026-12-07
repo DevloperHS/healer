@@ -17,6 +17,7 @@ export class HealerUI extends BaseScriptComponent {
   @input glowLowTouch: InteractionComponent;
   @input glowMedTouch: InteractionComponent;
   @input glowHighTouch: InteractionComponent;
+  @input glowFills: SceneObject[]; // grey fill behind each Glow pill, order: low, med, high
   @input timerPanel: SceneObject;
   @input timerTouches: InteractionComponent[]; // order: 5, 10, 25, 30
   @input timerTexts: Text[]; // same order, used to mark the selected option
@@ -46,8 +47,10 @@ export class HealerUI extends BaseScriptComponent {
     this.gearTouch.onTap.add(() => (this.glowMenu.enabled = !this.glowMenu.enabled));
     const g = (l: GlowLevel) => () => {
       this.glowMenu.enabled = false;
+      this.markGlow(l);
       this.glowCbs.forEach(cb => cb(l));
     };
+    this.markGlow("med"); // Glow starts on Med
     this.glowLowTouch.onTap.add(g("low"));
     this.glowMedTouch.onTap.add(g("med"));
     this.glowHighTouch.onTap.add(g("high"));
@@ -145,6 +148,14 @@ export class HealerUI extends BaseScriptComponent {
     this.barObject.enabled = false;
     this.labelObject.enabled = true;
     this.gear.enabled = true;
+  }
+
+  /** Fill the pill of the current Glow level grey (fills are ordered low, med, high). */
+  private markGlow(level: GlowLevel) {
+    const order: GlowLevel[] = ["low", "med", "high"];
+    order.forEach((l, i) => {
+      if (this.glowFills[i]) this.glowFills[i].enabled = l === level;
+    });
   }
 
   private update(dt: number) {

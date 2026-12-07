@@ -38,6 +38,7 @@
     barTransform: false
     gear: false
     gearTouch: false
+    glowFills: false
     glowHighTouch: false
     glowLowTouch: false
     glowMedTouch: false
@@ -75,6 +76,8 @@
       glowLowTouch: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
       glowMedTouch: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
       glowHighTouch: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
+      glowFills: !<reference.SceneObject[]>
+        []
       timerPanel: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       timerTouches: !<reference.InteractionComponent[]>
         []
@@ -103,6 +106,7 @@
     - // @input Component.InteractionComponent glowLowTouch
     - // @input Component.InteractionComponent glowMedTouch
     - // @input Component.InteractionComponent glowHighTouch
+    - "// @input SceneObject[] glowFills"
     - // @input SceneObject timerPanel
     - "// @input Component.InteractionComponent[] timerTouches"
     - "// @input Component.Text[] timerTexts"

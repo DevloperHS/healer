@@ -63,6 +63,19 @@ pill = Image.new("RGBA", (S * 2, S), (255, 255, 255, 0))
 ImageDraw.Draw(pill).rounded_rectangle([8, 8, S * 2 - 9, S - 9], radius=(S - 16) // 2, outline=(255, 255, 255, 255), width=10)
 save(pill.resize((S, S // 2), Image.LANCZOS), "pill.png")   # wide outlined capsule, 2:1
 
+btn = Image.new("RGBA", (S * 2, S * 2), (255, 255, 255, 0))
+ImageDraw.Draw(btn).rounded_rectangle([28, 28, S * 2 - 29, S * 2 - 29], radius=220, outline=(255, 255, 255, 255), width=44)
+save(btn.resize((S, S), Image.LANCZOS), "button.png")   # rounded-square outlined arrow frame (radius about 110, outline 22 px at 512)
+
+BW, BH = S * 6, S   # wide outlined bar: 6:1 (1536 x 256 after downsizing), fully rounded ends
+bar_o = Image.new("RGBA", (BW * 2, BH * 2), (255, 255, 255, 0))
+ImageDraw.Draw(bar_o).rounded_rectangle([14, 14, BW * 2 - 15, BH * 2 - 15], radius=BH - 14, outline=(255, 255, 255, 255), width=40)
+save(bar_o.resize((BW, BH), Image.LANCZOS).resize((BW // 2, BH // 2), Image.LANCZOS), "bar_outline.png")
+
+pf = Image.new("RGBA", (S * 2, S), (255, 255, 255, 0))
+ImageDraw.Draw(pf).rounded_rectangle([8, 8, S * 2 - 9, S - 9], radius=(S - 16) // 2, fill=(255, 255, 255, 255))
+save(pf.resize((S, S // 2), Image.LANCZOS), "pill_fill.png")   # filled capsule, 2:1 (marks the chosen Glow level)
+
 dot = Image.new("RGBA", (S, S), (255, 255, 255, 0))
 ImageDraw.Draw(dot).ellipse([96, 96, S - 96, S - 96], fill=(255, 255, 255, 255))
 save(dot.filter(ImageFilter.GaussianBlur(1)), "dot.png")

@@ -291,7 +291,7 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Materials:
-    - !<reference> eae14863-9e05-4fdd-b56c-e51cf1bb73ec
+    - !<reference> 30a733fc-6a64-4778-86e4-a75ed82a6bb9
   FlipX: false
   FlipY: false
   RotationAngle: 0
@@ -327,10 +327,26 @@
     right: 0.000000
     top: 0.000000
   Offset:
-    left: -0.400000
-    bottom: -0.400000
-    right: 0.400000
-    top: 0.400000
+    left: -0.620000
+    bottom: -0.620000
+    right: 0.620000
+    top: 0.620000
+- !<SceneObject/07b6ca30-3ff5-4b68-8003-30647cdf9aeb>
+  PrefabRemaps:
+    []
+  Name: GlowText
+  Enabled: true
+  Layers: 1048576
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 3e163f0c-3dd3-452d-b4c1-96ba354c0d95
+    - !<own> 4bbc65c3-5a0c-4079-a089-6a66a6106d2d
 - !<Image/0993f01b-5dcc-4d1e-a997-f41450910880>
   PrefabRemaps:
     []
@@ -641,7 +657,7 @@
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
   EnableRichText: false
   SizeToFit: false
-  FontSize: 44.000000
+  FontSize: 70.000000
   FontSource: !<reference> 00000000-0000-0000-0000-000000000000
   PreferredStyle: Regular
   LayoutRect:
@@ -651,10 +667,10 @@
     top: 2.250000
   DebugRenderLayoutRect: false
   OverflowVertical: Overflow
-  OverflowHorizontal: Overflow
+  OverflowHorizontal: Shrink
   Fill: !<TextFill>
     Mode: Solid
-    Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.950000}
+    Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
     Texture: !<reference> 00000000-0000-0000-0000-000000000000
     ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
     TileCount: 5.000000
@@ -707,6 +723,40 @@
     CapitalizationOverride: None
   DepthTest: false
   TwoSided: false
+- !<ScreenTransform/17139567-c8d7-4838-8b6a-284333ac032b>
+  PrefabRemaps:
+    []
+  Name: Screen Transform
+  Enabled: true
+  IsAdvanced: false
+  Constraints:
+    pinToLeft: false
+    pinToTop: false
+    pinToRight: false
+    pinToBottom: false
+    fixedWidth: false
+    fixedHeight: false
+    deactivatedFixedSprite: false
+    deactivatedFixedPivot: false
+  Pivot: {x: 0.000000, y: 0.000000}
+  Transform:
+    position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    hasSegmentScaleCompensation: false
+  RawMode: true
+  ForceBasic: true
+  EnableDebugRender: false
+  Anchor:
+    left: -1.000000
+    bottom: -1.000000
+    right: 1.000000
+    top: 1.000000
+  Offset:
+    left: 0.000000
+    bottom: 0.000000
+    right: 0.000000
+    top: 0.000000
 - !<ScreenTransform/18c9104e-3646-44b1-8e7a-91668d0bab3b>
   PrefabRemaps:
     []
@@ -1203,6 +1253,40 @@
   ScriptTypes:
     "":
       {}
+- !<ScreenTransform/38414a04-9a4c-45c7-838c-279a3623b2dc>
+  PrefabRemaps:
+    []
+  Name: Screen Transform
+  Enabled: true
+  IsAdvanced: false
+  Constraints:
+    pinToLeft: false
+    pinToTop: false
+    pinToRight: false
+    pinToBottom: false
+    fixedWidth: false
+    fixedHeight: false
+    deactivatedFixedSprite: false
+    deactivatedFixedPivot: false
+  Pivot: {x: 0.000000, y: 0.000000}
+  Transform:
+    position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    hasSegmentScaleCompensation: false
+  RawMode: true
+  ForceBasic: true
+  EnableDebugRender: false
+  Anchor:
+    left: -1.000000
+    bottom: -1.000000
+    right: 1.000000
+    top: 1.000000
+  Offset:
+    left: 0.000000
+    bottom: 0.000000
+    right: 0.000000
+    top: 0.000000
 - !<SceneObject/3bc13541-ec85-4e34-bdb0-d9b63c123863>
   PrefabRemaps:
     []
@@ -1252,6 +1336,40 @@
   Components:
     - !<own> c2597d97-475e-43d4-9202-4fd2fb45bb53
     - !<own> 0bcb9f9b-d499-4d16-b58f-b35456e818b2
+- !<ScreenTransform/3e163f0c-3dd3-452d-b4c1-96ba354c0d95>
+  PrefabRemaps:
+    []
+  Name: Screen Transform
+  Enabled: true
+  IsAdvanced: false
+  Constraints:
+    pinToLeft: false
+    pinToTop: false
+    pinToRight: false
+    pinToBottom: false
+    fixedWidth: false
+    fixedHeight: false
+    deactivatedFixedSprite: false
+    deactivatedFixedPivot: false
+  Pivot: {x: 0.000000, y: 0.000000}
+  Transform:
+    position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    hasSegmentScaleCompensation: false
+  RawMode: true
+  ForceBasic: true
+  EnableDebugRender: false
+  Anchor:
+    left: -0.660000
+    bottom: 0.000000
+    right: -0.660000
+    top: 0.000000
+  Offset:
+    left: -0.900000
+    bottom: -0.500000
+    right: 0.900000
+    top: 0.500000
 - !<ScreenTransform/403e8320-9901-4198-87ec-33d2390a0375>
   PrefabRemaps:
     []
@@ -1372,6 +1490,91 @@
   MaxDistance: 100.000000
   EnableDirectivityEffect: false
   EnablePositionEffect: false
+- !<Text/4bbc65c3-5a0c-4079-a089-6a66a6106d2d>
+  PrefabRemaps:
+    []
+  Name: Text
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Text: Glow
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
+  Editable: false
+  ShowEditingPreview: true
+  TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
+  SizeToFit: false
+  FontSize: 32.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
+  LayoutRect:
+    left: -7.500000
+    bottom: -2.250000
+    right: 7.500000
+    top: 2.250000
+  DebugRenderLayoutRect: false
+  OverflowVertical: Overflow
+  OverflowHorizontal: Overflow
+  Fill: !<TextFill>
+    Mode: Solid
+    Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.900000}
+    Texture: !<reference> 00000000-0000-0000-0000-000000000000
+    ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    TileCount: 5.000000
+    TileZone: Rect
+    TextureStretch: FitWidth
+  BlendMode: PremultipliedAlphaAuto
+  Outline: !<OutlineSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    Size: 0.250000
+  Dropshadow: !<DropshadowSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    OffsetX: 0.250000
+    OffsetY: 0.250000
+  Background: !<BackgroundSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    Margins:
+      left: 0.000000
+      bottom: 0.000000
+      right: 0.000000
+      top: 0.000000
+    CornerRadius: 0.000000
+  AdvancedLayout: !<TextAdvancedLayout>
+    ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+    LetterSpacing: 0.000000
+    LineSpacing: 1.000000
+    CapitalizationOverride: None
+  DepthTest: false
+  TwoSided: false
 - !<SceneObject/4cc6fe56-19dd-44f5-9651-fbf31501d7d2>
   PrefabRemaps:
     []
@@ -1384,9 +1587,7 @@
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
-    - !<own> 4e97ce3e-e59b-40fa-83c4-babdb075ff07
-    - !<own> d9278f61-c989-46d6-ab6d-d7a3e9c441af
-    - !<own> dccccde5-2116-4c9d-ad2b-47e378f125cc
+    - !<own> f552018c-6b0e-4410-a426-1fbe8ea60243
   Components:
     - !<own> 5b9f2b44-c6eb-459d-b2d6-0dedddedb96c
 - !<Image/4da247e3-0bf7-4638-86bb-3b3a442d778d>
@@ -1402,7 +1603,7 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Materials:
-    - !<reference> eae14863-9e05-4fdd-b56c-e51cf1bb73ec
+    - !<reference> 3882b4be-d54f-40e2-9910-d15bab838600
   FlipX: false
   FlipY: false
   RotationAngle: 0
@@ -1420,11 +1621,46 @@
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
+    - !<own> ec3eb121-474e-4d77-be91-83d8a547143b
     - !<own> b3ff52a7-7bd6-4bfd-9de9-d456d040910c
   Components:
     - !<own> a0ff8935-ae84-4815-b87b-73aa726c5aed
     - !<own> 9eeab50b-c7fe-46db-b5fb-8a8adf229392
     - !<own> ac8601a8-71f6-4ef7-ae4f-d0f7f242452d
+- !<ScreenTransform/4f1687e1-b754-4a78-87ac-dad6a6a30f92>
+  PrefabRemaps:
+    []
+  Name: Screen Transform
+  Enabled: true
+  IsAdvanced: false
+  Constraints:
+    pinToLeft: false
+    pinToTop: false
+    pinToRight: false
+    pinToBottom: false
+    fixedWidth: false
+    fixedHeight: false
+    deactivatedFixedSprite: false
+    deactivatedFixedPivot: false
+  Pivot: {x: 0.000000, y: 0.000000}
+  Transform:
+    position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    hasSegmentScaleCompensation: false
+  RawMode: true
+  ForceBasic: true
+  EnableDebugRender: false
+  Anchor:
+    left: -1.000000
+    bottom: 1.000000
+    right: 1.000000
+    top: 1.000000
+  Offset:
+    left: 2.100000
+    bottom: -2.900000
+    right: -0.450000
+    top: -1.400000
 - !<ScreenTransform/4fbc9725-a2eb-4106-910c-8ec0adb98437>
   PrefabRemaps:
     []
@@ -1552,15 +1788,15 @@
   ForceBasic: true
   EnableDebugRender: false
   Anchor:
-    left: -0.700000
+    left: -0.820000
     bottom: -0.100000
-    right: -0.700000
+    right: -0.820000
     top: -0.100000
   Offset:
-    left: -1.100000
-    bottom: -0.650000
-    right: 1.100000
-    top: 0.650000
+    left: -0.825000
+    bottom: -0.825000
+    right: 0.825000
+    top: 0.825000
 - !<ScreenTransform/5551dbda-3a1a-43e7-b490-14e59f1a94f5>
   PrefabRemaps:
     []
@@ -1693,6 +1929,25 @@
   RotationAngle: 0
   Pivot: {x: 0.000000, y: 0.000000}
   ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+- !<Image/5fc9df38-e385-4b72-a930-b670025064f7>
+  PrefabRemaps:
+    []
+  Name: Image
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> a9ec1fb2-e850-4e5f-a437-4703228e8858
+  FlipX: false
+  FlipY: false
+  RotationAngle: 0
+  Pivot: {x: 0.000000, y: 0.000000}
+  ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
 - !<ScreenTransform/60755836-08d6-48b9-bc9c-8543111695d1>
   PrefabRemaps:
     []
@@ -1814,15 +2069,15 @@
   ForceBasic: true
   EnableDebugRender: false
   Anchor:
-    left: 0.720000
-    bottom: 0.760000
-    right: 0.720000
-    top: 0.760000
+    left: -1.000000
+    bottom: 1.000000
+    right: -1.000000
+    top: 1.000000
   Offset:
-    left: -0.700000
-    bottom: -0.700000
-    right: 0.700000
-    top: 0.700000
+    left: 0.450000
+    bottom: -2.850000
+    right: 1.850000
+    top: -1.450000
 - !<ScriptComponent/6cc42115-29ce-495d-943b-dc802f206830>
   PrefabRemaps:
     []
@@ -1858,7 +2113,7 @@
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
   EnableRichText: false
   SizeToFit: false
-  FontSize: 30.000000
+  FontSize: 26.000000
   FontSource: !<reference> 00000000-0000-0000-0000-000000000000
   PreferredStyle: Regular
   LayoutRect:
@@ -2055,6 +2310,22 @@
   Components:
     - !<own> edddafcd-feda-4d93-b03c-97a7cb63fc2f
     - !<own> 883bb57e-d8e3-47a7-8239-a4d304c2282d
+- !<SceneObject/7c02f1ef-ae1c-4649-ad0d-5a1ff579b8fe>
+  PrefabRemaps:
+    []
+  Name: Fill
+  Enabled: true
+  Layers: 1048576
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> f39be466-1c92-48e5-9dc3-9f0bf15be03f
+    - !<own> 5fc9df38-e385-4b72-a930-b670025064f7
 - !<SceneObject/7ca084b0-6d76-4a60-af20-d53c20726e75>
   PrefabRemaps:
     []
@@ -2072,6 +2343,25 @@
     - !<own> 9917db2a-4f7b-4472-b391-d1c3be93d00b
     - !<own> aefb0897-2b3a-48f0-9e88-f46e19dbf047
     - !<own> d64959c3-e441-44cf-b8ef-b78376eb1cce
+- !<Image/7d58f36e-c223-4abe-a5e7-3506068210cd>
+  PrefabRemaps:
+    []
+  Name: Image
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> a9ec1fb2-e850-4e5f-a437-4703228e8858
+  FlipX: false
+  FlipY: false
+  RotationAngle: 0
+  Pivot: {x: 0.000000, y: 0.000000}
+  ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
 - !<SceneObject/7ed989f5-c955-41d1-9a75-bd55ed7ec8ab>
   PrefabRemaps:
     []
@@ -2165,15 +2455,15 @@
   ForceBasic: true
   EnableDebugRender: false
   Anchor:
-    left: 0.720000
-    bottom: 0.360000
-    right: 0.720000
-    top: 0.360000
+    left: 0.670000
+    bottom: 0.000000
+    right: 0.670000
+    top: 0.000000
   Offset:
-    left: -1.100000
-    bottom: -0.500000
-    right: 1.100000
-    top: 0.500000
+    left: -0.775000
+    bottom: -0.430000
+    right: 0.775000
+    top: 0.430000
 - !<SceneObject/8932bcf5-186b-43d8-bdbe-322499549722>
   PrefabRemaps:
     []
@@ -2242,6 +2532,25 @@
   Components:
     - !<own> 4fcf0d15-355f-404c-814d-7a55ec4ded60
     - !<own> 44a8e800-3c19-41cd-b793-4e2d745da3a4
+- !<Image/8ff32787-c5b4-4adb-99e1-87736f57c7d9>
+  PrefabRemaps:
+    []
+  Name: Image
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 360cb375-11f6-4048-b431-4325f2ac82a3
+  FlipX: false
+  FlipY: false
+  RotationAngle: 0
+  Pivot: {x: 0.000000, y: 0.000000}
+  ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
 - !<ScreenTransform/9665db49-50fe-42a0-bbd5-3d4aa07aa72c>
   PrefabRemaps:
     []
@@ -2303,6 +2612,10 @@
       glowLowTouch: !<reference.InteractionComponent> ac8601a8-71f6-4ef7-ae4f-d0f7f242452d
       glowMedTouch: !<reference.InteractionComponent> 59696222-3c03-488a-ba38-e5562b0763df
       glowHighTouch: !<reference.InteractionComponent> a5c3d9f9-291b-4655-b537-4e2c185e301c
+      glowFills: !<reference.SceneObject[]>
+        - !<reference> ec3eb121-474e-4d77-be91-83d8a547143b
+        - !<reference> 7c02f1ef-ae1c-4649-ad0d-5a1ff579b8fe
+        - !<reference> a55f189c-e736-40b5-8666-7d1b182a090b
       timerPanel: !<reference.SceneObject> 331d6f18-88f5-4348-b9f2-3d3e4915bd6c
       timerTouches: !<reference.InteractionComponent[]>
         - !<reference> 36d63142-3181-4cf1-a1f4-407cf5b3d840
@@ -2505,15 +2818,15 @@
   ForceBasic: true
   EnableDebugRender: false
   Anchor:
-    left: 0.720000
-    bottom: 0.580000
-    right: 0.720000
-    top: 0.580000
+    left: -0.170000
+    bottom: 0.000000
+    right: -0.170000
+    top: 0.000000
   Offset:
-    left: -1.100000
-    bottom: -0.500000
-    right: 1.100000
-    top: 0.500000
+    left: -0.775000
+    bottom: -0.430000
+    right: 0.775000
+    top: 0.430000
 - !<SceneObject/a125099c-3327-4fc6-bd46-73d0f6982662>
   PrefabRemaps:
     []
@@ -2583,6 +2896,22 @@
   RotationAngle: 0
   Pivot: {x: 0.000000, y: 0.000000}
   ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+- !<SceneObject/a55f189c-e736-40b5-8666-7d1b182a090b>
+  PrefabRemaps:
+    []
+  Name: Fill
+  Enabled: true
+  Layers: 1048576
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 17139567-c8d7-4838-8b6a-284333ac032b
+    - !<own> ddb389d8-6aa5-42d9-b1e2-e50844c41262
 - !<ScreenTransform/a58cbd67-ee9a-4e02-b23e-0221d3b9e1f9>
   PrefabRemaps:
     []
@@ -2646,7 +2975,7 @@
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
   EnableRichText: false
   SizeToFit: false
-  FontSize: 30.000000
+  FontSize: 26.000000
   FontSource: !<reference> 00000000-0000-0000-0000-000000000000
   PreferredStyle: Regular
   LayoutRect:
@@ -2922,15 +3251,15 @@
   ForceBasic: true
   EnableDebugRender: false
   Anchor:
-    left: 0.700000
+    left: 0.820000
     bottom: -0.100000
-    right: 0.700000
+    right: 0.820000
     top: -0.100000
   Offset:
-    left: -1.100000
-    bottom: -0.650000
-    right: 1.100000
-    top: 0.650000
+    left: -0.825000
+    bottom: -0.825000
+    right: 0.825000
+    top: 0.825000
 - !<SceneObject/b3ff52a7-7bd6-4bfd-9de9-d456d040910c>
   PrefabRemaps:
     []
@@ -3326,7 +3655,7 @@
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
   EnableRichText: false
   SizeToFit: false
-  FontSize: 30.000000
+  FontSize: 26.000000
   FontSource: !<reference> 00000000-0000-0000-0000-000000000000
   PreferredStyle: Regular
   LayoutRect:
@@ -3418,14 +3747,14 @@
   EnableDebugRender: false
   Anchor:
     left: 0.000000
-    bottom: -0.570000
+    bottom: -0.720000
     right: 0.000000
-    top: -0.570000
+    top: -0.720000
   Offset:
-    left: -4.500000
-    bottom: -0.550000
-    right: 4.500000
-    top: 0.550000
+    left: -5.000000
+    bottom: -0.600000
+    right: 5.000000
+    top: 0.600000
 - !<Camera/cdc5c25b-1bd2-41e2-a038-80756ce15139>
   PrefabRemaps:
     []
@@ -3527,7 +3856,7 @@
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
   EnableRichText: false
   SizeToFit: false
-  FontSize: 34.000000
+  FontSize: 41.000000
   FontSource: !<reference> 00000000-0000-0000-0000-000000000000
   PreferredStyle: Regular
   LayoutRect:
@@ -3540,7 +3869,7 @@
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
     Mode: Solid
-    Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.600000}
+    Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.750000}
     Texture: !<reference> 00000000-0000-0000-0000-000000000000
     ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
     TileCount: 5.000000
@@ -3719,6 +4048,7 @@
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
+    - !<own> 7c02f1ef-ae1c-4649-ad0d-5a1ff579b8fe
     - !<own> 0fb67c9d-bc78-4697-9f1a-6afe8e4da16f
   Components:
     - !<own> da03d986-01df-41a3-b28e-f3fcae50c4ae
@@ -3765,15 +4095,15 @@
   ForceBasic: true
   EnableDebugRender: false
   Anchor:
-    left: 0.720000
-    bottom: 0.470000
-    right: 0.720000
-    top: 0.470000
+    left: 0.250000
+    bottom: 0.000000
+    right: 0.250000
+    top: 0.000000
   Offset:
-    left: -1.100000
-    bottom: -0.500000
-    right: 1.100000
-    top: 0.500000
+    left: -0.775000
+    bottom: -0.430000
+    right: 0.775000
+    top: 0.430000
 - !<ScriptComponent/daccd770-9728-46f5-b47e-dcffe79bc911>
   PrefabRemaps:
     []
@@ -3837,14 +4167,14 @@
   EnableDebugRender: false
   Anchor:
     left: 0.000000
-    bottom: -0.460000
+    bottom: -0.600000
     right: 0.000000
-    top: -0.460000
+    top: -0.600000
   Offset:
-    left: -4.500000
-    bottom: -0.650000
-    right: 4.500000
-    top: 0.650000
+    left: -4.900000
+    bottom: -0.900000
+    right: 4.900000
+    top: 0.900000
 - !<ScreenTransform/dbe7b87d-5da5-429c-876e-44baedc9aee9>
   PrefabRemaps:
     []
@@ -3891,11 +4221,31 @@
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
+    - !<own> a55f189c-e736-40b5-8666-7d1b182a090b
     - !<own> 1e91a050-8a5d-438c-9cd6-2e5c67032e63
   Components:
     - !<own> 88766a61-00cf-4055-bd17-930a29911f7a
     - !<own> 001d77d5-ea5c-4f33-b8a9-a5df54601cb2
     - !<own> a5c3d9f9-291b-4655-b537-4e2c185e301c
+- !<Image/ddb389d8-6aa5-42d9-b1e2-e50844c41262>
+  PrefabRemaps:
+    []
+  Name: Image
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> a9ec1fb2-e850-4e5f-a437-4703228e8858
+  FlipX: false
+  FlipY: false
+  RotationAngle: 0
+  Pivot: {x: 0.000000, y: 0.000000}
+  ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
 - !<SceneObject/df908aa1-1229-4bd7-8753-1bd684268960>
   PrefabRemaps:
     []
@@ -3966,6 +4316,22 @@
   Components:
     - !<own> cbff04d5-0ce7-45c1-8844-805800257bc1
     - !<own> d4096a49-d5e7-494a-a832-58c1b957f976
+- !<SceneObject/ec3eb121-474e-4d77-be91-83d8a547143b>
+  PrefabRemaps:
+    []
+  Name: Fill
+  Enabled: true
+  Layers: 1048576
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 38414a04-9a4c-45c7-838c-279a3623b2dc
+    - !<own> 7d58f36e-c223-4abe-a5e7-3506068210cd
 - !<ScreenTransform/edddafcd-feda-4d93-b03c-97a7cb63fc2f>
   PrefabRemaps:
     []
@@ -3996,10 +4362,10 @@
     right: 0.000000
     top: 0.000000
   Offset:
-    left: -0.400000
-    bottom: -0.400000
-    right: 0.400000
-    top: 0.400000
+    left: -0.620000
+    bottom: -0.620000
+    right: 0.620000
+    top: 0.620000
 - !<Text/ef5b960d-f182-4b7f-8da8-d9fb40ca811c>
   PrefabRemaps:
     []
@@ -4104,6 +4470,40 @@
   RotationAngle: 0
   Pivot: {x: 0.000000, y: 0.000000}
   ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+- !<ScreenTransform/f39be466-1c92-48e5-9dc3-9f0bf15be03f>
+  PrefabRemaps:
+    []
+  Name: Screen Transform
+  Enabled: true
+  IsAdvanced: false
+  Constraints:
+    pinToLeft: false
+    pinToTop: false
+    pinToRight: false
+    pinToBottom: false
+    fixedWidth: false
+    fixedHeight: false
+    deactivatedFixedSprite: false
+    deactivatedFixedPivot: false
+  Pivot: {x: 0.000000, y: 0.000000}
+  Transform:
+    position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    hasSegmentScaleCompensation: false
+  RawMode: true
+  ForceBasic: true
+  EnableDebugRender: false
+  Anchor:
+    left: -1.000000
+    bottom: -1.000000
+    right: 1.000000
+    top: 1.000000
+  Offset:
+    left: 0.000000
+    bottom: 0.000000
+    right: 0.000000
+    top: 0.000000
 - !<AudioComponent/f48c0c3b-31de-445a-ad32-4c62b57ef456>
   PrefabRemaps:
     []
@@ -4140,6 +4540,25 @@
   RotationAngle: 0
   Pivot: {x: 0.000000, y: 0.000000}
   ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+- !<SceneObject/f552018c-6b0e-4410-a426-1fbe8ea60243>
+  PrefabRemaps:
+    []
+  Name: GlowBar
+  Enabled: true
+  Layers: 1048576
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 07b6ca30-3ff5-4b68-8003-30647cdf9aeb
+    - !<own> 4e97ce3e-e59b-40fa-83c4-babdb075ff07
+    - !<own> d9278f61-c989-46d6-ab6d-d7a3e9c441af
+    - !<own> dccccde5-2116-4c9d-ad2b-47e378f125cc
+  Components:
+    - !<own> 4f1687e1-b754-4a78-87ac-dad6a6a30f92
+    - !<own> 8ff32787-c5b4-4adb-99e1-87736f57c7d9
 - !<ScreenTransform/f8f408e7-88f7-4e37-88cb-0f184fc297f3>
   PrefabRemaps:
     []
