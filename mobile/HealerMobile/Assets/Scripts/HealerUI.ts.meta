@@ -1,0 +1,112 @@
+- !<AssetImportMetadata/58d728a0-3b1d-4c56-a078-d96379d4bec7>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> db9a10d4-b941-4b61-a0e9-8e6efdea5435
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> db9a10d4-b941-4b61-a0e9-8e6efdea5435
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 0e81559e-80ec-4caf-a835-bd910a264f24
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/0e81559e-80ec-4caf-a835-bd910a264f24>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 9adc0af8-cc90-4eda-9a1f-3c03debae41b
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    arrowLeft: false
+    arrowLeftTouch: false
+    arrowRight: false
+    arrowRightTouch: false
+    barImage: false
+    barObject: false
+    barTransform: false
+    gear: false
+    gearTouch: false
+    glowHighTouch: false
+    glowLowTouch: false
+    glowMedTouch: false
+    glowMenu: false
+    label: false
+    label2: false
+    labelObject: false
+    startDots: false
+    tickTouch: false
+    timerPanel: false
+    timerTexts: false
+    timerTouches: false
+    wordmark: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - wordmark: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      startDots: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      label: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      label2: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      labelObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      arrowLeft: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      arrowRight: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      arrowLeftTouch: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
+      arrowRightTouch: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
+      gear: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      gearTouch: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
+      glowMenu: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      glowLowTouch: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
+      glowMedTouch: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
+      glowHighTouch: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
+      timerPanel: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      timerTouches: !<reference.InteractionComponent[]>
+        []
+      timerTexts: !<reference.Text[]>
+        []
+      tickTouch: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
+      barObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      barImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      barTransform: !<reference.ScreenTransform> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject wordmark
+    - // @input SceneObject startDots
+    - // @input Component.Text label
+    - // @input Component.Text label2
+    - // @input SceneObject labelObject
+    - // @input SceneObject arrowLeft
+    - // @input SceneObject arrowRight
+    - // @input Component.InteractionComponent arrowLeftTouch
+    - // @input Component.InteractionComponent arrowRightTouch
+    - // @input SceneObject gear
+    - // @input Component.InteractionComponent gearTouch
+    - // @input SceneObject glowMenu
+    - // @input Component.InteractionComponent glowLowTouch
+    - // @input Component.InteractionComponent glowMedTouch
+    - // @input Component.InteractionComponent glowHighTouch
+    - // @input SceneObject timerPanel
+    - "// @input Component.InteractionComponent[] timerTouches"
+    - "// @input Component.Text[] timerTexts"
+    - // @input Component.InteractionComponent tickTouch
+    - // @input SceneObject barObject
+    - // @input Component.Image barImage
+    - // @input Component.ScreenTransform barTransform
