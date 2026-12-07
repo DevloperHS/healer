@@ -242,6 +242,7 @@
     []
   Components:
     - !<own> 72aacacf-3ac3-493d-b049-6c174c32e316
+    - !<own> 6cc42115-29ce-495d-943b-dc802f206830
 - !<ScreenRegionComponent/36a2ec1f-6d41-4532-83f3-6e3fd5ab3108>
   PrefabRemaps:
     []
@@ -300,6 +301,22 @@
   Components:
     - !<own> 8a20a066-edf6-44e4-8396-0b673b605900
     - !<own> 9f3c8c9c-b40a-4000-97fc-24878e210c5a
+- !<ScriptComponent/6cc42115-29ce-495d-943b-dc802f206830>
+  PrefabRemaps:
+    []
+  Name: HealerTouchInput
+  Enabled: true
+  ScriptAsset: !<reference> e8ba9d94-d6bc-4e14-b089-be4c1946dc1f
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<ScriptComponent/72aacacf-3ac3-493d-b049-6c174c32e316>
   PrefabRemaps:
     []
@@ -308,7 +325,6 @@
   ScriptAsset: !<reference> bab7bb3d-85a3-481d-8987-1fb227308ef0
   ScriptInputsDefault:
     breathSeconds: true
-    orbRadiusNorm: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -319,7 +335,8 @@
       glowImage: !<reference.Image> 9f3c8c9c-b40a-4000-97fc-24878e210c5a
       roomImage: !<reference.Image> 0bcb9f9b-d499-4d16-b58f-b35456e818b2
       breathSeconds: !<float> 7.000000
-      orbRadiusNorm: 0.200000
+      uiCamera: !<reference.Camera> cdc5c25b-1bd2-41e2-a038-80756ce15139
+      orbRadiusNorm: 0.140000
   ScriptTypes:
     "":
       {}

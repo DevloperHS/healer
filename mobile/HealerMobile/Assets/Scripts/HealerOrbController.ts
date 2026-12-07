@@ -8,7 +8,9 @@ export class HealerOrbController extends BaseScriptComponent {
   @input glowImage: Image;
   @input roomImage: Image;
   @input breathSeconds: number = 7;
-  @input orbRadiusNorm: number = 0.2;
+  @input uiCamera: Camera;
+  /** Hit radius as a fraction of screen HEIGHT. Drawn orb at full scale is 2.5/20 = 0.125. */
+  @input orbRadiusNorm: number = 0.14;
 
   private t = 0;
   private waking = false;
@@ -49,7 +51,10 @@ export class HealerOrbController extends BaseScriptComponent {
   }
 
   hitTest(nx: number, ny: number): boolean {
-    const dx = nx - 0.5;
+    // Touch coords: normalised, origin top-left, y down. Orb centre is 0.45 from the top (screen point y -0.1).
+    // Scale dx by aspect (width/height) so both axes are in screen-height units: a true circle.
+    const aspect = this.uiCamera && this.uiCamera.aspect > 0 ? this.uiCamera.aspect : 0.5;
+    const dx = (nx - 0.5) * aspect;
     const dy = ny - 0.45;
     return Math.sqrt(dx * dx + dy * dy) <= this.orbRadiusNorm;
   }

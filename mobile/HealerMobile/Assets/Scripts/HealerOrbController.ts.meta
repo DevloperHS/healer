@@ -36,6 +36,7 @@
     orbRadiusNorm: false
     orbRoot: false
     roomImage: false
+    uiCamera: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -51,6 +52,7 @@
       glowImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
       roomImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
       breathSeconds: !<float> 7.000000
+      uiCamera: !<reference.Camera> 00000000-0000-0000-0000-000000000000
       orbRadiusNorm: 0.200000
   ScriptTypes:
     -
@@ -62,4 +64,5 @@
     - // @input Component.Image glowImage
     - // @input Component.Image roomImage
     - // @input float breathSeconds = 7
-    - // @input float orbRadiusNorm = 0.2
+    - // @input Component.Camera uiCamera
+    - // @input float orbRadiusNorm = 0.14
