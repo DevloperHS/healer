@@ -91,7 +91,7 @@ Remaining known differences from the video:
 - The `5 min` selected fill is lighter and the pill text is not darkened as in the video.
 - The progress track outline is thinner and whiter than the video's grey one.
 
-Not verified on a device (the phone test was skipped by the owner): the real camera view behind the orb, how dark the overlay looks in a real room, and the layout against Snapchat's own buttons. The phone-checks list above is unchanged and still unticked.
+Not verified on a device (the phone test was skipped by the owner): how dark the overlay looks on a real screen, and the layout against Snapchat's own buttons (the camera view described in this version was replaced by a still picture in version 1.3). The phone-checks list above is unchanged and still unticked.
 
 ## Version 1.2 look
 
@@ -111,6 +111,15 @@ Remaining known differences from the video:
 - The `5 min` selected fill is lighter and the pill text is not darkened as in the video.
 - The progress track outline is whiter than the video's grey one.
 - The keep-screen line is not in the video.
-- The phone captures use the sample video as the camera, so the camera view looks different from the video's room.
+- The phone captures used the sample video as the camera, so the background looked different from the video's room (fixed in version 1.3 by using a picture of the same room).
 
-Not verified on a device (the phone test was skipped by the owner): the camera view behind the orb, the real-room overlay darkness, and how the layout sits against Snapchat's own buttons (including the gear and Glow bar). The phone-checks list above is unchanged and still unticked.
+Not verified on a device (the phone test was skipped by the owner): the overlay darkness on a real screen, and how the layout sits against Snapchat's own buttons (including the gear and Glow bar). The phone-checks list above is unchanged and still unticked.
+
+## Version 1.3 background
+
+Side-by-side image: `mobile/docs/v1.3-side-by-side.png` (top row: the viewer frames of devpost/video/healer-demo.mp4 at 16 s, 26 s, 70 s, 84 s and 122 s; middle row: visible Preview 1 at 720 x 1280: start, picking, timer panel with `5 min` chosen, running about half way (temporary clock skew of 150 s, removed), Glow bar open; bottom row: Glow Low, Med and High). The start and picking captures were taken while the fade-in was still finishing (the Preview runs slower than real time), so the wordmark looks faint.
+
+- The background is now a still picture of the Evening Room (`Assets/Images/room.jpg`, 720 x 1280, 76 KB) on a full-screen `RoomBg` image behind everything, with its own unlit material `RoomBgMat`, stretch mode Fill (fills the screen and keeps the picture's shape, cropping if the screen is wider or taller). The default Camera Object is disabled and `activationCamera` is back to `Front`: the Lens no longer uses the camera, so the camera view mentioned in earlier sections is not part of the Lens any more.
+- Dim overlay (`Room`, black): alpha = clamp(1.02 - 0.67 x sceneBrightness, 0.1, 0.8), which gives Low 0.65, Med 0.45, High 0.25 (Low darkest, High lightest). The old values for the live camera (0.775, 0.625, 0.475) were too dark for the already dim picture. `HealerGlow` was not changed.
+- Readability: the label, arrows, gear, timer pills, Glow bar and progress bar are readable at Low, Med and High. The picture is a bit lighter than the video's room at Med; the white posters behind the timer panel and the progress bar are the brightest area.
+- The phone-checks list above is unchanged and still unticked (the phone test was skipped by the owner). The right to ship the room picture inside a published Lens is not confirmed (see section 16 of the design).

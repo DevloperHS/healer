@@ -185,3 +185,13 @@ Decided 2026-12-07 after comparing the phone preview with the demo video.
 - The dots take turns pulsing: the single dot first, then the two dots together.
 - Touches during the fade-in are ignored; a tap after it wakes the orb as before.
 - When the orb is tapped, the start screen fades out smoothly instead of disappearing at once.
+
+## 16. Version 1.3: Evening Room background
+
+Decided 2026-12-07.
+
+- The background is a still picture of the Evening Room, the same room as in the glasses demo video. It is a portrait crop of Lens Studio's built-in Spectacles preview environment, saved as `Assets/Images/room.jpg` (720 x 1280).
+- It replaces the live camera view from section 14. The Lens no longer uses the camera: the default Camera Object is disabled and `activationCamera` is back to `Front`.
+- The picture is a full-screen `RoomBg` image (own material, Fill stretch so it covers the screen without distortion) behind the dim overlay and the UI.
+- The dim overlay still follows the Glow level, with new values for the already dim picture: Low 0.65, Med 0.45, High 0.25 (was 0.775, 0.625, 0.475). Logic is unchanged.
+- Open question: the right to ship the room picture inside a published Lens comes from Snap's Lens Studio environment and is not confirmed.

@@ -21,7 +21,7 @@
   PrefabRemaps:
     []
   Name: Camera Object
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 40.000000}
@@ -3150,6 +3150,7 @@
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
+    - !<own> c096b6b6-a7b1-47d7-9b13-ff41e0904cbf
     - !<own> 3cf0f604-8f73-432c-b95d-61be7989e4d0
     - !<own> d3ea1bdb-7d22-418b-99d7-d49fa2549bd6
     - !<own> b0badfe4-a207-4733-a764-69349c1ea921
@@ -3225,6 +3226,40 @@
   RotationAngle: 0
   Pivot: {x: 0.000000, y: 0.000000}
   ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+- !<ScreenTransform/90916421-7982-44aa-8d20-d9865551abdb>
+  PrefabRemaps:
+    []
+  Name: Screen Transform
+  Enabled: true
+  IsAdvanced: false
+  Constraints:
+    pinToLeft: false
+    pinToTop: false
+    pinToRight: false
+    pinToBottom: false
+    fixedWidth: false
+    fixedHeight: false
+    deactivatedFixedSprite: false
+    deactivatedFixedPivot: false
+  Pivot: {x: 0.000000, y: 0.000000}
+  Transform:
+    position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    hasSegmentScaleCompensation: false
+  RawMode: true
+  ForceBasic: true
+  EnableDebugRender: false
+  Anchor:
+    left: -1.000000
+    bottom: -1.000000
+    right: 1.000000
+    top: 1.000000
+  Offset:
+    left: 0.000000
+    bottom: 0.000000
+    right: 0.000000
+    top: 0.000000
 - !<ScreenTransform/9665db49-50fe-42a0-bbd5-3d4aa07aa72c>
   PrefabRemaps:
     []
@@ -3588,6 +3623,25 @@
     bottom: -5.270000
     right: 5.270000
     top: 5.270000
+- !<Image/a35e7fc0-cb90-4c49-b55e-b0b03ed7998a>
+  PrefabRemaps:
+    []
+  Name: Image
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Fill
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 4ed08015-2c8f-45f1-99d4-62407edaa494
+  FlipX: false
+  FlipY: false
+  RotationAngle: 0
+  Pivot: {x: 0.000000, y: 0.000000}
+  ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
 - !<ScreenTransform/a411ec8e-7527-4d3a-9065-7c1644d9deca>
   PrefabRemaps:
     []
@@ -4380,6 +4434,22 @@
   Components:
     - !<own> 03eec35f-cd99-49e9-952a-05341e745414
     - !<own> 467506a2-d201-4499-a5d7-9bb20309d0f6
+- !<SceneObject/c096b6b6-a7b1-47d7-9b13-ff41e0904cbf>
+  PrefabRemaps:
+    []
+  Name: RoomBg
+  Enabled: true
+  Layers: 1048576
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 90916421-7982-44aa-8d20-d9865551abdb
+    - !<own> a35e7fc0-cb90-4c49-b55e-b0b03ed7998a
 - !<SceneObject/c0ea8c1e-ee7a-468f-994a-dbfbae0e6ddf>
   PrefabRemaps:
     []

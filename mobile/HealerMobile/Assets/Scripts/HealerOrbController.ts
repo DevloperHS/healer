@@ -73,8 +73,8 @@ export class HealerOrbController extends BaseScriptComponent {
     this.rimImage.mainPass.baseColor = new vec4(Math.min(1, c.r + 0.25), Math.min(1, c.g + 0.25), Math.min(1, c.b + 0.25), 0.9 * a);
     this.glowImage.mainPass.baseColor = new vec4(c.r, c.g, c.b, 0.35 * this.glow.haloScale * a);
     this.haloImage.mainPass.baseColor = new vec4(1, 1, 1, 0.35 * this.glow.haloScale * this.haloFade * a);
-    // Dim overlay over the live camera: darker for Low, lighter for High.
-    const overlayAlpha = Math.min(0.85, Math.max(0.4, 1.05 - 0.5 * this.glow.sceneBrightness));
+    // Dim overlay over the room picture: darker for Low, lighter for High (Low 0.65, Med 0.45, High 0.25).
+    const overlayAlpha = Math.min(0.8, Math.max(0.1, 1.02 - 0.67 * this.glow.sceneBrightness));
     this.roomImage.mainPass.baseColor = new vec4(0, 0, 0, overlayAlpha);
   }
 

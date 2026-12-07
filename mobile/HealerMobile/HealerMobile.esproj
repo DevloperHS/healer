@@ -32,7 +32,7 @@ metaInfo:
   localizationsHash: ""
   fromTemplateName: Default
   fromTemplateUrl: Lens Studio 5.25.1.26112106
-  activationCamera: Rear
+  activationCamera: Front
   sourceMapEnabled: false
   shaderCacheInvalidationEnabled: false
   usingMinClientVersions: false
