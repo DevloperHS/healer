@@ -1,0 +1,7 @@
+Cache/
+Workspaces/
+Support/
+PluginsUserPreferences/
+*.esproj.*.lock
+ls-live-instance.json
+node_modules/
