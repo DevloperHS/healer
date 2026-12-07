@@ -539,6 +539,7 @@
     - !<own> 6cc42115-29ce-495d-943b-dc802f206830
     - !<own> 96caa889-ad4f-40c7-9702-321cfd379083
     - !<own> 9ba80a85-8542-49e9-bebc-f74b7aef29b6
+    - !<own> 381337e5-72e1-45e2-baec-38a25cdc024c
 - !<SceneObject/13c332c7-32f8-4939-9306-44096a6cc863>
   PrefabRemaps:
     []
@@ -1132,6 +1133,26 @@
   DepthFilter: true
   MeshVisuals:
     - !<reference> 4da247e3-0bf7-4638-86bb-3b3a442d778d
+- !<ScriptComponent/381337e5-72e1-45e2-baec-38a25cdc024c>
+  PrefabRemaps:
+    []
+  Name: HealerMobileMain
+  Enabled: true
+  ScriptAsset: !<reference> c87a6b93-d077-4ac8-9bf7-f7dc703f56c9
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      orb: !<MappingBased.AssignableType_1> 72aacacf-3ac3-493d-b049-6c174c32e316
+      ui: !<MappingBased.AssignableType_2> 96caa889-ad4f-40c7-9702-321cfd379083
+      audio: !<MappingBased.AssignableType_3> daccd770-9728-46f5-b47e-dcffe79bc911
+      confetti: !<MappingBased.AssignableType_4> 9ba80a85-8542-49e9-bebc-f74b7aef29b6
+      touch: !<MappingBased.AssignableType_5> 6cc42115-29ce-495d-943b-dc802f206830
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/3bc13541-ec85-4e34-bdb0-d9b63c123863>
   PrefabRemaps:
     []

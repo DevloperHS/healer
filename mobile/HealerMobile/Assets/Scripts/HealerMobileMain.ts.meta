@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/15a6e818-9407-4518-a15b-648bf8c7fea7>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> c87a6b93-d077-4ac8-9bf7-f7dc703f56c9
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> c87a6b93-d077-4ac8-9bf7-f7dc703f56c9
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 8c73870d-90a8-45a0-9268-b13edf2aabf1
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/8c73870d-90a8-45a0-9268-b13edf2aabf1>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: ed0ecd0a-0a8c-45de-bf57-2fb074d3341d
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audio: false
+    confetti: false
+    orb: false
+    touch: false
+    ui: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - orb: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      ui: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      audio: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      confetti: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      touch: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 orb
+    - // @input AssignableType_2 ui
+    - // @input AssignableType_3 audio
+    - // @input AssignableType_4 confetti
+    - // @input AssignableType_5 touch
