@@ -67,3 +67,22 @@ Skipped by the owner on 2026-12-07; none of these were verified on a device.
 - [ ] Loads with the audio size (load time, no failure to open) (audio now 3.26 MB; preview loads cleanly; still unverified on a device)
 - [ ] Glow Low/Med/High brightness on the real screen
 - [ ] Thin progress bar visible but faint
+
+## Version 1.1 look
+
+Side-by-side image: `mobile/docs/v1.1-side-by-side.png` (top row: the viewer frames of devpost/video/healer-demo.mp4 at 16 s, 26 s, 70 s, 84 s and 122 s; bottom row: the phone Preview 1 in the same state: start, picking, timer panel with `5 min` chosen, running about half way, Glow bar open).
+
+Preview size: the visible Preview 1 panel at 9:16 portrait, 720 x 1280 pixels, for every capture (no device simulation, Multimedia input with the sample video as the camera). At this size the awake orb is about 56 percent of the screen width, and the label is the same size in the picking, picked and timer states (text sizes are fixed in the scene; nothing scales per state). The running capture used a temporary clock skew of 150 s on a 5 minute session (removed afterwards).
+
+Polish done in this pass: timer panel pills are larger (about 65 percent of the panel height, was 58) with thicker outlines and `5 min` text size 23; dark translucent fill (black, alpha 0.4) behind the arrow buttons, the gear (now a ringed disc) and the progress track; the Glow bar now has the same dark fill and taller pills; the label is slightly smaller (56 / 33) with a soft dark shadow.
+
+Remaining known differences from the video:
+- The gear is top left (the video has it top right); this is intended, to stay clear of Snapchat's own buttons on the right.
+- The arrows stay visible while the Glow bar is open (the video hides them); not changed because it is HealerUI logic.
+- Start screen: our two buttons are larger with thicker outlines and the orb is a little smaller than the video's; the wordmark is bigger.
+- Orb is about 31 percent of the screen height (the video viewer is wider, so its orb is about 36 percent of the viewer height).
+- The label's second line and the `Keep your screen on...` line are dimmer/smaller than the video's; the keep-screen line is not in the video.
+- The `5 min` selected fill is lighter and the pill text is not darkened as in the video.
+- The progress track outline is thinner and whiter than the video's grey one.
+
+Not verified on a device (the phone test was skipped by the owner): the real camera view behind the orb, how dark the overlay looks in a real room, and the layout against Snapchat's own buttons. The phone-checks list above is unchanged and still unticked.

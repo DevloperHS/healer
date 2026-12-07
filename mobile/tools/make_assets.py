@@ -60,8 +60,8 @@ ImageDraw.Draw(halo).ellipse([8, 8, S * 2 - 9, S * 2 - 9], outline=(255, 255, 25
 save(halo.resize((S, S), Image.LANCZOS), "halo.png")   # thin ring
 
 pill = Image.new("RGBA", (S * 2, S), (255, 255, 255, 0))
-ImageDraw.Draw(pill).rounded_rectangle([8, 8, S * 2 - 9, S - 9], radius=(S - 16) // 2, outline=(255, 255, 255, 255), width=10)
-save(pill.resize((S, S // 2), Image.LANCZOS), "pill.png")   # wide outlined capsule, 2:1
+ImageDraw.Draw(pill).rounded_rectangle([8, 8, S * 2 - 9, S - 9], radius=(S - 16) // 2, outline=(255, 255, 255, 255), width=16)
+save(pill.resize((S, S // 2), Image.LANCZOS), "pill.png")   # wide outlined capsule, 2:1 (outline 16 px of 512)
 
 btn = Image.new("RGBA", (S * 2, S * 2), (255, 255, 255, 0))
 ImageDraw.Draw(btn).rounded_rectangle([28, 28, S * 2 - 29, S * 2 - 29], radius=220, outline=(255, 255, 255, 255), width=44)
@@ -69,8 +69,12 @@ save(btn.resize((S, S), Image.LANCZOS), "button.png")   # rounded-square outline
 
 BW, BH = S * 6, S   # wide outlined bar: 6:1 (1536 x 256 after downsizing), fully rounded ends
 bar_o = Image.new("RGBA", (BW * 2, BH * 2), (255, 255, 255, 0))
-ImageDraw.Draw(bar_o).rounded_rectangle([14, 14, BW * 2 - 15, BH * 2 - 15], radius=BH - 14, outline=(255, 255, 255, 255), width=40)
+ImageDraw.Draw(bar_o).rounded_rectangle([14, 14, BW * 2 - 15, BH * 2 - 15], radius=BH - 14, outline=(255, 255, 255, 255), width=56)
 save(bar_o.resize((BW, BH), Image.LANCZOS).resize((BW // 2, BH // 2), Image.LANCZOS), "bar_outline.png")
+
+bfl = Image.new("RGBA", (BW * 2, BH * 2), (255, 255, 255, 0))
+ImageDraw.Draw(bfl).rounded_rectangle([60, 60, BW * 2 - 61, BH * 2 - 61], radius=BH - 60, fill=(0, 0, 0, 102))
+save(bfl.resize((BW, BH), Image.LANCZOS).resize((BW // 2, BH // 2), Image.LANCZOS), "bar_fill.png")   # dark translucent inside of the progress track (6:1)
 
 pf = Image.new("RGBA", (S * 2, S), (255, 255, 255, 0))
 ImageDraw.Draw(pf).rounded_rectangle([8, 8, S * 2 - 9, S - 9], radius=(S - 16) // 2, fill=(255, 255, 255, 255))
@@ -88,7 +92,7 @@ conn = Image.new("RGBA", (6, 120), (255, 255, 255, 255))   # thin vertical conne
 save(conn, "connector.png")
 
 ring = Image.new("RGBA", (S * 2, S * 2), (255, 255, 255, 0))
-ImageDraw.Draw(ring).ellipse([16, 16, S * 2 - 17, S * 2 - 17], outline=(255, 255, 255, 255), width=40)
+ImageDraw.Draw(ring).ellipse([16, 16, S * 2 - 17, S * 2 - 17], outline=(255, 255, 255, 255), width=32)
 save(ring.resize((S, S), Image.LANCZOS), "circle.png")   # outlined circle for the tick button (outline matches the pills)
 
 # Filled half discs: the round ends of the progress fill. The fill is a left cap, a stretched middle and a right cap,
@@ -97,6 +101,15 @@ for name, box in (("cap_left.png", [0, 0, S * 2 - 1, S * 2 - 1]), ("cap_right.pn
     cap = Image.new("RGBA", (S, S * 2), (255, 255, 255, 0))
     ImageDraw.Draw(cap).ellipse(box, fill=(255, 255, 255, 255))
     save(cap.resize((S // 2, S), Image.LANCZOS), name)   # 1:2 half disc
+
+# Dark translucent fills that sit behind the white outlines so the controls read on a bright camera view (alpha 0.4 black).
+FILL = (0, 0, 0, 102)
+bf = Image.new("RGBA", (S * 2, S * 2), (255, 255, 255, 0))
+ImageDraw.Draw(bf).rounded_rectangle([68, 68, S * 2 - 69, S * 2 - 69], radius=176, fill=FILL)
+save(bf.resize((S, S), Image.LANCZOS), "button_fill.png")   # inside the rounded-square arrow frame
+cf = Image.new("RGBA", (S * 2, S * 2), (255, 255, 255, 0))
+ImageDraw.Draw(cf).ellipse([48, 48, S * 2 - 49, S * 2 - 49], fill=FILL)
+save(cf.resize((S, S), Image.LANCZOS), "circle_fill.png")   # inside the gear's outlined circle
 
 dot = Image.new("RGBA", (S, S), (255, 255, 255, 0))
 ImageDraw.Draw(dot).ellipse([96, 96, S - 96, S - 96], fill=(255, 255, 255, 255))
