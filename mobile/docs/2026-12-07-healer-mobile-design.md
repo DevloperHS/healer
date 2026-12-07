@@ -137,3 +137,33 @@ The setting is reset each time the Lens opens.
 - The Lens Studio project lives in `mobile/HealerMobile/`; the folder layout in section 5 reflects `mobile/HealerMobile/Assets/...`.
 - The in-preview self-test (`HealerSelfTest.ts`) replaced the LEAF scenarios, because LEAF is built for Spectacles.
 - The real-phone test was skipped by the owner, so the phone checks in `docs/test-report.md` remain unticked and phone behaviour (touch feel, audio, screen lock, Snapchat bar overlap, size limit) is unverified.
+
+## 14. Version 1.1: match the glasses look
+
+Decided 2026-12-07 after reviewing the submitted demo video. The phone Lens should read as the same product as the glasses Lens. Function is unchanged; only the look and the controls' layout change.
+
+### Background
+- The live back camera shows behind the orb, darkened by an overlay so the orb and text stay readable. It plays the part the real room plays on the glasses.
+- The Lens opens on the back camera (`activationCamera: Back`).
+- The overlay's darkness is the Glow setting: Low is darkest, High is lightest (the existing Glow levels, mapped to overlay opacity).
+- If the camera is unavailable the overlay shows over the dark brown it has now.
+
+### Orb
+- Larger (about 60 percent of the screen width once awake), translucent, with a soft bright rim and a soft glow; the thin halo ring stays around it on the start screen.
+
+### Controls
+- Arrows: rounded-square, white-outlined, frosted buttons on either side of the orb, with a chevron inside.
+- Label: two lines under the orb, larger, white (name on the first line, Sanskrit name on the second).
+- Gear: top left, clear of Snapchat's own buttons at the top right. The Glow menu is one horizontal bar next to it reading `Glow`, `Low`, `Med`, `High`.
+- Timer panel: a rounded outlined panel above the orb holding four pills reading `5 min`, `10 min`, `25 min`, `30 min` and a tick, joined to the orb by a thin vertical line. The chosen length is filled grey. The one keep-screen-on line sits under the panel.
+- Progress bar: a wide rounded track above the orb, joined to it by the same thin line, with a fill that drains as time passes. It is faint until the orb is tapped, then brightens for a few seconds.
+- Start screen: unchanged in content (HEALER, one-dot and two-dot pills), with the thin ring around the dim orb.
+
+### Not changing
+- All logic, the state machine, touch handling, audio and timers.
+- `HealerUI`'s public interface (`showStart`, `showPicking`, `setLabel`, `showPicked`, `showTimerPanel`, `hideTimerPanel`, `showRunning`, `setProgress`, `peekBar`, `showFinished`, `onArrow`, `onTimerPick`, `onTimerConfirm`, `onGlow`, `isAnimating`).
+
+### Done when
+- Side by side with the video's viewer frames (start, picking, timer, running, Glow), the phone screenshots show the same layout and style.
+- The camera view appears behind the orb in the preview and the overlay follows the Glow levels.
+- The 34 logic tests and the in-preview self-test still pass.
