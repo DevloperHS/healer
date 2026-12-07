@@ -15,7 +15,7 @@ HEALER Mobile is a standalone project. It has its own code, assets, tests and pr
 | Topic | Decision |
 |---|---|
 | Platform | Snapchat Lens for phones, built in Lens Studio |
-| Location | Its own Lens Studio project in `snapchat-lens/`, fully self-contained |
+| Location | Its own Lens Studio project in `healer-lens/`, fully self-contained |
 | Background | Calm full-screen scene, no camera view |
 | Look | Dim room: warm dark brown, pastel orb, thin halo ring, frosted outlines |
 | Controls | Tap the orb, double tap, and swipe |
@@ -52,7 +52,7 @@ HEALER Mobile is a standalone project. It has its own code, assets, tests and pr
 
 ## 5. Architecture
 
-Each unit has one job and talks to the others through a small interface. Everything is written for the phone Lens and lives inside `snapchat-lens/`.
+Each unit has one job and talks to the others through a small interface. Everything is written for the phone Lens and lives inside `healer-lens/`.
 
 | Unit | Job |
 |---|---|
@@ -69,7 +69,7 @@ Each unit has one job and talks to the others through a small interface. Everyth
 Folder layout:
 
 ```
-snapchat-lens/
+healer-lens/
 ├── docs/                  # this spec and later notes
 ├── Assets/
 │   ├── Scripts/           # the units above
@@ -78,7 +78,7 @@ snapchat-lens/
 └── HealerMobile.esproj    # created in Lens Studio with the phone Lens target
 ```
 
-The audio files belong to this project and are stored in `snapchat-lens/Assets/Audio/`. The total project size must stay well under Snapchat's Lens size limit.
+The audio files belong to this project and are stored in `healer-lens/Assets/Audio/`. The total project size must stay well under Snapchat's Lens size limit.
 
 ## 6. Input
 
@@ -130,11 +130,11 @@ The setting is reset each time the Lens opens.
 - All four timers match the real clock.
 - The Glow levels visibly change the scene.
 - The touch LEAF scenarios pass.
-- The `snapchat-lens/` folder opens and runs on its own, with nothing from outside it.
+- The `healer-lens/` folder opens and runs on its own, with nothing from outside it.
 
 ## 13. Notes after the build
 
-- The Lens Studio project lives in `snapchat-lens/HealerMobile/`; the folder layout in section 5 reflects `snapchat-lens/HealerMobile/Assets/...`.
+- The Lens Studio project lives in `healer-lens/HealerMobile/`; the folder layout in section 5 reflects `healer-lens/HealerMobile/Assets/...`.
 - The in-preview self-test (`HealerSelfTest.ts`) replaced the LEAF scenarios, because LEAF is built for Spectacles.
 - The real-phone test was skipped by the owner, so the phone checks in `docs/test-report.md` remain unticked and phone behaviour (touch feel, audio, screen lock, Snapchat bar overlap, size limit) is unverified.
 

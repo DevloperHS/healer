@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Restyle HEALER Mobile so it matches the look of the submitted glasses demo video, with the live back camera dimmed behind the orb, as specified in section 14 of `snapchat-lens/docs/2026-12-07-healer-mobile-design.md`.
+**Goal:** Restyle HEALER Mobile so it matches the look of the submitted glasses demo video, with the live back camera dimmed behind the orb, as specified in section 14 of `healer-lens/docs/2026-12-07-healer-mobile-design.md`.
 
 **Architecture:** No logic changes. The work is new image assets (generated with the existing Python script), scene changes in the Lens Studio project, and layout and visual changes inside `HealerUI`, `HealerOrbController` and the scene. `HealerUI`'s public interface and every logic file stay exactly as they are.
 
@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Everything stays inside `snapchat-lens/`; nothing is shared with the glasses project.
+- Everything stays inside `healer-lens/`; nothing is shared with the glasses project.
 - `HealerUI` public interface is unchanged: `showStart`, `showPicking(label)`, `setLabel(label)`, `showPicked`, `showTimerPanel(selected)`, `hideTimerPanel`, `showRunning`, `setProgress(fraction)`, `peekBar`, `showFinished`, `onArrow`, `onTimerPick`, `onTimerConfirm`, `onGlow`, `isAnimating`.
 - Logic files in `Assets/Scripts/logic/` are not edited; `npm test` must keep passing (34 tests).
 - The start screen stays wordless apart from HEALER; the only other added text is the one keep-screen-on line under the timer panel.
@@ -18,18 +18,18 @@
 - Gear sits top left; Glow defaults to Med at Lens start.
 - Reference look: the phone screenshots must be compared with the viewer frames of `devpost/video/healer-demo.mp4` (start 16 s, picking 26 s, timer 70 s, running 84 s, Glow 122 s).
 - One material per image whose colour or alpha a script changes. Verify every Lens API name against the project's `Support/StudioLib.d.ts`; do not guess.
-- Commits carry no co-author or tool lines and stage only explicit paths; never stage Lens Studio's `AGENTS.md`, `.clad`, `.codex`, `.cursor`, `.vscode`, `.gitattributes`, `.gitignore`, root project files, or `snapchat-lens/HealerMobile/Packages/`.
-- Paths below are relative to the repository root; the Lens Studio project is `snapchat-lens/HealerMobile/`.
+- Commits carry no co-author or tool lines and stage only explicit paths; never stage Lens Studio's `AGENTS.md`, `.clad`, `.codex`, `.cursor`, `.vscode`, `.gitattributes`, `.gitignore`, root project files, or `healer-lens/HealerMobile/Packages/`.
+- Paths below are relative to the repository root; the Lens Studio project is `healer-lens/HealerMobile/`.
 
 ---
 
 ### Task 1: Camera background, dim overlay and the translucent orb
 
 **Files:**
-- Modify: `snapchat-lens/tools/make_assets.py` (new orb and rim images)
-- Create: `snapchat-lens/HealerMobile/Assets/Images/orb.png`, `orb_rim.png` (regenerated or new)
-- Modify: `snapchat-lens/HealerMobile/Assets/Scripts/HealerOrbController.ts`
-- Modify: `snapchat-lens/HealerMobile/Assets/Scene.scene`, `snapchat-lens/HealerMobile/HealerMobile.esproj`
+- Modify: `healer-lens/tools/make_assets.py` (new orb and rim images)
+- Create: `healer-lens/HealerMobile/Assets/Images/orb.png`, `orb_rim.png` (regenerated or new)
+- Modify: `healer-lens/HealerMobile/Assets/Scripts/HealerOrbController.ts`
+- Modify: `healer-lens/HealerMobile/Assets/Scene.scene`, `healer-lens/HealerMobile/HealerMobile.esproj`
 
 **Interfaces:**
 - Consumes: `GLOW`, `GlowLevel` (logic folder, unchanged).
@@ -39,7 +39,7 @@
 
 - [ ] **Step 2: Turn `Room` into a dim overlay.** Keep the `Room` full-screen Image but make it black with alpha from `applyGlow` (so the camera shows through darkened). Keep the dark brown colour as the Room's fallback look when no camera is available (alpha 1 behind a disabled camera is not needed; the overlay simply stays semi-transparent over black).
 
-- [ ] **Step 3: New orb art.** In `make_assets.py`, change `orb.png` to a translucent body (centre alpha about 0.45 rising to about 0.8 at the rim, with a soft inner falloff) and add `orb_rim.png`, a thin bright ring just inside the edge with a soft outer glow. Run `python snapchat-lens/tools/make_assets.py` and open both images to check them.
+- [ ] **Step 3: New orb art.** In `make_assets.py`, change `orb.png` to a translucent body (centre alpha about 0.45 rising to about 0.8 at the rim, with a soft inner falloff) and add `orb_rim.png`, a thin bright ring just inside the edge with a soft outer glow. Run `python healer-lens/tools/make_assets.py` and open both images to check them.
 
 - [ ] **Step 4: Bigger orb.** In the scene, make the awake orb about 60 percent of the screen width and add `orb_rim.png` as a child Image (own material) tinted like the orb. Update `HealerOrbController.paint()` to tint the rim, keep the existing halo ring on the start screen, and update `orbRadiusNorm` so `hitTest` matches the larger drawn orb (check by printing a hit at the orb edge and just outside).
 
@@ -47,10 +47,10 @@
 
 - [ ] **Step 6: Run the checks and commit.**
 
-Run: `cd snapchat-lens && npm test` (expect 34 passing); run the in-preview self-test (`HealerSelfTest` `autoRun` on, expect 9 PASSED, then off).
+Run: `cd healer-lens && npm test` (expect 34 passing); run the in-preview self-test (`HealerSelfTest` `autoRun` on, expect 9 PASSED, then off).
 
 ```bash
-git add snapchat-lens/tools/make_assets.py snapchat-lens/HealerMobile/Assets/Images snapchat-lens/HealerMobile/Assets/Scripts/HealerOrbController.ts snapchat-lens/HealerMobile/Assets/Scripts/HealerOrbController.ts.meta snapchat-lens/HealerMobile/Assets/Scene.scene snapchat-lens/HealerMobile/HealerMobile.esproj
+git add healer-lens/tools/make_assets.py healer-lens/HealerMobile/Assets/Images healer-lens/HealerMobile/Assets/Scripts/HealerOrbController.ts healer-lens/HealerMobile/Assets/Scripts/HealerOrbController.ts.meta healer-lens/HealerMobile/Assets/Scene.scene healer-lens/HealerMobile/HealerMobile.esproj
 git commit -m "Show the dimmed camera behind a larger translucent orb"
 ```
 
@@ -59,9 +59,9 @@ git commit -m "Show the dimmed camera behind a larger translucent orb"
 ### Task 2: Controls restyle (arrows, label, gear and Glow bar)
 
 **Files:**
-- Modify: `snapchat-lens/tools/make_assets.py`, `snapchat-lens/HealerMobile/Assets/Images/` (rounded-square button and Glow bar images)
-- Modify: `snapchat-lens/HealerMobile/Assets/Scripts/HealerUI.ts`
-- Modify: `snapchat-lens/HealerMobile/Assets/Scene.scene`
+- Modify: `healer-lens/tools/make_assets.py`, `healer-lens/HealerMobile/Assets/Images/` (rounded-square button and Glow bar images)
+- Modify: `healer-lens/HealerMobile/Assets/Scripts/HealerUI.ts`
+- Modify: `healer-lens/HealerMobile/Assets/Scene.scene`
 
 **Interfaces:**
 - Consumes: the `HealerUI` interface from the Global Constraints (unchanged).
@@ -79,10 +79,10 @@ git commit -m "Show the dimmed camera behind a larger translucent orb"
 
 - [ ] **Step 6: Run the checks and commit.**
 
-Run: `cd snapchat-lens && npm test` (34 passing) and the in-preview self-test (9 PASSED).
+Run: `cd healer-lens && npm test` (34 passing) and the in-preview self-test (9 PASSED).
 
 ```bash
-git add snapchat-lens/tools/make_assets.py snapchat-lens/HealerMobile/Assets/Images snapchat-lens/HealerMobile/Assets/Scripts/HealerUI.ts snapchat-lens/HealerMobile/Assets/Scripts/HealerUI.ts.meta snapchat-lens/HealerMobile/Assets/Scene.scene
+git add healer-lens/tools/make_assets.py healer-lens/HealerMobile/Assets/Images healer-lens/HealerMobile/Assets/Scripts/HealerUI.ts healer-lens/HealerMobile/Assets/Scripts/HealerUI.ts.meta healer-lens/HealerMobile/Assets/Scene.scene
 git commit -m "Restyle the arrows, label, gear and Glow bar to match the glasses"
 ```
 
@@ -91,9 +91,9 @@ git commit -m "Restyle the arrows, label, gear and Glow bar to match the glasses
 ### Task 3: Timer panel and progress bar above the orb
 
 **Files:**
-- Modify: `snapchat-lens/tools/make_assets.py` (panel image)
-- Modify: `snapchat-lens/HealerMobile/Assets/Scripts/HealerUI.ts`
-- Modify: `snapchat-lens/HealerMobile/Assets/Scene.scene`
+- Modify: `healer-lens/tools/make_assets.py` (panel image)
+- Modify: `healer-lens/HealerMobile/Assets/Scripts/HealerUI.ts`
+- Modify: `healer-lens/HealerMobile/Assets/Scene.scene`
 
 **Interfaces:**
 - Consumes: `HealerUI` interface (unchanged); `state.selectedMinutes` arrives through `showTimerPanel(selected)`.
@@ -109,10 +109,10 @@ git commit -m "Restyle the arrows, label, gear and Glow bar to match the glasses
 
 - [ ] **Step 5: Run the checks and commit.**
 
-Run: `cd snapchat-lens && npm test` (34 passing) and the in-preview self-test (9 PASSED, including finish on the real clock).
+Run: `cd healer-lens && npm test` (34 passing) and the in-preview self-test (9 PASSED, including finish on the real clock).
 
 ```bash
-git add snapchat-lens/tools/make_assets.py snapchat-lens/HealerMobile/Assets/Images snapchat-lens/HealerMobile/Assets/Scripts/HealerUI.ts snapchat-lens/HealerMobile/Assets/Scripts/HealerUI.ts.meta snapchat-lens/HealerMobile/Assets/Scene.scene
+git add healer-lens/tools/make_assets.py healer-lens/HealerMobile/Assets/Images healer-lens/HealerMobile/Assets/Scripts/HealerUI.ts healer-lens/HealerMobile/Assets/Scripts/HealerUI.ts.meta healer-lens/HealerMobile/Assets/Scene.scene
 git commit -m "Move the timer panel and progress bar above the orb like the glasses"
 ```
 
@@ -121,20 +121,20 @@ git commit -m "Move the timer panel and progress bar above the orb like the glas
 ### Task 4: Side-by-side review and notes
 
 **Files:**
-- Modify: `snapchat-lens/docs/test-report.md`
+- Modify: `healer-lens/docs/test-report.md`
 
 - [ ] **Step 1: Compare.** Capture phone preview screenshots for start, picking, timer, running and Glow and place each next to the matching video viewer frame in one image; read it. List any remaining differences in the layout or style.
 
 - [ ] **Step 2: Fix small differences.** For differences that are one-line changes (a size, an offset, an opacity), fix them in the scene or `HealerUI.ts`, recompile, re-capture.
 
-- [ ] **Step 3: Update the report.** Add a "Version 1.1 look" section to `snapchat-lens/docs/test-report.md` with the side-by-side image path and a short list of known differences. State that the camera view, overlay and layout against Snapchat's buttons are unverified on a device.
+- [ ] **Step 3: Update the report.** Add a "Version 1.1 look" section to `healer-lens/docs/test-report.md` with the side-by-side image path and a short list of known differences. State that the camera view, overlay and layout against Snapchat's buttons are unverified on a device.
 
 - [ ] **Step 4: Final checks and commit.**
 
-Run: `cd snapchat-lens && npm test` (34 passing) and the in-preview self-test (9 PASSED).
+Run: `cd healer-lens && npm test` (34 passing) and the in-preview self-test (9 PASSED).
 
 ```bash
-git add snapchat-lens/docs/test-report.md snapchat-lens/HealerMobile/Assets/Scripts snapchat-lens/HealerMobile/Assets/Scene.scene
+git add healer-lens/docs/test-report.md healer-lens/HealerMobile/Assets/Scripts healer-lens/HealerMobile/Assets/Scene.scene
 git commit -m "Record the version 1.1 look review"
 ```
 
