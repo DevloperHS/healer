@@ -4,7 +4,7 @@
 
 # HEALER
 
-**A calm chakra meditation companion for Snap Spectacles.**
+**A calm meditation companion for Snap Spectacles.**
 
 A soft glowing orb floats in your room. Pick a chakra, hear its chant, set a timer<br>
 and meditate with almost nothing to read or hold.
