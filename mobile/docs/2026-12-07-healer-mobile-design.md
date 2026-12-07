@@ -167,3 +167,21 @@ Decided 2026-12-07 after reviewing the submitted demo video. The phone Lens shou
 - Side by side with the video's viewer frames (start, picking, timer, running, Glow), the phone screenshots show the same layout and style.
 - The camera view appears behind the orb in the preview and the overlay follows the Glow levels.
 - The 34 logic tests and the in-preview self-test still pass.
+
+## 15. Version 1.2: closer to the video, and a start that comes to life
+
+Decided 2026-12-07 after comparing the phone preview with the demo video.
+
+### Look tweaks
+- Label: smaller. Line 1 about 60 percent of its current size, line 2 about 60 percent of line 1, white and quiet.
+- Orb: awake orb about 36 percent of the screen height (it was about 31 percent).
+- Arrows: hidden while the Glow bar is open and shown again when it closes.
+- Start screen: the HEALER wordmark and the one-dot and two-dot pills are smaller, as in the video.
+- Orb body: a little more solid in the middle (centre alpha about 0.6) so the camera shows through less; the soft bright rim stays.
+
+### Start-up animation (matches the glasses video)
+- On Lens start everything is invisible. The orb fades in first and the screen comes to life over about 1.75 seconds: orb, then the one-dot and two-dot pills, then the HEALER wordmark, each fading in slightly after the one before.
+- Two thin rings then ripple outward from the orb on a slow loop (4.6 seconds per cycle, the second ring half a cycle behind), growing from about 0.88 to 1.38 times the orb size and fading in and out. The orb breathes gently while it waits.
+- The dots take turns pulsing: the single dot first, then the two dots together.
+- Touches during the fade-in are ignored; a tap after it wakes the orb as before.
+- When the orb is tapped, the start screen fades out smoothly instead of disappearing at once.
