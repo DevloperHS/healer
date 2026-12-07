@@ -723,9 +723,9 @@
     top: 0.300000
   Offset:
     left: 0.000000
-    bottom: -0.250000
+    bottom: -0.085000
     right: 0.000000
-    top: 0.250000
+    top: 0.085000
 - !<InteractionComponent/1b7ad8bd-0c6c-479e-beb2-525b72c3b7b2>
   PrefabRemaps:
     []

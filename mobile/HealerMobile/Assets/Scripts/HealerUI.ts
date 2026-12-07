@@ -121,7 +121,7 @@ export class HealerUI extends BaseScriptComponent {
     this.labelObject.enabled = false;
     this.barObject.enabled = true;
     this.barVisible = true;
-    this.barBaseAlpha = 0.25;
+    this.barBaseAlpha = 0.2;
     this.barBright = 0;
     this.setProgress(1);
   }

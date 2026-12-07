@@ -27,7 +27,7 @@ metaInfo:
     - Mobile
     - CameraKit
   platformBundlesEnabled: false
-  iconHash: 7e696f8c000249a243861bdc9694e868
+  iconHash: b64167a0fae71d82295f1995ea284e4a
   videoPreviewHash: ""
   localizationsHash: ""
   fromTemplateName: Default
