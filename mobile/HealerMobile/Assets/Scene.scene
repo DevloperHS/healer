@@ -540,6 +540,7 @@
     - !<own> 96caa889-ad4f-40c7-9702-321cfd379083
     - !<own> 9ba80a85-8542-49e9-bebc-f74b7aef29b6
     - !<own> 381337e5-72e1-45e2-baec-38a25cdc024c
+    - !<own> 73b56ca8-c3c6-4bef-8551-f5eacd5a0fc7
 - !<SceneObject/13c332c7-32f8-4939-9306-44096a6cc863>
   PrefabRemaps:
     []
@@ -1962,6 +1963,22 @@
     bottom: -0.500000
     right: 4.500000
     top: 0.500000
+- !<ScriptComponent/73b56ca8-c3c6-4bef-8551-f5eacd5a0fc7>
+  PrefabRemaps:
+    []
+  Name: HealerSelfTest
+  Enabled: true
+  ScriptAsset: !<reference> 8c7a8803-1a8c-44b7-b96e-189a098ff22c
+  ScriptInputsDefault:
+    autoRun: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      autoRun: false
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/753e5cdf-d3e4-47f2-b196-f24122bd5803>
   PrefabRemaps:
     []
