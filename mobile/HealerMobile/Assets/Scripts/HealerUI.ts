@@ -42,6 +42,7 @@ export class HealerUI extends BaseScriptComponent {
   private barBaseAlpha = 0;
   private barVisible = false;
   private barFraction = 1;
+  private arrowsWanted = false; // true only in the picking state
 
   onAwake() {
     // Taps on the controls must not fall through to Snapchat's own touch handling.
@@ -50,9 +51,13 @@ export class HealerUI extends BaseScriptComponent {
     this.arrowRightTouch.onTap.add(() => this.arrowCbs.forEach(cb => cb(1)));
     this.minutes.forEach((m, i) => this.timerTouches[i].onTap.add(() => this.timerCbs.forEach(cb => cb(m))));
     this.tickTouch.onTap.add(() => this.confirmCbs.forEach(cb => cb()));
-    this.gearTouch.onTap.add(() => (this.glowMenu.enabled = !this.glowMenu.enabled));
+    this.gearTouch.onTap.add(() => {
+      this.glowMenu.enabled = !this.glowMenu.enabled;
+      this.updateArrows();
+    });
     const g = (l: GlowLevel) => () => {
       this.glowMenu.enabled = false;
+      this.updateArrows();
       this.markGlow(l);
       this.glowCbs.forEach(cb => cb(l));
     };
@@ -74,10 +79,10 @@ export class HealerUI extends BaseScriptComponent {
     this.wordmark.enabled = true;
     this.startDots.enabled = true;
     this.labelObject.enabled = false;
-    this.arrowLeft.enabled = false;
-    this.arrowRight.enabled = false;
-    this.gear.enabled = false;
+    this.arrowsWanted = false;
     this.glowMenu.enabled = false;
+    this.updateArrows();
+    this.gear.enabled = false;
     this.timerPanel.enabled = false;
     this.barObject.enabled = false;
     this.barVisible = false;
@@ -88,8 +93,8 @@ export class HealerUI extends BaseScriptComponent {
     this.startDots.enabled = false;
     this.labelObject.enabled = true;
     this.setLabel(label);
-    this.arrowLeft.enabled = true;
-    this.arrowRight.enabled = true;
+    this.arrowsWanted = true;
+    this.updateArrows();
     this.gear.enabled = true;
     this.timerPanel.enabled = false;
   }
@@ -102,16 +107,16 @@ export class HealerUI extends BaseScriptComponent {
   }
 
   showPicked() {
-    this.arrowLeft.enabled = false;
-    this.arrowRight.enabled = false;
+    this.arrowsWanted = false;
+    this.updateArrows();
     this.timerPanel.enabled = false;
   }
 
   showTimerPanel(selected: number | null) {
     this.timerPanel.enabled = true;
     this.glowMenu.enabled = false;
-    this.arrowLeft.enabled = false;
-    this.arrowRight.enabled = false;
+    this.arrowsWanted = false;
+    this.updateArrows();
     this.minutes.forEach((m, i) => {
       if (this.timerFills[i]) this.timerFills[i].enabled = m === selected;
     });
@@ -122,8 +127,8 @@ export class HealerUI extends BaseScriptComponent {
   }
 
   showRunning() {
-    this.arrowLeft.enabled = false;
-    this.arrowRight.enabled = false;
+    this.arrowsWanted = false;
+    this.updateArrows();
     this.timerPanel.enabled = false;
     this.glowMenu.enabled = false;
     this.gear.enabled = false;
@@ -155,6 +160,13 @@ export class HealerUI extends BaseScriptComponent {
     this.barObject.enabled = false;
     this.labelObject.enabled = true;
     this.gear.enabled = true;
+  }
+
+  /** The arrows show only in the picking state and are hidden while the Glow bar is open. */
+  private updateArrows() {
+    const on = this.arrowsWanted && !this.glowMenu.enabled;
+    this.arrowLeft.enabled = on;
+    this.arrowRight.enabled = on;
   }
 
   /** Fill the pill of the current Glow level grey (fills are ordered low, med, high). */

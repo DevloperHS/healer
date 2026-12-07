@@ -10,8 +10,8 @@ export class HealerOrbController extends BaseScriptComponent {
   @input roomImage: Image;
   @input breathSeconds: number = 7;
   @input uiCamera: Camera;
-  /** Hit radius as a fraction of screen HEIGHT. Drawn orb at full scale is 3.375/20 = 0.169 (about 60 percent of a 9:16 screen width). */
-  @input orbRadiusNorm: number = 0.17;
+  /** Hit radius as a fraction of screen HEIGHT. The orb image is 4.0 units wide each side (of a 20 unit tall screen); its visible edge sits at about 0.89 of that, so the drawn orb at full scale is about 0.18 of the height (36 percent diameter). */
+  @input orbRadiusNorm: number = 0.18;
 
   private t = 0;
   private waking = false;

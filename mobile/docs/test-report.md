@@ -86,3 +86,25 @@ Remaining known differences from the video:
 - The progress track outline is thinner and whiter than the video's grey one.
 
 Not verified on a device (the phone test was skipped by the owner): the real camera view behind the orb, how dark the overlay looks in a real room, and the layout against Snapchat's own buttons. The phone-checks list above is unchanged and still unticked.
+
+## Version 1.2 look
+
+Side-by-side image: `mobile/docs/v1.2-side-by-side.png` (same layout as v1.1: video viewer frames at 16 s, 26 s, 70 s, 84 s and 122 s on top; phone Preview 1 at 720 x 1280 below: start, picking, timer panel with `5 min` chosen, running at the start of a 5 minute session (full bar, no clock skew), Glow bar open). The video frames show other chakra colours than the phone captures; that is only which chakra was on screen.
+
+Changed in this pass:
+- Label: line 1 is size 34 (was 56) and line 2 size 20 (was 33, about 60 percent of line 1), white (line 2 at alpha 0.88), soft shadow kept; the gap under the orb is the same as before.
+- Awake orb: the image is 8.0 units wide (was 6.75) in a 20 unit tall screen, so the drawn orb is about 36 percent of the screen height (460 px of 1280, was 385). The glow and halo scale with it. `orbRadiusNorm` is 0.18 (was 0.17); injected touches at the centre and at 0.375 and 0.725 from the top (just inside the edges) hit, at 0.355 and 0.745 (just outside) and 0.20 do not. The timer panel and bar connectors are shorter so they still reach the orb top.
+- Arrows are hidden while the Glow bar is open and come back when it closes (picking state only).
+- Start screen: the HEALER wordmark is size 34 (was 56) and the one-dot and two-dot pills are 1.9 x 0.95 units (were 3.4 x 1.7) with smaller dots.
+- Orb body: centre alpha 0.6 (was 0.45), alpha near the rim 0.85 (was 0.8); soft edge unchanged.
+
+Remaining known differences from the video:
+- The gear is top left (intended, clear of Snapchat's buttons on the right).
+- The orb is a little larger relative to its arrows than in the video; the arrows sit about 14 px from the orb edge.
+- The start-screen pills are the same 2:1 shape for both (the video's two-dot pill is wider) and their outline is thinner than before but still a little heavier than the video's.
+- The `5 min` selected fill is lighter and the pill text is not darkened as in the video.
+- The progress track outline is whiter than the video's grey one.
+- The keep-screen line is not in the video.
+- The phone captures use the sample video as the camera, so the camera view looks different from the video's room.
+
+Not verified on a device (the phone test was skipped by the owner): the camera view behind the orb, the real-room overlay darkness, and how the layout sits against Snapchat's own buttons (including the gear and Glow bar). The phone-checks list above is unchanged and still unticked.

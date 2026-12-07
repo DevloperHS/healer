@@ -844,7 +844,7 @@
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
   EnableRichText: false
   SizeToFit: false
-  FontSize: 56.000000
+  FontSize: 34.000000
   FontSource: !<reference> 00000000-0000-0000-0000-000000000000
   PreferredStyle: Regular
   LayoutRect:
@@ -1018,10 +1018,10 @@
     right: 0.000000
     top: 0.000000
   Offset:
-    left: -1.050000
-    bottom: -0.275000
-    right: -0.500000
-    top: 0.275000
+    left: -0.460000
+    bottom: -0.160000
+    right: -0.140000
+    top: 0.160000
 - !<InteractionComponent/1c4fd86d-6445-404b-a61e-74ef13dc86cb>
   PrefabRemaps:
     []
@@ -2122,10 +2122,10 @@
     right: 0.000000
     top: 0.000000
   Offset:
-    left: 0.500000
-    bottom: -0.275000
-    right: 1.050000
-    top: 0.275000
+    left: 0.140000
+    bottom: -0.160000
+    right: 0.460000
+    top: 0.160000
 - !<ScreenTransform/4fcf0d15-355f-404c-814d-7a55ec4ded60>
   PrefabRemaps:
     []
@@ -2156,10 +2156,10 @@
     right: -0.430000
     top: -0.720000
   Offset:
-    left: -1.700000
-    bottom: -0.850000
-    right: 1.700000
-    top: 0.850000
+    left: -0.950000
+    bottom: -0.475000
+    right: 0.950000
+    top: 0.475000
 - !<ScreenTransform/525d2727-ac6e-4f53-b3a3-57f795208aab>
   PrefabRemaps:
     []
@@ -2190,10 +2190,10 @@
     right: 0.430000
     top: -0.720000
   Offset:
-    left: -1.700000
-    bottom: -0.850000
-    right: 1.700000
-    top: 0.850000
+    left: -0.950000
+    bottom: -0.475000
+    right: 0.950000
+    top: 0.475000
 - !<ScreenTransform/52b8e27f-b0c9-43c9-b3a6-fff643cc4d5d>
   PrefabRemaps:
     []
@@ -2704,7 +2704,7 @@
       roomImage: !<reference.Image> 0bcb9f9b-d499-4d16-b58f-b35456e818b2
       breathSeconds: !<float> 7.000000
       uiCamera: !<reference.Camera> cdc5c25b-1bd2-41e2-a038-80756ce15139
-      orbRadiusNorm: 0.170000
+      orbRadiusNorm: 0.180000
   ScriptTypes:
     "":
       {}
@@ -2734,9 +2734,9 @@
   EnableDebugRender: false
   Anchor:
     left: 0.000000
-    bottom: -0.840000
+    bottom: -0.800000
     right: 0.000000
-    top: -0.840000
+    top: -0.800000
   Offset:
     left: -4.500000
     bottom: -0.500000
@@ -3067,10 +3067,10 @@
     right: 0.000000
     top: 0.000000
   Offset:
-    left: -9.450000
-    bottom: -9.450000
-    right: 9.450000
-    top: 9.450000
+    left: -11.200000
+    bottom: -11.200000
+    right: 11.200000
+    top: 11.200000
 - !<SceneObject/8be6726d-10f9-4d50-9295-4a159ac1f223>
   PrefabRemaps:
     []
@@ -3136,10 +3136,10 @@
     right: 0.000000
     top: 0.000000
   Offset:
-    left: -3.375000
-    bottom: -3.375000
-    right: 3.375000
-    top: 3.375000
+    left: -4.000000
+    bottom: -4.000000
+    right: 4.000000
+    top: 4.000000
 - !<ScriptComponent/96caa889-ad4f-40c7-9702-321cfd379083>
   PrefabRemaps:
     []
@@ -3316,10 +3316,10 @@
     right: 0.000000
     top: 0.000000
   Offset:
-    left: -0.275000
-    bottom: -0.275000
-    right: 0.275000
-    top: 0.275000
+    left: -0.160000
+    bottom: -0.160000
+    right: 0.160000
+    top: 0.160000
 - !<ScriptComponent/9ba80a85-8542-49e9-bebc-f74b7aef29b6>
   PrefabRemaps:
     []
@@ -3458,10 +3458,10 @@
     right: 0.000000
     top: 0.000000
   Offset:
-    left: -4.450000
-    bottom: -4.450000
-    right: 4.450000
-    top: 4.450000
+    left: -5.270000
+    bottom: -5.270000
+    right: 5.270000
+    top: 5.270000
 - !<ScreenTransform/a411ec8e-7527-4d3a-9065-7c1644d9deca>
   PrefabRemaps:
     []
@@ -3824,7 +3824,7 @@
     top: -1.000000
   Offset:
     left: -0.050000
-    bottom: -2.700000
+    bottom: -2.300000
     right: 0.050000
     top: 0.000000
 - !<InteractionComponent/ac8601a8-71f6-4ef7-ae4f-d0f7f242452d>
@@ -4385,9 +4385,9 @@
     top: 0.620000
   Offset:
     left: -4.500000
-    bottom: -1.000000
+    bottom: -0.700000
     right: 4.500000
-    top: 1.000000
+    top: 0.700000
 - !<AudioComponent/c30a1f91-eb62-4bd3-a183-544e142843e3>
   PrefabRemaps:
     []
@@ -4606,14 +4606,14 @@
   EnableDebugRender: false
   Anchor:
     left: 0.000000
-    bottom: -0.710000
+    bottom: -0.720000
     right: 0.000000
-    top: -0.710000
+    top: -0.720000
   Offset:
     left: -5.000000
-    bottom: -0.600000
+    bottom: -0.400000
     right: 5.000000
-    top: 0.600000
+    top: 0.400000
 - !<SceneObject/cd7a9ab3-b513-4493-8739-e8cce005aaba>
   PrefabRemaps:
     []
@@ -4731,7 +4731,7 @@
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
   EnableRichText: false
   SizeToFit: false
-  FontSize: 33.000000
+  FontSize: 20.000000
   FontSource: !<reference> 00000000-0000-0000-0000-000000000000
   PreferredStyle: Regular
   LayoutRect:
@@ -4744,7 +4744,7 @@
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
     Mode: Solid
-    Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.750000}
+    Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.880000}
     Texture: !<reference> 00000000-0000-0000-0000-000000000000
     ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
     TileCount: 5.000000
@@ -4816,7 +4816,7 @@
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
   EnableRichText: false
   SizeToFit: false
-  FontSize: 56.000000
+  FontSize: 34.000000
   FontSource: !<reference> 00000000-0000-0000-0000-000000000000
   PreferredStyle: Regular
   LayoutRect:
@@ -5068,7 +5068,7 @@
     top: -1.000000
   Offset:
     left: -0.050000
-    bottom: -3.000000
+    bottom: -2.600000
     right: 0.050000
     top: 0.000000
 - !<ScreenTransform/db66120f-5000-4818-91ea-6b566b396e7a>
@@ -5097,14 +5097,14 @@
   EnableDebugRender: false
   Anchor:
     left: 0.000000
-    bottom: -0.600000
+    bottom: -0.650000
     right: 0.000000
-    top: -0.600000
+    top: -0.650000
   Offset:
     left: -4.900000
-    bottom: -0.900000
+    bottom: -0.550000
     right: 4.900000
-    top: 0.900000
+    top: 0.550000
 - !<ScreenTransform/dbe7b87d-5da5-429c-876e-44baedc9aee9>
   PrefabRemaps:
     []

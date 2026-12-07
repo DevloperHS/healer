@@ -25,14 +25,14 @@ def smooth(a, b, x):
     return t * t * (3 - 2 * t)
 
 def orb_body():
-    # Translucent body: alpha about 0.45 at the centre rising to about 0.8 near the rim, soft edge at 0.94.
+    # Translucent body: alpha about 0.6 at the centre rising to about 0.85 near the rim, soft edge at 0.94.
     img = Image.new("RGBA", (S, S), (255, 255, 255, 0))
     px = img.load()
     c = (S - 1) / 2
     for y in range(S):
         for x in range(S):
             d = math.hypot(x - c, y - c) / c
-            a = (0.45 + 0.35 * smooth(0.3, 0.9, d)) * (1 - smooth(0.88, 0.96, d))
+            a = (0.60 + 0.25 * smooth(0.3, 0.9, d)) * (1 - smooth(0.88, 0.96, d))
             px[x, y] = (255, 255, 255, int(255 * a))
     return img
 

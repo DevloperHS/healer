@@ -68,4 +68,4 @@
     - // @input Component.Image roomImage
     - // @input float breathSeconds = 7
     - // @input Component.Camera uiCamera
-    - // @input float orbRadiusNorm = 0.17
+    - // @input float orbRadiusNorm = 0.18
