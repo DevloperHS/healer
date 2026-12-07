@@ -53,7 +53,7 @@ Bar thickness cut from 0.5 to 0.17 units (offsets +-0.085), base alpha 0.25 to 0
 ### Lens name, icon, size
 - Lens name: `HEALER` (already exact in the project and .esproj; re-assigned and read back as HEALER).
 - Icon: devpost/healer-icon.png copied to Assets/Images/healer-icon.png and set via metaInfo.setIcon; iconHash changed 7e696f8c... -> b64167a0...; icon.png now matches.
-- Size: Lens Studio's size readout could not be opened from automation (no editor API for it, panel not reachable, computer-use approval timed out). Measured instead: Assets/Audio holds 13.1 MB (seven chants about 1.2 MB each at 32 kbps mono 22.05 kHz, 312 s; Music.mp3 4.5 MB at 40 kbps mono, 906 s; Applause 0.1 MB; Pop 0.02 MB). The chants are already below the 48k mono target, so re-encoding at 48k would make them larger; audio left as is. NEEDS A CHECK of the size in Project Info / Publish dialog against the phone limit (8 MB as recalled; not confirmed). If over, shrink Music.mp3 first (it is 906 s long, 4.5 MB) and trim chant length or bitrate.
+- Size: the Lens Studio knowledge base could not be queried (needs a Snapchat login in the editor), so the phone limit is NOT confirmed; 8 MB is assumed. The audio was 13.1 MB, so it was shrunk in place (originals backed up outside the repo) into seamless loops: seven chants of 90 s each (32 kbps mono, 360,601 bytes each, was about 1.2 MB each; first 4 s still the real chant opening) and Music.mp3 of 120 s (40 kbps mono, 600,390 bytes, was 4.5 MB; taken from 170 s of the original). Loops are built with a 2 s equal-power crossfade of tail into head; seam checked numerically (no jump above the file's normal sample step, level within 0.5 dB of the original). Assets/Audio is now 3.26 MB; Assets 5.32 MB; project without Cache, Workspaces, Support and PluginsUserPreferences about 6.5 MB on disk (includes editor-only files, so the exported Lens should be smaller). Preview 1 loads with no missing-audio errors. Still NEEDS a check of the real size readout in Project Info / Publish against the phone limit.
 
 ## 3. Phone checks (fill in during Task 16)
 - [ ] Swipe left/right changes chakra, feel and speed
@@ -62,6 +62,6 @@ Bar thickness cut from 0.5 to 0.17 units (offsets +-0.085), base alpha 0.25 to 0
 - [ ] Screen-lock behaviour during a session (does the timer finish on real time after unlocking)
 - [ ] Bottom bar overlap on the timer row (5/10/25/30 and tick reachable)
 - [ ] Top-right Snapchat buttons over the gear and Glow menu
-- [ ] Loads with the audio size (load time, no failure to open)
+- [ ] Loads with the audio size (load time, no failure to open) (audio now 3.26 MB; preview loads cleanly; still unverified on a device)
 - [ ] Glow Low/Med/High brightness on the real screen
 - [ ] Thin progress bar visible but faint
