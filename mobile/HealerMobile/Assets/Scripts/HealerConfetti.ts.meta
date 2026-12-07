@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/de802ba7-8ee9-4f5d-9e2d-75eed91d1c76>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> aceebf77-0f22-4742-a175-52057209c70d
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> aceebf77-0f22-4742-a175-52057209c70d
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 53697f89-c6b6-4b25-aba7-5253a4015fee
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/53697f89-c6b6-4b25-aba7-5253a4015fee>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 14217f52-d6a5-473b-8f32-ebe0a5af5db4
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    count: false
+    dotPrefab: false
+    duration: false
+    parent: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - dotPrefab: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
+      parent: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      count: !<float> 40.000000
+      duration: !<float> 6.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.ObjectPrefab dotPrefab
+    - // @input SceneObject parent
+    - // @input float count = 40
+    - // @input float duration = 6

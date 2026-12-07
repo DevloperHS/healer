@@ -538,6 +538,7 @@
     - !<own> 72aacacf-3ac3-493d-b049-6c174c32e316
     - !<own> 6cc42115-29ce-495d-943b-dc802f206830
     - !<own> 96caa889-ad4f-40c7-9702-321cfd379083
+    - !<own> 9ba80a85-8542-49e9-bebc-f74b7aef29b6
 - !<SceneObject/13c332c7-32f8-4939-9306-44096a6cc863>
   PrefabRemaps:
     []
@@ -2364,6 +2365,26 @@
     bottom: -0.275000
     right: 0.275000
     top: 0.275000
+- !<ScriptComponent/9ba80a85-8542-49e9-bebc-f74b7aef29b6>
+  PrefabRemaps:
+    []
+  Name: HealerConfetti
+  Enabled: true
+  ScriptAsset: !<reference> aceebf77-0f22-4742-a175-52057209c70d
+  ScriptInputsDefault:
+    count: true
+    duration: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      dotPrefab: !<reference.ObjectPrefab> f46f4daa-44e8-462a-b8db-c048fcdbe498
+      parent: !<reference.SceneObject> b0badfe4-a207-4733-a764-69349c1ea921
+      count: !<float> 40.000000
+      duration: !<float> 6.000000
+  ScriptTypes:
+    "":
+      {}
 - !<Image/9eeab50b-c7fe-46db-b5fb-8a8adf229392>
   PrefabRemaps:
     []

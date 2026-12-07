@@ -1,0 +1,78 @@
+- !<ObjectPrefab/f46f4daa-44e8-462a-b8db-c048fcdbe498>
+  PackagePath: ""
+  objects:
+    - !<own> c9faf095-8f0b-445e-9e5c-7f0cf4f0e518
+  LazyLoading: false
+  RetainAssets: true
+  PreviewEnvironment: !<reference> 00000000-0000-0000-0000-000000000000
+- !<ScreenTransform/bb5b675f-9f8c-4a02-bc6b-607f20cba34b>
+  PrefabRemaps:
+    []
+  Name: Screen Transform
+  Enabled: true
+  IsAdvanced: false
+  Constraints:
+    pinToLeft: false
+    pinToTop: false
+    pinToRight: false
+    pinToBottom: false
+    fixedWidth: false
+    fixedHeight: false
+    deactivatedFixedSprite: false
+    deactivatedFixedPivot: false
+  Pivot: {x: 0.000000, y: 0.000000}
+  Transform:
+    position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    hasSegmentScaleCompensation: false
+  RawMode: true
+  ForceBasic: true
+  EnableDebugRender: false
+  Anchor:
+    left: 0.000000
+    bottom: 1.200000
+    right: 0.000000
+    top: 1.200000
+  Offset:
+    left: -0.300000
+    bottom: -0.300000
+    right: 0.300000
+    top: 0.300000
+- !<SceneObject/c9faf095-8f0b-445e-9e5c-7f0cf4f0e518>
+  PrefabRemaps:
+    - bb5b675f-9f8c-4a02-bc6b-607f20cba34b: bb5b675f-9f8c-4a02-4394-9f80df345cb4
+    - c9faf095-8f0b-445e-9e5c-7f0cf4f0e518: c9faf095-8f0b-445e-61a3-80f30b0f1ae7
+    - d83967ad-7aed-4e41-b40a-8f6e82952747: d83967ad-7aed-4e41-4bf5-70917d6ad8b8
+  Name: ConfettiDot
+  Enabled: true
+  Layers: 1048576
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> bb5b675f-9f8c-4a02-bc6b-607f20cba34b
+    - !<own> d83967ad-7aed-4e41-b40a-8f6e82952747
+- !<Image/d83967ad-7aed-4e41-b40a-8f6e82952747>
+  PrefabRemaps:
+    []
+  Name: Image
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2d571b51-cb3c-4777-ab0f-2607a9332022
+  FlipX: false
+  FlipY: false
+  RotationAngle: 0
+  Pivot: {x: 0.000000, y: 0.000000}
+  ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
