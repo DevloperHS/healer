@@ -38,12 +38,13 @@ export class HealerMobileMain extends BaseScriptComponent {
     this.touch.onSwipe(dir => this.changeChakra(dir === "left" ? 1 : -1));
     this.ui.onArrow(d => this.changeChakra(d));
     this.ui.onTimerPick(m => {
-      this.audio.pop();
-      if (this.state.selectMinutes(m)) this.ui.showTimerPanel(m);
+      if (this.state.selectMinutes(m)) {
+        this.audio.pop();
+        this.ui.showTimerPanel(m);
+      }
     });
     this.ui.onTimerConfirm(() => {
-      this.audio.pop();
-      this.state.confirm();
+      if (this.state.confirm()) this.audio.pop();
     });
     this.ui.onGlow(level => {
       this.audio.pop();
@@ -106,6 +107,7 @@ export class HealerMobileMain extends BaseScriptComponent {
   }
 
   private changeChakra(d: -1 | 1) {
+    if (this.state.phase !== "ChakraPicking") return;
     if (this.busy()) return;
     this.doChangeChakra(d);
   }

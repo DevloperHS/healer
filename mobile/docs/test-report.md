@@ -56,6 +56,8 @@ Bar thickness cut from 0.5 to 0.17 units (offsets +-0.085), base alpha 0.25 to 0
 - Size: the Lens Studio knowledge base could not be queried (needs a Snapchat login in the editor), so the phone limit is NOT confirmed; 8 MB is assumed. The audio was 13.1 MB, so it was shrunk in place (originals backed up outside the repo) into seamless loops: seven chants of 90 s each (32 kbps mono, 360,601 bytes each, was about 1.2 MB each; first 4 s still the real chant opening) and Music.mp3 of 120 s (40 kbps mono, 600,390 bytes, was 4.5 MB; taken from 170 s of the original). Loops are built with a 2 s equal-power crossfade of tail into head; seam checked numerically (no jump above the file's normal sample step, level within 0.5 dB of the original). Assets/Audio is now 3.26 MB; Assets 5.32 MB; project without Cache, Workspaces, Support and PluginsUserPreferences about 6.5 MB on disk (includes editor-only files, so the exported Lens should be smaller). Preview 1 loads with no missing-audio errors. Still NEEDS a check of the real size readout in Project Info / Publish against the phone limit.
 
 ## 3. Phone checks (fill in during Task 16)
+Skipped by the owner on 2026-12-07; none of these were verified on a device.
+
 - [ ] Swipe left/right changes chakra, feel and speed
 - [ ] Double tap begins the session (timing of the 0.5 s window)
 - [ ] Chant, music and applause audible, volume balance, no clipping

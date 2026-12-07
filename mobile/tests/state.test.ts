@@ -101,3 +101,35 @@ test("finished returns to picked and clears the timer", () => {
   assert.equal(s.phase, "Picked");
   assert.equal(s.confirmedMinutes, null);
 });
+
+test("a second full run after finished starts clean", () => {
+  const s = new HealerState();
+  toTimerSet(s, 5);
+  s.start(300, 0);
+  s.tick(0.016, 400000);
+  assert.equal(s.phase, "Finished");
+  s.returnToPicked();
+  assert.equal(s.phase, "Picked");
+  assert.equal(s.openTimerPanel(), true);
+  assert.equal(s.selectMinutes(10), true);
+  assert.equal(s.confirm(), true);
+  assert.equal(s.start(600, 500000), true);
+  assert.equal(s.phase, "Running");
+  assert.equal(s.elapsedSec, 0);
+  assert.equal(s.tick(0, 500000), 1);
+  assert.equal(s.elapsedSec, 0);
+});
+
+test("tick without a clock reading accumulates frame time and finishes", () => {
+  const s = new HealerState();
+  toTimerSet(s);
+  s.start(10, 1000);
+  let f = s.tick(4);
+  assert.equal(s.elapsedSec, 4);
+  assert.ok(Math.abs(f - 0.6) < 1e-9);
+  assert.equal(s.phase, "Running");
+  s.tick(4);
+  assert.equal(s.phase, "Running");
+  assert.equal(s.tick(3), 0);
+  assert.equal(s.phase, "Finished");
+});

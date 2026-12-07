@@ -131,3 +131,9 @@ The setting is reset each time the Lens opens.
 - The Glow levels visibly change the scene.
 - The touch LEAF scenarios pass.
 - The `mobile/` folder opens and runs on its own, with nothing from outside it.
+
+## 13. Notes after the build
+
+- The Lens Studio project lives in `mobile/HealerMobile/`; the folder layout in section 5 reflects `mobile/HealerMobile/Assets/...`.
+- The in-preview self-test (`HealerSelfTest.ts`) replaced the LEAF scenarios, because LEAF is built for Spectacles.
+- The real-phone test was skipped by the owner, so the phone checks in `docs/test-report.md` remain unticked and phone behaviour (touch feel, audio, screen lock, Snapchat bar overlap, size limit) is unverified.

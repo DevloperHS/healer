@@ -100,6 +100,7 @@ export class HealerUI extends BaseScriptComponent {
 
   showTimerPanel(selected: number | null) {
     this.timerPanel.enabled = true;
+    this.glowMenu.enabled = false;
     this.arrowLeft.enabled = false;
     this.arrowRight.enabled = false;
     this.minutes.forEach((m, i) => {
