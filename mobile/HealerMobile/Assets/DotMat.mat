@@ -95,7 +95,7 @@
     baseTex:
       typeIdx: 9
       value:
-        id: fd417eb6-880d-4add-95f7-d10179fbc2ff
+        id: 0ac9ea2c-a98f-4915-bc68-95db76226e27
         sampler:
           filteringMode: Trilinear
           wrapModeU: Repeat

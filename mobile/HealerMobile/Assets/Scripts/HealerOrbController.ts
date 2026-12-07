@@ -5,12 +5,13 @@ export class HealerOrbController extends BaseScriptComponent {
   @input orbRoot: SceneObject;
   @input orbImage: Image;
   @input haloImage: Image;
+  @input rimImage: Image;
   @input glowImage: Image;
   @input roomImage: Image;
   @input breathSeconds: number = 7;
   @input uiCamera: Camera;
-  /** Hit radius as a fraction of screen HEIGHT. Drawn orb at full scale is 2.5/20 = 0.125. */
-  @input orbRadiusNorm: number = 0.14;
+  /** Hit radius as a fraction of screen HEIGHT. Drawn orb at full scale is 3.375/20 = 0.169 (about 60 percent of a 9:16 screen width). */
+  @input orbRadiusNorm: number = 0.17;
 
   private t = 0;
   private waking = false;
@@ -18,6 +19,7 @@ export class HealerOrbController extends BaseScriptComponent {
   private wakeDone = false;
   private baseScale = 0.45;
   private pulseT = 1;
+  private haloFade = 1;
   private glow = GLOW[DEFAULT_GLOW];
   private color = new vec4(0.96, 0.42, 0.42, 1);
 
@@ -62,10 +64,12 @@ export class HealerOrbController extends BaseScriptComponent {
   private paint() {
     const c = this.color;
     this.orbImage.mainPass.baseColor = new vec4(c.r, c.g, c.b, this.glow.orbAlpha);
+    this.rimImage.mainPass.baseColor = new vec4(Math.min(1, c.r + 0.25), Math.min(1, c.g + 0.25), Math.min(1, c.b + 0.25), 0.9);
     this.glowImage.mainPass.baseColor = new vec4(c.r, c.g, c.b, 0.35 * this.glow.haloScale);
-    this.haloImage.mainPass.baseColor = new vec4(1, 1, 1, 0.35 * this.glow.haloScale);
-    const b = this.glow.sceneBrightness;
-    this.roomImage.mainPass.baseColor = new vec4(0.106 * b, 0.09 * b, 0.078 * b, 1);
+    this.haloImage.mainPass.baseColor = new vec4(1, 1, 1, 0.35 * this.glow.haloScale * this.haloFade);
+    // Dim overlay over the live camera: darker for Low, lighter for High.
+    const overlayAlpha = Math.min(0.85, Math.max(0.4, 1.05 - 0.5 * this.glow.sceneBrightness));
+    this.roomImage.mainPass.baseColor = new vec4(0, 0, 0, overlayAlpha);
   }
 
   private update(dt: number) {
@@ -75,6 +79,8 @@ export class HealerOrbController extends BaseScriptComponent {
       this.wakeT = Math.min(1, this.wakeT + step / 1.6);
       const e = this.wakeT * this.wakeT * (3 - 2 * this.wakeT);
       this.baseScale = 0.45 + 0.55 * e;
+      this.haloFade = 1 - e; // the halo ring belongs to the start screen
+      this.paint();
       if (this.wakeT >= 1) {
         this.waking = false;
         this.wakeDone = true;

@@ -95,12 +95,12 @@
     baseTex:
       typeIdx: 9
       value:
-        id: c53bb400-79b1-4c4d-86dd-b50ed43718f4
+        id: 86ad5b78-f366-494f-b05a-7e5865ec59b9
         sampler:
           filteringMode: Trilinear
-          wrapModeU: ClampToEdge
-          wrapModeV: ClampToEdge
-          wrapModeW: ClampToEdge
+          wrapModeU: Repeat
+          wrapModeV: Repeat
+          wrapModeW: Repeat
           borderColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
           mipmaps: false
         type: Texture2D

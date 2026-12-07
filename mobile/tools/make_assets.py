@@ -20,7 +20,39 @@ def radial(inner, outer, power=1.0):
             px[x, y] = (255, 255, 255, int(255 * a))
     return img
 
-save(radial(0.82, 0.98, 1.2), "orb.png")          # soft-edged disc
+def smooth(a, b, x):
+    t = min(1.0, max(0.0, (x - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+
+def orb_body():
+    # Translucent body: alpha about 0.45 at the centre rising to about 0.8 near the rim, soft edge at 0.94.
+    img = Image.new("RGBA", (S, S), (255, 255, 255, 0))
+    px = img.load()
+    c = (S - 1) / 2
+    for y in range(S):
+        for x in range(S):
+            d = math.hypot(x - c, y - c) / c
+            a = (0.45 + 0.35 * smooth(0.3, 0.9, d)) * (1 - smooth(0.88, 0.96, d))
+            px[x, y] = (255, 255, 255, int(255 * a))
+    return img
+
+def orb_rim():
+    # Thin bright ring just inside the edge (peak at 0.90) with a soft outer glow out to the image border.
+    img = Image.new("RGBA", (S, S), (255, 255, 255, 0))
+    px = img.load()
+    c = (S - 1) / 2
+    for y in range(S):
+        for x in range(S):
+            d = math.hypot(x - c, y - c) / c
+            ring = math.exp(-((d - 0.90) / 0.018) ** 2)
+            outer = 0.35 * math.exp(-((d - 0.90) / 0.05) ** 2) if d > 0.90 else 0.0
+            inner = 0.25 * math.exp(-((d - 0.90) / 0.06) ** 2) if d <= 0.90 else 0.0
+            a = min(1.0, ring + outer + inner) * (1 - smooth(0.985, 1.0, d))
+            px[x, y] = (255, 255, 255, int(255 * a))
+    return img
+
+save(orb_body(), "orb.png")      # translucent body
+save(orb_rim(), "orb_rim.png")   # bright rim with soft outer glow
 save(radial(0.0, 1.0, 2.2), "glow.png")           # soft glow behind the orb
 
 halo = Image.new("RGBA", (S * 2, S * 2), (255, 255, 255, 0))

@@ -21,7 +21,7 @@
   PrefabRemaps:
     []
   Name: Camera Object
-  Enabled: false
+  Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 40.000000}
@@ -45,7 +45,7 @@
   Far: 1000.000000
   Fov: 63.541019
   ClearColor: !<CameraClearColor>
-    Mode: None
+    Mode: Background
     Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
     InputTexture: !<reference> 00000000-0000-0000-0000-000000000000
   ClearDepth: !<CameraClearDepth>
@@ -228,6 +228,22 @@
     bottom: -0.550000
     right: 0.800000
     top: 0.550000
+- !<SceneObject/024e978e-4ee0-4c52-b7f8-75eeaee0c474>
+  PrefabRemaps:
+    []
+  Name: OrbRim
+  Enabled: true
+  Layers: 1048576
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 36030e5d-eaad-43df-8b45-43354aa827ae
+    - !<own> f0af3df3-eec5-4a97-8694-1def35482ebd
 - !<ScreenTransform/02ace66f-ff34-4afe-bf19-dbdadc139147>
   PrefabRemaps:
     []
@@ -1106,6 +1122,40 @@
   Components:
     - !<own> 1c0d5353-c381-42cc-a5bc-29ba86995a75
     - !<own> 2bde9316-bdc7-48c8-9870-e77c78a20088
+- !<ScreenTransform/36030e5d-eaad-43df-8b45-43354aa827ae>
+  PrefabRemaps:
+    []
+  Name: Screen Transform
+  Enabled: true
+  IsAdvanced: false
+  Constraints:
+    pinToLeft: false
+    pinToTop: false
+    pinToRight: false
+    pinToBottom: false
+    fixedWidth: false
+    fixedHeight: false
+    deactivatedFixedSprite: false
+    deactivatedFixedPivot: false
+  Pivot: {x: 0.000000, y: 0.000000}
+  Transform:
+    position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    hasSegmentScaleCompensation: false
+  RawMode: true
+  ForceBasic: true
+  EnableDebugRender: false
+  Anchor:
+    left: -1.000000
+    bottom: -1.000000
+    right: 1.000000
+    top: 1.000000
+  Offset:
+    left: 0.000000
+    bottom: 0.000000
+    right: 0.000000
+    top: 0.000000
 - !<ScreenRegionComponent/36a2ec1f-6d41-4532-83f3-6e3fd5ab3108>
   PrefabRemaps:
     []
@@ -1889,11 +1939,12 @@
       orbRoot: !<reference.SceneObject> d3ea1bdb-7d22-418b-99d7-d49fa2549bd6
       orbImage: !<reference.Image> c39c4765-1379-421a-b498-13f786a052a3
       haloImage: !<reference.Image> 61abf6ad-e982-433b-b1ae-099324fd654d
+      rimImage: !<reference.Image> f0af3df3-eec5-4a97-8694-1def35482ebd
       glowImage: !<reference.Image> 9f3c8c9c-b40a-4000-97fc-24878e210c5a
       roomImage: !<reference.Image> 0bcb9f9b-d499-4d16-b58f-b35456e818b2
       breathSeconds: !<float> 7.000000
       uiCamera: !<reference.Camera> cdc5c25b-1bd2-41e2-a038-80756ce15139
-      orbRadiusNorm: 0.140000
+      orbRadiusNorm: 0.170000
   ScriptTypes:
     "":
       {}
@@ -2171,10 +2222,10 @@
     right: 0.000000
     top: 0.000000
   Offset:
-    left: -7.000000
-    bottom: -7.000000
-    right: 7.000000
-    top: 7.000000
+    left: -9.450000
+    bottom: -9.450000
+    right: 9.450000
+    top: 9.450000
 - !<SceneObject/8be6726d-10f9-4d50-9295-4a159ac1f223>
   PrefabRemaps:
     []
@@ -2221,10 +2272,10 @@
     right: 0.000000
     top: 0.000000
   Offset:
-    left: -2.500000
-    bottom: -2.500000
-    right: 2.500000
-    top: 2.500000
+    left: -3.375000
+    bottom: -3.375000
+    right: 3.375000
+    top: 3.375000
 - !<ScriptComponent/96caa889-ad4f-40c7-9702-321cfd379083>
   PrefabRemaps:
     []
@@ -2509,10 +2560,10 @@
     right: 0.000000
     top: 0.000000
   Offset:
-    left: -3.300000
-    bottom: -3.300000
-    right: 3.300000
-    top: 3.300000
+    left: -4.450000
+    bottom: -4.450000
+    right: 4.450000
+    top: 4.450000
 - !<Image/a4663adc-0c09-43f4-840c-00f556a10494>
   PrefabRemaps:
     []
@@ -3388,7 +3439,7 @@
   Far: 200.000000
   Fov: 63.541019
   ClearColor: !<CameraClearColor>
-    Mode: Color
+    Mode: None
     Color: {x: 0.106000, y: 0.090000, z: 0.078000, w: 1.000000}
     InputTexture: !<reference> 00000000-0000-0000-0000-000000000000
   ClearDepth: !<CameraClearDepth>
@@ -3685,7 +3736,7 @@
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
-    []
+    - !<own> 024e978e-4ee0-4c52-b7f8-75eeaee0c474
   Components:
     - !<own> 9665db49-50fe-42a0-bbd5-3d4aa07aa72c
     - !<own> c39c4765-1379-421a-b498-13f786a052a3
@@ -4034,6 +4085,25 @@
     CapitalizationOverride: None
   DepthTest: false
   TwoSided: false
+- !<Image/f0af3df3-eec5-4a97-8694-1def35482ebd>
+  PrefabRemaps:
+    []
+  Name: Image
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> eb448b1b-fdab-4235-9864-d7c5816d9985
+  FlipX: false
+  FlipY: false
+  RotationAngle: 0
+  Pivot: {x: 0.000000, y: 0.000000}
+  ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
 - !<AudioComponent/f48c0c3b-31de-445a-ad32-4c62b57ef456>
   PrefabRemaps:
     []

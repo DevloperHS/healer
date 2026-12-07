@@ -35,6 +35,7 @@
     orbImage: false
     orbRadiusNorm: false
     orbRoot: false
+    rimImage: false
     roomImage: false
     uiCamera: false
   ScriptTypesHidden:
@@ -49,6 +50,7 @@
     - orbRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       orbImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
       haloImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      rimImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
       glowImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
       roomImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
       breathSeconds: !<float> 7.000000
@@ -61,8 +63,9 @@
     - // @input SceneObject orbRoot
     - // @input Component.Image orbImage
     - // @input Component.Image haloImage
+    - // @input Component.Image rimImage
     - // @input Component.Image glowImage
     - // @input Component.Image roomImage
     - // @input float breathSeconds = 7
     - // @input Component.Camera uiCamera
-    - // @input float orbRadiusNorm = 0.14
+    - // @input float orbRadiusNorm = 0.17
